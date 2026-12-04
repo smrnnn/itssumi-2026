@@ -16,6 +16,16 @@ class DatabaseSeeder extends Seeder
         $this->call([
             RoleSeeder::class,
             UserSeeder::class,
+            ChildrenSeeder::class,
+            AlergenSeeder::class,
+            MenuMakananSeeder::class,
+            BahanMenuSeeder::class,
+            AlergenMenuSeeder::class,
+            KategoriUsiaSeeder::class,
+            AlergenAnakSeeder::class,
+            AlergenMenuSeeder::class,
+            RiwayatPertumbuhanSeeder::class,
+            StandarAntropometriSeeder::class,
         ]);
     }
 }
