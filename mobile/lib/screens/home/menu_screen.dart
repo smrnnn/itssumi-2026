@@ -1,111 +1,19 @@
 import 'package:flutter/material.dart';
 import '../../core/theme/app_theme.dart';
 import '../../models/child_profile.dart';
+import '../../models/demo_recipe.dart';
+import '../../utils/calculation_helper.dart';
+import '../../widgets/recipe_photo.dart';
 import '../menu/menu_detail_screen.dart';
-
-// Data contoh untuk pengembangan UI. Nantinya diganti data API Laravel.
-class _DemoMenu {
-  final String name;
-  final String mealTime;
-  final String tag;
-  final String nutrition;
-  final String description;
-  final bool isMain;
-  final int minAgeMonths;
-  final int maxAgeMonths;
-  final Set<String> allergens;
-
-  const _DemoMenu({
-    required this.name,
-    required this.mealTime,
-    required this.tag,
-    required this.nutrition,
-    required this.description,
-    required this.isMain,
-    required this.minAgeMonths,
-    required this.maxAgeMonths,
-    required this.allergens,
-  });
-}
-
-const List<_DemoMenu> _demoMenus = [
-  _DemoMenu(
-    name: 'Bubur Ayam Wortel',
-    mealTime: 'Menu Utama',
-    tag: 'Contoh MP-ASI',
-    nutrition: 'Data gizi belum diverifikasi',
-    description: 'Contoh bubur bertekstur yang perlu disesuaikan dengan kemampuan makan anak.',
-    isMain: true,
-    minAgeMonths: 6,
-    maxAgeMonths: 11,
-    allergens: {},
-  ),
-  _DemoMenu(
-    name: 'Puree Pisang Alpukat',
-    mealTime: 'Selingan',
-    tag: 'Contoh MP-ASI',
-    nutrition: 'Data gizi belum diverifikasi',
-    description: 'Contoh menu selingan dengan tekstur yang disesuaikan usia.',
-    isMain: false,
-    minAgeMonths: 6,
-    maxAgeMonths: 11,
-    allergens: {},
-  ),
-  _DemoMenu(
-    name: 'Nasi Tim Ayam Brokoli',
-    mealTime: 'Menu Utama',
-    tag: 'Contoh Resep',
-    nutrition: 'Data gizi belum diverifikasi',
-    description: 'Nasi tim dengan ayam dan sayuran. Bahan harus dicek sebelum disajikan.',
-    isMain: true,
-    minAgeMonths: 12,
-    maxAgeMonths: 83,
-    allergens: {},
-  ),
-  _DemoMenu(
-    name: 'Sup Ikan Kuah Bening',
-    mealTime: 'Menu Utama',
-    tag: 'Mengandung Ikan',
-    nutrition: 'Data gizi belum diverifikasi',
-    description: 'Sup ikan dan sayur. Pastikan ikan matang dan tidak mengandung duri.',
-    isMain: true,
-    minAgeMonths: 12,
-    maxAgeMonths: 83,
-    allergens: {'ikan/seafood'},
-  ),
-  _DemoMenu(
-    name: 'Puding Susu Buah',
-    mealTime: 'Selingan',
-    tag: 'Mengandung Susu',
-    nutrition: 'Data gizi belum diverifikasi',
-    description: 'Contoh menu selingan berbahan susu dan buah.',
-    isMain: false,
-    minAgeMonths: 12,
-    maxAgeMonths: 83,
-    allergens: {'susu sapi'},
-  ),
-  _DemoMenu(
-    name: 'Potongan Pepaya Matang',
-    mealTime: 'Selingan',
-    tag: 'Contoh Resep',
-    nutrition: 'Data gizi belum diverifikasi',
-    description: 'Potongan buah dengan ukuran dan tekstur sesuai kemampuan anak.',
-    isMain: false,
-    minAgeMonths: 12,
-    maxAgeMonths: 83,
-    allergens: {},
-  ),
-];
 
 class MenuScreen extends StatefulWidget {
   final bool hasData;
   final ChildProfile? childData;
   final VoidCallback onAddData;
-
   const MenuScreen({
     super.key,
     required this.hasData,
-    required this.childData,
+    this.childData,
     required this.onAddData,
   });
 
@@ -114,321 +22,214 @@ class MenuScreen extends StatefulWidget {
 }
 
 class _MenuScreenState extends State<MenuScreen> {
-  bool _isMenuUtama = true;
+  bool _main = true;
+  String _mealTime = 'Semua waktu';
 
-  DateTime? _parseBirthDate(String value) {
-    try {
-      final parts = value.split('/');
-      if (parts.length != 3) return null;
-      final day = int.parse(parts[0]);
-      final month = int.parse(parts[1]);
-      final year = int.parse(parts[2]);
-      final result = DateTime(year, month, day);
-      if (result.day != day || result.month != month || result.year != year) {
-        return null;
-      }
-      return result;
-    } catch (_) {
-      return null;
-    }
-  }
+  Widget _card(Widget child) => Container(
+    width: double.infinity,
+    padding: const EdgeInsets.all(18),
+    decoration: BoxDecoration(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(20),
+      border: Border.all(color: AppTheme.outlineVariant),
+    ),
+    child: child,
+  );
 
-  int? _ageInMonths(String value) {
-    final birthDate = _parseBirthDate(value);
-    if (birthDate == null) return null;
-    final now = DateTime.now();
-    if (birthDate.isAfter(now)) return null;
-    var months = (now.year - birthDate.year) * 12 + now.month - birthDate.month;
-    if (now.day < birthDate.day) months--;
-    return months;
-  }
+  Widget _notice(String text) => Container(
+    padding: const EdgeInsets.all(13),
+    decoration: BoxDecoration(
+      color: AppTheme.tertiaryFixed,
+      borderRadius: BorderRadius.circular(12),
+    ),
+    child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      const Icon(Icons.info_outline, size: 19, color: AppTheme.tertiary),
+      const SizedBox(width: 8),
+      Expanded(child: Text(text, style: AppTheme.bodySm.copyWith(
+        color: AppTheme.onTertiaryFixed,
+      ))),
+    ]),
+  );
 
-  String _ageLabel(int months) {
-    final years = months ~/ 12;
-    final remaining = months % 12;
-    if (years == 0) return '$months bln';
-    return '$years thn $remaining bln';
-  }
+  Widget _empty(String title, String message, {bool add = false}) => _card(
+    Column(children: [
+      const CircleAvatar(
+        radius: 40, backgroundColor: AppTheme.surfaceContainer,
+        child: Icon(Icons.restaurant_menu_rounded, size: 40, color: AppTheme.primary),
+      ),
+      const SizedBox(height: 16),
+      Text(title, style: AppTheme.headlineMd, textAlign: TextAlign.center),
+      const SizedBox(height: 8),
+      Text(message, style: AppTheme.bodyMd, textAlign: TextAlign.center),
+      if (add) ...[
+        const SizedBox(height: 18),
+        SizedBox(width: double.infinity, child: FilledButton.icon(
+          onPressed: widget.onAddData,
+          icon: const Icon(Icons.add),
+          label: const Text('Tambah data balita sekarang'),
+        )),
+      ],
+    ]),
+  );
 
-  String _phaseLabel(int months) {
-    if (months < 6) return 'ASI eksklusif (0–5 bulan)';
-    if (months < 12) return 'Fase MP-ASI (6–11 bulan)';
-    if (months < 48) return 'Fase makanan keluarga (1–3 tahun)';
-    return 'Fase makanan keluarga (4–6 tahun)';
-  }
-
-  Set<String> _allergyKeys(ChildProfile child) => child.allergies
-      .map((value) => value.trim().toLowerCase())
-      .where((value) => value.isNotEmpty && value != 'tidak ada')
-      .toSet();
+  Widget _chip(String label, bool selected, VoidCallback tap) => ChoiceChip(
+    label: Text(label), selected: selected,
+    onSelected: (_) => tap(),
+    selectedColor: AppTheme.primaryFixed,
+    backgroundColor: Colors.white,
+    labelStyle: AppTheme.labelMd.copyWith(
+      color: selected ? AppTheme.primary : AppTheme.onSurfaceVariant,
+    ),
+    side: BorderSide(color: selected ? AppTheme.primary : AppTheme.outlineVariant),
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+  );
 
   @override
   Widget build(BuildContext context) {
     final child = widget.childData;
     if (!widget.hasData || child == null) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(Icons.restaurant_menu, size: 80, color: AppTheme.primary),
-              const SizedBox(height: 16),
-              Text('Belum Ada Profil Balita', style: AppTheme.headlineMd),
-              const SizedBox(height: 8),
-              Text('Silakan tambah data balita terlebih dahulu.',
-                  textAlign: TextAlign.center, style: AppTheme.bodyMd),
-              const SizedBox(height: 24),
-              ElevatedButton(onPressed: widget.onAddData, child: const Text('Tambah Data Balita')),
-            ],
-          ),
-        ),
+      return ListView(
+        padding: const EdgeInsets.fromLTRB(18, 22, 18, 28),
+        children: [
+          Text('Rekomendasi menu', style: AppTheme.headlineLgMobile),
+          const SizedBox(height: 6),
+          Text('Nutrisi si kecil sesuai usia dan catatan alergi.', style: AppTheme.bodyMd),
+          const SizedBox(height: 18),
+          _empty('Belum ada profil balita',
+              'Tambahkan profil agar rekomendasi dapat disesuaikan dengan usia dan alergi yang dicatat.', add: true),
+        ],
       );
     }
 
-    final ageMonths = _ageInMonths(child.birthDate);
-    final allergies = _allergyKeys(child);
-    final filteredMenus = ageMonths == null
-        ? <_DemoMenu>[]
-        : _demoMenus.where((menu) {
-      return menu.isMain == _isMenuUtama &&
-          ageMonths >= menu.minAgeMonths &&
-          ageMonths <= menu.maxAgeMonths &&
-          menu.allergens.intersection(allergies).isEmpty;
-    }).toList();
+    final months = recipeAgeMonths(child.birthDate);
+    final allergies = child.allergies.where((a) => !isNoAllergy(a)).toList();
+    final keys = allergies.map(allergyKey).whereType<String>().toSet();
+    final unknown = allergies.where((a) => allergyKey(a) == null).toList();
+    final energy = months == null ? '-' :
+    (CalculationHelper.calculateAKG(child.birthDate)['energi'] ?? '-');
+    final eligible = months == null || unknown.isNotEmpty
+        ? <DemoRecipe>[]
+        : demoRecipes.where((recipe) =>
+    months >= recipe.minAge && months <= recipe.maxAge &&
+        !recipe.allergenKeys.any(keys.contains) &&
+        recipe.isMain == _main &&
+        (_mealTime == 'Semua waktu' || recipe.mealTime == _mealTime)).toList();
 
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: AppTheme.primary.withOpacity(0.3)),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    const CircleAvatar(
-                      backgroundColor: AppTheme.primaryFixed,
-                      child: Icon(Icons.face, color: AppTheme.primary),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Wrap(
-                            spacing: 8,
-                            runSpacing: 4,
-                            crossAxisAlignment: WrapCrossAlignment.center,
-                            children: [
-                              Text(child.name,
-                                  style: AppTheme.labelLg.copyWith(fontWeight: FontWeight.bold)),
-                              if (ageMonths != null)
-                                Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                                  decoration: BoxDecoration(
-                                    color: AppTheme.surfaceContainer,
-                                    borderRadius: BorderRadius.circular(12),
-                                  ),
-                                  child: Text(_ageLabel(ageMonths),
-                                      style: AppTheme.labelMd.copyWith(fontSize: 10)),
-                                ),
-                            ],
-                          ),
-                          const SizedBox(height: 4),
-                          Text(ageMonths == null ? 'Tanggal lahir tidak valid' : _phaseLabel(ageMonths),
-                              style: AppTheme.bodySm),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                const Divider(),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Icon(Icons.verified_user_outlined, color: AppTheme.primary, size: 17),
-                    const SizedBox(width: 6),
-                    Expanded(
-                      child: Text(
-                        allergies.isEmpty
-                            ? 'Alergi tercatat: Tidak ada'
-                            : 'Alergi tercatat: ${child.allergies.where((a) => a.toLowerCase() != 'tidak ada').join(', ')}',
-                        style: AppTheme.bodySm.copyWith(
-                            color: AppTheme.primary, fontWeight: FontWeight.bold),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 16),
-          Container(
-            padding: const EdgeInsets.all(4),
-            decoration: BoxDecoration(
-              color: AppTheme.surfaceContainer,
-              borderRadius: BorderRadius.circular(20),
-            ),
-            child: Row(
-              children: [
-                _tabButton('Menu Utama', Icons.restaurant, true),
-                _tabButton('Selingan', Icons.bakery_dining, false),
-              ],
-            ),
-          ),
-          const SizedBox(height: 16),
-          Text('Pilihan Menu untuk Si Kecil',
-              style: AppTheme.labelLg.copyWith(fontWeight: FontWeight.bold)),
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(18, 20, 18, 28),
+      children: [
+        _card(Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(children: [
+            const CircleAvatar(radius: 29, backgroundColor: AppTheme.primaryFixed,
+                child: Icon(Icons.child_care, color: AppTheme.primary, size: 30)),
+            const SizedBox(width: 12),
+            Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(child.name, style: AppTheme.headlineMd),
+              const SizedBox(height: 4),
+              Text('${months == null ? "Usia belum diketahui" : CalculationHelper.calculateAge(child.birthDate)} · ${child.gender}',
+                  style: AppTheme.bodySm),
+              const SizedBox(height: 4),
+              Text('Status gizi: belum dinilai', style: AppTheme.bodySm),
+            ])),
+          ]),
+          const SizedBox(height: 14),
+          Text(allergies.isEmpty ? 'Tidak ada alergi yang dicatat.'
+              : 'Alergi tercatat: ${allergies.join(', ')}', style: AppTheme.bodyMd),
           const SizedBox(height: 6),
-          Text('Daftar di bawah masih contoh untuk pengembangan tampilan.',
-              style: AppTheme.bodySm),
-          const SizedBox(height: 12),
-          if (ageMonths == null)
-            _infoBox('Tanggal lahir pada profil tidak valid. Perbaiki profil anak terlebih dahulu.')
-          else if (ageMonths < 6)
-            _infoBox('Usia 0–5 bulan: tidak ada rekomendasi MP-ASI. Ikuti anjuran ASI eksklusif.')
-          else if (ageMonths > 83)
-              _infoBox('Usia anak berada di luar kelompok usia yang didukung dalam PRD (0–6 tahun).')
-            else if (filteredMenus.isEmpty)
-                _infoBox('Belum ada contoh menu yang sesuai dengan usia dan alergi tercatat.')
-              else
-                ...filteredMenus.map(_buildMenuCard),
-          const SizedBox(height: 30),
+          Text(months == null ? 'Tanggal lahir tidak valid'
+              : months < 6 ? 'Katalog MPASI belum tersedia untuk usia ini'
+              : months < 12 ? 'Fase MPASI 6–11 bulan'
+              : 'Fase makanan keluarga, tekstur disesuaikan', style: AppTheme.bodySm),
+        ])),
+        const SizedBox(height: 16),
+        Row(children: [
+          Expanded(child: _category('Menu utama', true)),
+          const SizedBox(width: 8),
+          Expanded(child: _category('Menu selingan', false)),
+        ]),
+        const SizedBox(height: 10),
+        if (_main) Wrap(spacing: 8, runSpacing: 6, children: [
+          for (final time in ['Semua waktu', 'Sarapan', 'Makan siang', 'Makan malam'])
+            _chip(time, _mealTime == time, () => setState(() => _mealTime = time)),
+        ]),
+        const SizedBox(height: 16),
+        _card(Row(children: [
+          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text('Target gizi harian', style: AppTheme.labelLg),
+            Text(months == null ? '—' : '$energy kkal', style: AppTheme.headlineLgMobile),
+            Text('Acuan AKG berdasarkan usia; bukan resep individual.', style: AppTheme.bodySm),
+          ])),
+          const SizedBox(width: 8),
+          const Icon(Icons.monitor_heart_outlined, color: AppTheme.primary, size: 28),
+        ])),
+        const SizedBox(height: 16),
+        Text('Pilihan menu', style: AppTheme.headlineMd),
+        const SizedBox(height: 6),
+        Text('Katalog contoh • belum diverifikasi ahli gizi', style: AppTheme.bodySm),
+        const SizedBox(height: 12),
+        if (unknown.isNotEmpty)
+          _notice('Alergi ${unknown.join(', ')} belum dikenali oleh katalog demo. Rekomendasi ditahan sampai bahan dapat diperiksa.'),
+        if (unknown.isNotEmpty) const SizedBox(height: 12),
+        if (eligible.isEmpty)
+          _empty('Belum ada menu yang sesuai',
+              months == null ? 'Periksa tanggal lahir pada profil.'
+                  : months < 6 || months > 83 ? 'Belum ada resep contoh untuk kelompok usia ini.'
+                  : 'Tidak ada resep dalam kategori ini yang memenuhi penyaringan usia dan alergi yang tersedia.'),
+        for (final recipe in eligible) ...[
+          _recipeCard(recipe),
+          const SizedBox(height: 14),
         ],
-      ),
+        _notice('Penyaringan bahan bukan jaminan bebas alergen. Periksa label bahan, kontaminasi silang, dan sesuaikan tekstur dengan kemampuan anak.'),
+      ],
     );
   }
 
-  Widget _tabButton(String title, IconData icon, bool isMain) {
-    final selected = _isMenuUtama == isMain;
-    return Expanded(
-      child: InkWell(
-        borderRadius: BorderRadius.circular(16),
-        onTap: () => setState(() => _isMenuUtama = isMain),
-        child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 11),
-          decoration: BoxDecoration(
-            color: selected ? Colors.white : Colors.transparent,
-            borderRadius: BorderRadius.circular(16),
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(icon, size: 16, color: selected ? AppTheme.primary : AppTheme.outline),
-              const SizedBox(width: 5),
-              Flexible(
-                child: Text(title,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTheme.labelMd.copyWith(
-                      fontWeight: FontWeight.bold,
-                      color: selected ? AppTheme.onSurface : AppTheme.outline,
-                    )),
-              ),
-            ],
-          ),
+  Widget _category(String label, bool main) {
+    final selected = _main == main;
+    return SizedBox(
+      child: OutlinedButton(
+        onPressed: () => setState(() {
+          _main = main;
+          _mealTime = 'Semua waktu';
+        }),
+        style: OutlinedButton.styleFrom(
+          backgroundColor: selected ? AppTheme.primary : Colors.white,
+          foregroundColor: selected ? Colors.white : AppTheme.primary,
+          side: BorderSide(color: selected ? AppTheme.primary : AppTheme.outlineVariant),
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 14),
         ),
+        child: Text(label, textAlign: TextAlign.center),
       ),
     );
   }
 
-  Widget _infoBox(String message) => Container(
-    width: double.infinity,
-    padding: const EdgeInsets.all(16),
-    decoration: BoxDecoration(
-      color: AppTheme.surfaceContainerLow,
-      borderRadius: BorderRadius.circular(12),
-    ),
-    child: Text(message, style: AppTheme.bodyMd),
+  Widget _recipeCard(DemoRecipe recipe) => _card(
+    Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      RecipePhoto(recipe: recipe),
+      const SizedBox(height: 12),
+      Wrap(spacing: 8, runSpacing: 6, children: [
+        _tag(recipe.mealTime), _tag(recipe.ageLabel),
+      ]),
+      const SizedBox(height: 8),
+      Text(recipe.name, style: AppTheme.headlineMd),
+      const SizedBox(height: 5),
+      Text('± ${recipe.minutes} menit · ${recipe.texture}', style: AppTheme.bodySm),
+      const SizedBox(height: 8),
+      Text(recipe.description, style: AppTheme.bodyMd),
+      const SizedBox(height: 12),
+      SizedBox(width: double.infinity, child: OutlinedButton(
+        onPressed: () => Navigator.push(context, MaterialPageRoute<void>(
+          builder: (_) => MenuDetailScreen(menuName: recipe.name),
+        )),
+        child: const Text('Lihat resep & cara buat →'),
+      )),
+    ]),
   );
 
-  Widget _buildMenuCard(_DemoMenu menu) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 16),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppTheme.outlineVariant.withOpacity(0.5)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            height: 140,
-            width: double.infinity,
-            decoration: const BoxDecoration(
-              borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
-              color: AppTheme.surfaceContainerHigh,
-            ),
-            child: const Center(child: Icon(Icons.image, size: 50, color: AppTheme.outline)),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 6,
-                  children: [
-                    _chip(menu.mealTime, AppTheme.primary, Colors.white),
-                    _chip(menu.tag, AppTheme.tertiaryFixed, AppTheme.onTertiaryFixed),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                Text(menu.name, style: AppTheme.headlineMd.copyWith(fontSize: 18)),
-                const SizedBox(height: 4),
-                Text(menu.description, style: AppTheme.bodySm),
-                const SizedBox(height: 12),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                  decoration: BoxDecoration(
-                    color: AppTheme.surfaceContainerLow,
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Text(menu.nutrition,
-                      style: AppTheme.labelMd.copyWith(fontWeight: FontWeight.bold)),
-                ),
-                const SizedBox(height: 12),
-                SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton(
-                    onPressed: () {
-                      // Halaman detail lama masih memakai contoh resep statis.
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => MenuDetailScreen(menuName: menu.name),
-                        ),
-                      );
-                    },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: AppTheme.primary,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-                    ),
-                    child: const Text('Lihat Resep & Cara Buat',
-                        style: TextStyle(color: Colors.white)),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _chip(String label, Color bg, Color fg) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-    decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(12)),
-    child: Text(label, style: AppTheme.labelMd.copyWith(color: fg, fontSize: 10)),
+  Widget _tag(String value) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+    decoration: BoxDecoration(color: AppTheme.surfaceContainer,
+        borderRadius: BorderRadius.circular(12)),
+    child: Text(value, style: AppTheme.labelMd.copyWith(color: AppTheme.primary)),
   );
 }

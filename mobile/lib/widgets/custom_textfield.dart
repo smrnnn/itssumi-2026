@@ -7,17 +7,23 @@ class CustomTextField extends StatefulWidget {
   final IconData prefixIcon;
   final bool isPassword;
   final TextEditingController controller;
-  final String? Function(String?)? validator; // <-- TAMBAHKAN INI
+  final String? Function(String?)? validator;
+  final TextInputType? keyboardType;
+  final TextInputAction? textInputAction;
+  final bool enabled;
 
   const CustomTextField({
-    Key? key,
+    super.key,
     required this.label,
     required this.hintText,
     required this.prefixIcon,
     this.isPassword = false,
     required this.controller,
-    this.validator, // <-- TAMBAHKAN INI
-  }) : super(key: key);
+    this.validator,
+    this.keyboardType,
+    this.textInputAction,
+    this.enabled = true,
+  });
 
   @override
   State<CustomTextField> createState() => _CustomTextFieldState();
@@ -31,45 +37,45 @@ class _CustomTextFieldState extends State<CustomTextField> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(widget.label, style: AppTheme.labelMd),
+        Text(widget.label, style: AppTheme.labelLg),
         const SizedBox(height: 8),
         TextFormField(
           controller: widget.controller,
-          obscureText: widget.isPassword ? _obscureText : false,
+          enabled: widget.enabled,
+          keyboardType: widget.isPassword
+              ? TextInputType.visiblePassword
+              : widget.keyboardType,
+          textInputAction: widget.textInputAction,
+          obscureText: widget.isPassword && _obscureText,
+          autocorrect: !widget.isPassword,
+          enableSuggestions: !widget.isPassword,
           style: AppTheme.bodyMd,
-          validator: widget.validator, // <-- HUBUNGKAN VALIDATOR DI SINI
+          validator: widget.validator,
           decoration: InputDecoration(
             hintText: widget.hintText,
-            // ... (sisa kode decoration biarkan sama seperti sebelumnya)
-            hintStyle: AppTheme.bodyMd.copyWith(color: AppTheme.outline.withOpacity(0.6)),
+            hintStyle: AppTheme.bodyMd.copyWith(
+              color: AppTheme.onSurfaceVariant,
+            ),
             prefixIcon: Icon(widget.prefixIcon, color: AppTheme.outline),
             suffixIcon: widget.isPassword
                 ? IconButton(
+              tooltip: _obscureText
+                  ? 'Tampilkan kata sandi'
+                  : 'Sembunyikan kata sandi',
               icon: Icon(
-                _obscureText ? Icons.visibility_outlined : Icons.visibility_off_outlined,
+                _obscureText
+                    ? Icons.visibility_outlined
+                    : Icons.visibility_off_outlined,
                 color: AppTheme.outline,
               ),
-              onPressed: () {
-                setState(() {
-                  _obscureText = !_obscureText;
-                });
-              },
+              onPressed: widget.enabled
+                  ? () => setState(() => _obscureText = !_obscureText)
+                  : null,
             )
                 : null,
+            errorMaxLines: 3,
             filled: true,
             fillColor: AppTheme.surfaceContainerLowest,
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(16),
-              borderSide: const BorderSide(color: AppTheme.outlineVariant),
-            ),
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(16),
-              borderSide: const BorderSide(color: AppTheme.outlineVariant),
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(16),
-              borderSide: const BorderSide(color: AppTheme.primary, width: 2),
-            ),
           ),
         ),
       ],

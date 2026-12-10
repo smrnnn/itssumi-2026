@@ -1,53 +1,64 @@
 import 'package:flutter/material.dart';
 import '../../core/theme/app_theme.dart';
+import '../../widgets/app_logo.dart';
 import '../../widgets/custom_textfield.dart';
-import 'register_screen.dart';
-import '../home/dashboard_screen.dart';
 import '../../services/auth_service.dart';
+import '../home/dashboard_screen.dart';
+import 'register_screen.dart';
 
 class LoginScreen extends StatefulWidget {
-  const LoginScreen({Key? key}) : super(key: key);
+  const LoginScreen({super.key});
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  final _formKey = GlobalKey<FormState>(); // <-- Kunci untuk validasi form
+  final _formKey = GlobalKey<FormState>();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
-  bool _isLoading = false; // <-- Untuk efek loading di tombol
+  bool _isLoading = false;
 
-  void _handleLogin() async {
-    if (_formKey.currentState!.validate()) {
-      setState(() => _isLoading = true);
+  @override
+  void dispose() {
+    _emailController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
 
-      // Panggil AuthService
-      bool success = await AuthService().login(
+  void _notify(String message, {bool error = false}) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(message),
+        backgroundColor: error ? AppTheme.error : null,
+      ),
+    );
+  }
+
+  Future<void> _handleLogin() async {
+    if (_isLoading || !(_formKey.currentState?.validate() ?? false)) return;
+    FocusScope.of(context).unfocus();
+    setState(() => _isLoading = true);
+
+    try {
+      final success = await AuthService().login(
         _emailController.text.trim(),
         _passwordController.text,
       );
-
+      if (!mounted) return;
       setState(() => _isLoading = false);
-
-      if (success) {
-        if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Login Berhasil!')),
-          );
-          // Pindah ke Dashboard dan hapus history Login
-          Navigator.pushReplacement(
-            context,
-            MaterialPageRoute(builder: (context) => DashboardScreen()),
-          );
-        }
-      } else {
-        if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Email atau Password salah!'), backgroundColor: Colors.red),
-          );
-        }
+      if (!success) {
+        _notify('Email atau kata sandi salah!', error: true);
+        return;
       }
+      _notify('Login berhasil!');
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute(builder: (_) => DashboardScreen()),
+      );
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _isLoading = false);
+      _notify('Gagal masuk. Silakan coba kembali.', error: true);
     }
   }
 
@@ -55,108 +66,175 @@ class _LoginScreenState extends State<LoginScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppTheme.surface,
+      appBar: AppBar(
+        automaticallyImplyLeading: false,
+        titleSpacing: 18,
+        title: Row(
+          children: [
+            const AppLogo(size: 44, iconOnly: true),
+            const SizedBox(width: 12),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('ItsSumi', style: AppTheme.bodySm),
+                Text('Masuk', style: AppTheme.headlineMd),
+              ],
+            ),
+          ],
+        ),
+        bottom: const PreferredSize(
+          preferredSize: Size.fromHeight(1),
+          child: Divider(height: 1, color: AppTheme.outlineVariant),
+        ),
+      ),
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
-          child: Form( // <-- BUNGKUS DENGAN FORM
-            key: _formKey,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                // ... (Logo dan Title biarkan sama)
-                const SizedBox(height: 20),
-                const Icon(Icons.restaurant_menu, size: 50, color: AppTheme.primary),
-                const SizedBox(height: 24),
-                Text("Rekomendasi Menu Gizi Balita", style: AppTheme.headlineLgMobile, textAlign: TextAlign.center),
-                const SizedBox(height: 32),
-
-                // Form Container
-                Container(
-                  padding: const EdgeInsets.all(24),
-                  decoration: BoxDecoration(
-                    color: AppTheme.surfaceContainerLow,
-                    borderRadius: BorderRadius.circular(24),
-                  ),
-                  child: Column(
-                    children: [
-                      CustomTextField(
-                        label: "Email Orang Tua",
-                        hintText: "bunda.budi@example.com",
-                        prefixIcon: Icons.mail_outline,
-                        controller: _emailController,
-                        // TAMBAHKAN VALIDASI
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return 'Email tidak boleh kosong';
-                          }
-                          if (!value.contains('@')) {
-                            return 'Format email tidak valid';
-                          }
-                          return null;
-                        },
+          padding: const EdgeInsets.fromLTRB(18, 22, 18, 24),
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 460),
+              child: Form(
+                key: _formKey,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const SizedBox(height: 10),
+                    const Center(child: AppLogo(size: 140)),
+                    const SizedBox(height: 12),
+                    Text(
+                      'Rekomendasi Menu Gizi Balita',
+                      textAlign: TextAlign.center,
+                      style: AppTheme.headlineLgMobile.copyWith(height: 1.22),
+                    ),
+                    const SizedBox(height: 10),
+                    Text(
+                      'Tumbuh kembang optimal dengan nutrisi penuh cinta setiap hari.',
+                      textAlign: TextAlign.center,
+                      style: AppTheme.bodyMd.copyWith(
+                        color: AppTheme.onSurfaceVariant,
                       ),
-                      const SizedBox(height: 16),
-                      CustomTextField(
-                        label: "Kata Sandi",
-                        hintText: "••••••••",
-                        prefixIcon: Icons.lock_outline,
-                        isPassword: true,
-                        controller: _passwordController,
-                        // TAMBAHKAN VALIDASI
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return 'Kata sandi tidak boleh kosong';
-                          }
-                          if (value.length < 6) {
-                            return 'Kata sandi minimal 6 karakter';
-                          }
-                          return null;
-                        },
-                      ),
-                      const SizedBox(height: 16),
-
-                      // Tombol Masuk dengan Loading
-                      SizedBox(
-                        width: double.infinity,
-                        height: 50,
-                        child: ElevatedButton(
-                          onPressed: _isLoading ? null : _handleLogin, // Matikan tombol jika loading
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: AppTheme.primary,
-                            foregroundColor: AppTheme.onPrimary,
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(25)),
-                          ),
-                          child: _isLoading
-                              ? const SizedBox(
-                            width: 24,
-                            height: 24,
-                            child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2),
-                          )
-                              : Text("Masuk", style: AppTheme.labelLg.copyWith(color: AppTheme.onPrimary)),
+                    ),
+                    const SizedBox(height: 22),
+                    Card(
+                      margin: EdgeInsets.zero,
+                      child: Padding(
+                        padding: const EdgeInsets.all(18),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            CustomTextField(
+                              label: 'Email orang tua',
+                              hintText: 'Email orang tua',
+                              prefixIcon: Icons.mail_outline,
+                              controller: _emailController,
+                              keyboardType: TextInputType.emailAddress,
+                              textInputAction: TextInputAction.next,
+                              enabled: !_isLoading,
+                              validator: (value) {
+                                if (value == null || value.trim().isEmpty) {
+                                  return 'Email tidak boleh kosong';
+                                }
+                                if (!value.contains('@')) {
+                                  return 'Format email tidak valid';
+                                }
+                                return null;
+                              },
+                            ),
+                            const SizedBox(height: 16),
+                            CustomTextField(
+                              label: 'Kata sandi',
+                              hintText: 'Kata sandi',
+                              prefixIcon: Icons.lock_outline,
+                              controller: _passwordController,
+                              isPassword: true,
+                              textInputAction: TextInputAction.done,
+                              enabled: !_isLoading,
+                              validator: (value) {
+                                if (value == null || value.isEmpty) {
+                                  return 'Kata sandi tidak boleh kosong';
+                                }
+                                if (value.length < 6) {
+                                  return 'Kata sandi minimal 6 karakter';
+                                }
+                                return null;
+                              },
+                            ),
+                            Align(
+                              alignment: Alignment.centerRight,
+                              child: TextButton(
+                                onPressed: _isLoading
+                                    ? null
+                                    : () => _notify(
+                                  'Fitur lupa kata sandi belum tersedia.',
+                                ),
+                                child: const Text('Lupa password?'),
+                              ),
+                            ),
+                            ElevatedButton(
+                              onPressed: _isLoading ? null : _handleLogin,
+                              child: _isLoading
+                                  ? const SizedBox(
+                                width: 22,
+                                height: 22,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
+                              )
+                                  : const Text('Masuk →'),
+                            ),
+                          ],
                         ),
                       ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 32),
-
-                // Navigate to Register
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text("Belum punya akun? ", style: AppTheme.bodyMd.copyWith(color: AppTheme.onSurfaceVariant)),
-                    GestureDetector(
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (context) => const RegisterScreen()),
-                        );
-                      },
-                      child: Text("Daftar", style: AppTheme.labelLg.copyWith(color: AppTheme.primary, fontWeight: FontWeight.bold)),
+                    ),
+                    const SizedBox(height: 20),
+                    Text(
+                      'atau masuk dengan',
+                      textAlign: TextAlign.center,
+                      style: AppTheme.bodySm,
+                    ),
+                    const SizedBox(height: 10),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: OutlinedButton(
+                            onPressed: _isLoading
+                                ? null
+                                : () => _notify('Login Google belum tersedia.'),
+                            child: const Text('Google'),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: OutlinedButton(
+                            onPressed: _isLoading
+                                ? null
+                                : () => _notify('Login Apple belum tersedia.'),
+                            child: const Text('Apple'),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 6),
+                    Wrap(
+                      alignment: WrapAlignment.center,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        Text('Belum punya akun?', style: AppTheme.bodyMd),
+                        TextButton(
+                          onPressed: _isLoading
+                              ? null
+                              : () => Navigator.of(context).push(
+                            MaterialPageRoute(
+                              builder: (_) => const RegisterScreen(),
+                            ),
+                          ),
+                          child: const Text('Daftar'),
+                        ),
+                      ],
                     ),
                   ],
                 ),
-              ],
+              ),
             ),
           ),
         ),

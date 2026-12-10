@@ -5,6 +5,8 @@ class GrowthRecord {
   final String note;
   final List<String> conditions;
   final String facility;
+  final double? headCircumference;
+  final double? upperArmCircumference;
 
   GrowthRecord({
     required this.date,
@@ -13,11 +15,15 @@ class GrowthRecord {
     this.note = '',
     this.conditions = const [],
     this.facility = '',
+    this.headCircumference,
+    this.upperArmCircumference,
   });
 
   Map<String, dynamic> toJson() => {
     'date': date, 'weight': weight, 'height': height,
     'note': note, 'conditions': conditions, 'facility': facility,
+    if (headCircumference != null) 'headCircumference': headCircumference,
+    if (upperArmCircumference != null) 'upperArmCircumference': upperArmCircumference,
   };
 
   factory GrowthRecord.fromJson(Map<String, dynamic> json) => GrowthRecord(
@@ -27,6 +33,8 @@ class GrowthRecord {
     note: json['note']?.toString() ?? '',
     conditions: (json['conditions'] as List?)?.map((e) => e.toString()).toList() ?? <String>[],
     facility: json['facility']?.toString() ?? '',
+    headCircumference: (json['headCircumference'] as num?)?.toDouble(),
+    upperArmCircumference: (json['upperArmCircumference'] as num?)?.toDouble(),
   );
 }
 

@@ -1,0 +1,22 @@
+# IDE configuration
+.idea/
+.vscode/
+*.iml
+
+# Environment and sensitive files
+.env
+.env.*
+!.env.example
+
+# Flutter generated files
+.dart_tool/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# Dependency backup
+/mobile/pubspec.lock.backup
+
+# Operating system files
+.DS_Store
+Thumbs.db
