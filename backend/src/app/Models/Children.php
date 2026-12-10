@@ -23,6 +23,6 @@ class Children extends Model
 
     public function user(): BelongsTo { return $this->belongsTo(User::class); }
     public function riwayatPertumbuhan(): HasMany { return $this->hasMany(RiwayatPertumbuhan::class, 'child_id'); }
-    public function alergen(): BelongsToMany { return $this->belongsToMany(Alergen::class, 'alergi_anak', 'child_id', 'alergen_id')->withTimestamps(); }
+    public function alergen(): BelongsToMany { return $this->belongsToMany(Alergen::class, 'alergen_anak', 'child_id', 'alergen_id')->withTimestamps(); }
 
 }
