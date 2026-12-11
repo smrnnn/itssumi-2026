@@ -10,3 +10,7 @@ src/node_modules/
 # Environment files
 .env
 src/.env
+
+# Local SSL certificates
+/nginx/ssl/*.key
+/nginx/ssl/*.crt
