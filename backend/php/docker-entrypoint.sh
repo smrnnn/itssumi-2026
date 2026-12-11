@@ -20,7 +20,7 @@ if [ ! -f /var/www/html/.env ]; then
   cat <<EOF > /var/www/html/.env
 APP_NAME="${PROJECT_NAME}"
 APP_ENV=local
-APP_KEY=base64:jU6xg8sp9ia37ypFlTVk1CAFx6MmeXRukO1W987uUzI=
+APP_KEY=
 APP_DEBUG=true
 APP_TIMEZONE='Asia/Jakarta'
 APP_URL="https://${PROJECT_NAME}.test"
@@ -96,7 +96,7 @@ else
   cat <<EOF > /var/www/html/.env
 APP_NAME="${PROJECT_NAME}"
 APP_ENV=local
-APP_KEY=base64:jU6xg8sp9ia37ypFlTVk1CAFx6MmeXRukO1W987uUzI=
+APP_KEY=
 APP_DEBUG=true
 APP_TIMEZONE='Asia/Jakarta'
 APP_URL="https://${PROJECT_NAME}.test"
@@ -197,10 +197,12 @@ if [ ! -d /var/www/html/vendor ]; then
 fi
 
 # Step 5: Generate app key if not already present
-if [ ! -f /var/www/html/storage/oauth-private.key ]; then
-  echo "🔐 Generating Laravel app key..."
-  php artisan key:generate --force
+if ! php -r 'require "/var/www/html/vendor/autoload.php"; $env = Dotenv\Dotenv::createArrayBacked("/var/www/html")->load(); exit(empty($env["APP_KEY"]) ? 1 : 0);'; then
+  echo "ERROR: Laravel APP_KEY is missing."
+  exit 1
 fi
+
+echo "Laravel APP_KEY preserved."
 
 # Step 6: Create necessary folders and set permissions
 echo "🔧 Fixing permissions..."
@@ -209,12 +211,12 @@ chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache
 chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache
 
 # Step 7: Run database migrations
-echo "🗃️ Running migrations..."
-php artisan migrate --force
+echo "Automatic migrations disabled."
+# Run php artisan migrate manually when required.
 
 # Step 8: Run custom project init command
-echo "🚀 Running project:init..."
-php artisan project:init || true
+echo "Automatic project initialization disabled."
+# project:init is destructive and must not run on startup.
 
 # Step 9: Create storage symbolic link
 echo "🔗 Creating storage link..."
