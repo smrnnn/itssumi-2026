@@ -15,7 +15,7 @@ class Alergen extends Model
     ];
 
 
-    public function children(): BelongsToMany { return $this->belongsToMany(Children::class, 'alergi_anak', 'alergen_id', 'child_id')->withTimestamps(); }
+    public function children(): BelongsToMany { return $this->belongsToMany(Children::class, 'alergen_anak', 'alergen_id', 'child_id')->withTimestamps(); }
     public function menuMakanan(): BelongsToMany { return $this->belongsToMany(MenuMakanan::class, 'alergen_menu', 'alergen_id', 'menu_makanan_id')->withTimestamps(); }
 
 }
