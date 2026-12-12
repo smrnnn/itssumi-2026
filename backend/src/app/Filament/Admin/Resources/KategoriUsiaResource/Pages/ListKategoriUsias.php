@@ -3,7 +3,6 @@
 namespace App\Filament\Admin\Resources\KategoriUsiaResource\Pages;
 
 use App\Filament\Admin\Resources\KategoriUsiaResource;
-use Filament\Actions;
 use Filament\Resources\Pages\ListRecords;
 
 class ListKategoriUsias extends ListRecords
@@ -12,8 +11,11 @@ class ListKategoriUsias extends ListRecords
 
     protected function getHeaderActions(): array
     {
-        return [
-            Actions\CreateAction::make(),
-        ];
+        return [];
+    }
+
+    public function getSubheading(): ?string
+    {
+        return 'Referensi kebutuhan gizi harian berdasarkan Permenkes Nomor 28 Tahun 2019. Data hanya dapat dibaca.';
     }
 }
