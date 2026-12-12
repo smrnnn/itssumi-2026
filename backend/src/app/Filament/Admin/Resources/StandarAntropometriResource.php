@@ -9,6 +9,7 @@ use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Model;
 
 class StandarAntropometriResource extends Resource
 {
@@ -20,11 +21,33 @@ class StandarAntropometriResource extends Resource
     protected static ?string $pluralModelLabel = 'Standar Antropometri';
     protected static ?string $navigationGroup = 'Referensi Gizi';
 
+    protected static ?int $navigationSort = 3;
+
+    public static function canCreate(): bool
+    {
+        return false;
+    }
+
+    public static function canEdit(Model $record): bool
+    {
+        return false;
+    }
+
+    public static function canDelete(Model $record): bool
+    {
+        return false;
+    }
+
+    public static function canDeleteAny(): bool
+    {
+        return false;
+    }
+
     public static function form(Form $form): Form
     {
         return $form->schema([
             Forms\Components\Section::make('Standar Antropometri Resmi')->description(
-                'Data standar harus bersumber dari tabel resmi Permenkes No. 2 Tahun 2020; tidak boleh diisi menggunakan perkiraan.'
+                'Referensi WHO Child Growth Standards. Acuan penilaian status gizi: Permenkes No. 2 Tahun 2020. Data hanya dapat dibaca.'
             )->schema([
                 Forms\Components\Select::make('jenis_kelamin')->label('Jenis Kelamin')
                     ->options(['L' => 'Laki-laki', 'P' => 'Perempuan'])->disabled(),
@@ -53,7 +76,12 @@ class StandarAntropometriResource extends Resource
                 Tables\Columns\TextColumn::make('ukuran_cm')->label('Ukuran (cm)')->sortable(),
                 Tables\Columns\TextColumn::make('sd_min_3')->label('-3 SD'),
                 Tables\Columns\TextColumn::make('sd_min_2')->label('-2 SD'),
+                Tables\Columns\TextColumn::make('sd_min_1')->label('-1 SD')->toggleable(isToggledHiddenByDefault: true),
                 Tables\Columns\TextColumn::make('median')->label('Median'),
+                Tables\Columns\TextColumn::make('sd_plus_1')->label('+1 SD')->toggleable(isToggledHiddenByDefault: true),
+                Tables\Columns\TextColumn::make('l')->label('L')->toggleable(isToggledHiddenByDefault: true),
+                Tables\Columns\TextColumn::make('m')->label('M')->toggleable(isToggledHiddenByDefault: true),
+                Tables\Columns\TextColumn::make('s')->label('S')->toggleable(isToggledHiddenByDefault: true),
                 Tables\Columns\TextColumn::make('sd_plus_2')->label('+2 SD'),
                 Tables\Columns\TextColumn::make('sd_plus_3')->label('+3 SD'),
                 Tables\Columns\TextColumn::make('sumber')->label('Sumber')->toggleable(isToggledHiddenByDefault: true),
