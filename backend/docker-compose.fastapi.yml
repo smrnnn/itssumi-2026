@@ -1,0 +1,26 @@
+services:
+  fastapi:
+    build:
+      context: ./fastapi
+      dockerfile: Dockerfile
+
+    container_name: itssumi_fastapi
+
+    env_file:
+      - ./fastapi/.env
+
+    ports:
+      - "127.0.0.1:${ITSSUMI_API_PORT:-8000}:8000"
+
+    restart: unless-stopped
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5)"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
