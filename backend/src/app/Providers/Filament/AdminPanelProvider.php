@@ -49,11 +49,17 @@ class AdminPanelProvider extends PanelProvider
             ->discoverClusters(in: app_path('Filament/Admin/Clusters'), for: 'App\\Filament\\Admin\\Clusters')
             ->discoverWidgets(in: app_path('Filament/Admin/Widgets'), for: 'App\\Filament\\Admin\\Widgets')
             ->widgets([
-                \Awcodes\Overlook\Widgets\OverlookWidget::class,
+
             ])
             ->navigationGroups([
                 NavigationGroup::make()
                     ->label('Administration'),
+                NavigationGroup::make()
+                    ->label('Manajemen Menu'),
+                NavigationGroup::make()
+                    ->label('Data Pengguna'),
+                NavigationGroup::make()
+                    ->label('Referensi Gizi'),
             ])
             ->userMenuItems([
                 'profile' => MenuItem::make()

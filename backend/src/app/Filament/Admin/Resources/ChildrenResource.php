@@ -4,11 +4,11 @@ namespace App\Filament\Admin\Resources;
 
 use App\Filament\Admin\Resources\ChildrenResource\Pages;
 use App\Models\Children;
-use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Model;
 
 class ChildrenResource extends Resource
 {
@@ -20,20 +20,31 @@ class ChildrenResource extends Resource
     protected static ?string $pluralModelLabel = 'Data Anak';
     protected static ?string $navigationGroup = 'Data Pengguna';
 
+    protected static ?int $navigationSort = 1;
+
+    public static function canCreate(): bool
+    {
+        return false;
+    }
+
+    public static function canEdit(Model $record): bool
+    {
+        return false;
+    }
+
+    public static function canDelete(Model $record): bool
+    {
+        return false;
+    }
+
+    public static function canDeleteAny(): bool
+    {
+        return false;
+    }
+
     public static function form(Form $form): Form
     {
-        return $form->schema([
-            Forms\Components\Section::make('Data Anak')->schema([
-                Forms\Components\Select::make('user_id')->label('Orang Tua / Akun')
-                    ->options(fn () => \App\Models\User::query()->orderBy('name')->pluck('name', 'id')->all())
-                    ->searchable()->required(),
-                Forms\Components\TextInput::make('nama')->label('Nama Anak')->required()->maxLength(150),
-                Forms\Components\DatePicker::make('tanggal_lahir')->label('Tanggal Lahir')
-                    ->maxDate(now())->required(),
-                Forms\Components\Select::make('jenis_kelamin')->label('Jenis Kelamin')
-                    ->options(['L' => 'Laki-laki', 'P' => 'Perempuan'])->required(),
-            ])->columns(2),
-        ]);
+        return $form->schema([]);
     }
 
     public static function table(Table $table): Table
@@ -43,10 +54,25 @@ class ChildrenResource extends Resource
                 Tables\Columns\TextColumn::make('nama')->label('Anak')->searchable(),
                 Tables\Columns\TextColumn::make('user.name')->label('Orang Tua')->searchable(),
                 Tables\Columns\TextColumn::make('tanggal_lahir')->label('Tanggal Lahir')->date('d M Y')->sortable(),
+                Tables\Columns\TextColumn::make('usia')
+                    ->label('Usia Saat Ini')
+                    ->getStateUsing(fn (Children $record): string =>
+                        $record->tanggal_lahir === null
+                        || $record->tanggal_lahir->isFuture()
+                            ? '—'
+                            : ((int) $record->tanggal_lahir->diffInMonths(today())) . ' bulan'
+                    ),
                 Tables\Columns\TextColumn::make('jenis_kelamin')->label('JK')->formatStateUsing(fn ($state) => $state === 'L' ? 'Laki-laki' : 'Perempuan'),
             ])
-            ->filters([])
-            ->actions([Tables\Actions\EditAction::make()])
+            ->filters([
+                Tables\Filters\SelectFilter::make('jenis_kelamin')
+                    ->label('Jenis Kelamin')
+                    ->options([
+                        'L' => 'Laki-laki',
+                        'P' => 'Perempuan',
+                    ]),
+            ])
+            ->actions([])
             ->bulkActions([]);
     }
 
@@ -59,8 +85,6 @@ class ChildrenResource extends Resource
     {
         return [
             'index' => Pages\ListChildrens::route('/'),
-            'create' => Pages\CreateChildren::route('/create'),
-            'edit' => Pages\EditChildren::route('/{record}/edit'),
         ];
     }
 }

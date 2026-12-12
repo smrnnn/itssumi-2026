@@ -19,6 +19,7 @@ class AlergenMenuResource extends Resource
     protected static ?string $modelLabel = 'Alergen Menu';
     protected static ?string $pluralModelLabel = 'Alergen Menu';
     protected static ?string $navigationGroup = 'Manajemen Menu';
+    protected static ?int $navigationSort = 3;
 
     public static function form(Form $form): Form
     {

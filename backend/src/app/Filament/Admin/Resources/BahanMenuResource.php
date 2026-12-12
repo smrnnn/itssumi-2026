@@ -19,6 +19,7 @@ class BahanMenuResource extends Resource
     protected static ?string $modelLabel = 'Bahan Menu';
     protected static ?string $pluralModelLabel = 'Bahan Menu';
     protected static ?string $navigationGroup = 'Manajemen Menu';
+    protected static ?int $navigationSort = 2;
 
     public static function form(Form $form): Form
     {

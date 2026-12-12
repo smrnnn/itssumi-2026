@@ -3,7 +3,6 @@
 namespace App\Filament\Admin\Resources\RiwayatPertumbuhanResource\Pages;
 
 use App\Filament\Admin\Resources\RiwayatPertumbuhanResource;
-use Filament\Actions;
 use Filament\Resources\Pages\ListRecords;
 
 class ListRiwayatPertumbuhans extends ListRecords
@@ -12,8 +11,11 @@ class ListRiwayatPertumbuhans extends ListRecords
 
     protected function getHeaderActions(): array
     {
-        return [
-            Actions\CreateAction::make(),
-        ];
+        return [];
+    }
+
+    public function getSubheading(): ?string
+    {
+        return 'Data pengguna dari aplikasi ItsSumi. Data hanya dapat dibaca.';
     }
 }

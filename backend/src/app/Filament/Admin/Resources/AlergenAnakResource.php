@@ -4,11 +4,11 @@ namespace App\Filament\Admin\Resources;
 
 use App\Filament\Admin\Resources\AlergenAnakResource\Pages;
 use App\Models\AlergenAnak;
-use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Model;
 
 class AlergenAnakResource extends Resource
 {
@@ -20,18 +20,31 @@ class AlergenAnakResource extends Resource
     protected static ?string $pluralModelLabel = 'Alergi Anak';
     protected static ?string $navigationGroup = 'Data Pengguna';
 
+    protected static ?int $navigationSort = 2;
+
+    public static function canCreate(): bool
+    {
+        return false;
+    }
+
+    public static function canEdit(Model $record): bool
+    {
+        return false;
+    }
+
+    public static function canDelete(Model $record): bool
+    {
+        return false;
+    }
+
+    public static function canDeleteAny(): bool
+    {
+        return false;
+    }
+
     public static function form(Form $form): Form
     {
-        return $form->schema([
-            Forms\Components\Section::make('Alergi Anak')->schema([
-                Forms\Components\Select::make('child_id')->label('Anak')
-                    ->options(fn () => \App\Models\Children::query()->orderBy('nama')->pluck('nama', 'id')->all())
-                    ->searchable()->required(),
-                Forms\Components\Select::make('alergen_id')->label('Alergen')
-                    ->options(fn () => \App\Models\Alergen::query()->orderBy('nama')->pluck('nama', 'id')->all())
-                    ->searchable()->required(),
-            ])->columns(2),
-        ]);
+        return $form->schema([]);
     }
 
     public static function table(Table $table): Table
@@ -42,7 +55,7 @@ class AlergenAnakResource extends Resource
                 Tables\Columns\TextColumn::make('alergen.nama')->label('Alergen')->searchable(),
             ])
             ->filters([])
-            ->actions([Tables\Actions\EditAction::make()])
+            ->actions([])
             ->bulkActions([]);
     }
 
@@ -55,8 +68,6 @@ class AlergenAnakResource extends Resource
     {
         return [
             'index' => Pages\ListAlergenAnaks::route('/'),
-            'create' => Pages\CreateAlergenAnak::route('/create'),
-            'edit' => Pages\EditAlergenAnak::route('/{record}/edit'),
         ];
     }
 }

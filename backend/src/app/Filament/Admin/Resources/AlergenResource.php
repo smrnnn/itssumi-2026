@@ -23,6 +23,7 @@ class AlergenResource extends Resource
     protected static ?string $pluralModelLabel = 'Daftar Alergen';
 
     protected static ?string $navigationGroup = 'Referensi Gizi';
+    protected static ?int $navigationSort = 1;
 
     public static function form(Form $form): Form
     {
