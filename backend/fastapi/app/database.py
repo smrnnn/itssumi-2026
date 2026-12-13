@@ -18,6 +18,7 @@ DATABASE_URL = URL.create(
 engine = create_engine(
     DATABASE_URL,
     pool_pre_ping=True,
+    hide_parameters=True,
     pool_recycle=1800,
     connect_args={
         "connect_timeout": 5,

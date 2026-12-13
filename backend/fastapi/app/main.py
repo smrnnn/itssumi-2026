@@ -3,6 +3,7 @@ from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
 from app.database import engine
+from app.routers.auth import router as auth_router
 
 
 app = FastAPI(
@@ -52,3 +53,20 @@ def database_health():
             status_code=503,
             detail="Database connection unavailable",
         )
+
+
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+
+
+@app.exception_handler(RequestValidationError)
+async def validation_error_handler(request, exc):
+    return JSONResponse(
+        status_code=422,
+        content={
+            "detail": "Data yang dimasukkan tidak valid."
+        },
+    )
+
+
+app.include_router(auth_router)
