@@ -905,6 +905,212 @@ print("PASS: Tanggal lahir sebelumnya tetap terlindungi.")
 
 print("SELURUH PENGUJIAN RIWAYAT PERTUMBUHAN BERHASIL.")
 
+
+# ==========================================
+# PENGUJIAN MENU MAKANAN
+# ==========================================
+
+menu_path = "/api/v1/menus"
+
+with engine.begin() as connection:
+
+    kategori_id = connection.execute(
+        text("""
+            SELECT id FROM kategori_usia
+            WHERE usia_min_bulan = 6
+            LIMIT 1
+        """)
+    ).scalar_one()
+
+    def insert_test_menu(nama, jenis, aktif):
+
+        result = connection.execute(
+            text("""
+                INSERT INTO menu_makanan (
+                    kategori_usia_id,
+                    nama,
+                    jenis_menu,
+                    deskripsi,
+                    cara_membuat,
+                    usia_min_bulan,
+                    usia_max_bulan,
+                    aktif,
+                    created_at,
+                    updated_at
+                )
+                VALUES (
+                    :kategori_id,
+                    :nama,
+                    :jenis,
+                    'Data pengujian',
+                    'Langkah pengujian',
+                    6, 11, :aktif,
+                    NOW(), NOW()
+                )
+            """),
+            {
+                "kategori_id": kategori_id,
+                "nama": nama,
+                "jenis": jenis,
+                "aktif": aktif,
+            },
+        )
+
+        return int(result.lastrowid)
+
+    menu_utama = insert_test_menu(
+        "Menu Utama Test", "utama", 1
+    )
+
+    menu_selingan = insert_test_menu(
+        "Menu Selingan Test", "selingan", 1
+    )
+
+    menu_draft = insert_test_menu(
+        "Menu Draft Test", "utama", 0
+    )
+
+    connection.execute(
+        text("""
+            INSERT INTO bahan_menu (
+                menu_makanan_id,
+                nama_bahan,
+                jumlah,
+                satuan,
+                urutan
+            )
+            VALUES
+                (:menu_id, 'Bahan Kedua', 20, 'gram', 2),
+                (:menu_id, 'Bahan Pertama', 10, 'gram', 1)
+        """),
+        {"menu_id": menu_utama},
+    )
+
+    allergen_id = connection.execute(
+        text("SELECT id FROM alergen ORDER BY id LIMIT 1")
+    ).scalar_one()
+
+    connection.execute(
+        text("""
+            INSERT INTO alergen_menu (
+                menu_makanan_id,
+                alergen_id
+            )
+            VALUES (:menu_id, :alergen_id)
+        """),
+        {
+            "menu_id": menu_utama,
+            "alergen_id": allergen_id,
+        },
+    )
+
+print("PASS: Data menu pengujian disiapkan.")
+
+expect(
+    client.get(menu_path),
+    401,
+    "Menu tanpa JWT ditolak",
+)
+
+expect(
+    client.get(f"{menu_path}/{menu_utama}"),
+    401,
+    "Detail menu tanpa JWT ditolak",
+)
+
+response = client.get(
+    menu_path,
+    headers=parent_a,
+)
+
+expect(response, 200, "Daftar menu berhasil diambil")
+
+assert {item["id"] for item in response.json()} == {
+    menu_utama,
+    menu_selingan,
+}
+
+print("PASS: Hanya menu aktif yang ditampilkan.")
+
+for jenis, expected_id in [
+    ("utama", menu_utama),
+    ("selingan", menu_selingan),
+]:
+    response = client.get(
+        menu_path,
+        headers=parent_a,
+        params={"jenis_menu": jenis},
+    )
+
+    assert response.status_code == 200
+    assert [item["id"] for item in response.json()] == [
+        expected_id
+    ]
+
+    print(f"PASS: Filter menu {jenis} berhasil.")
+
+expect(
+    client.get(
+        menu_path,
+        headers=parent_a,
+        params={"jenis_menu": "tidak-valid"},
+    ),
+    422,
+    "Jenis menu tidak valid ditolak",
+)
+
+response = client.get(
+    menu_path,
+    headers=parent_a,
+    params={"limit": 1, "offset": 1},
+)
+
+assert response.status_code == 200
+assert len(response.json()) == 1
+
+print("PASS: Pagination menu berhasil.")
+
+response = client.get(
+    f"{menu_path}/{menu_utama}",
+    headers=parent_a,
+)
+
+expect(response, 200, "Detail menu berhasil diambil")
+
+detail = response.json()
+
+assert detail["cara_membuat"] == "Langkah pengujian"
+assert detail["energi_kkal"] is None
+
+assert [item["urutan"] for item in detail["bahan"]] == [1, 2]
+
+assert detail["alergen"][0]["id"] == allergen_id
+
+print("PASS: Bahan menu tampil berurutan.")
+print("PASS: Referensi alergen menu tersedia.")
+print("PASS: Cara membuat menu tersedia.")
+print("PASS: Nilai gizi kosong tidak dianggap nol.")
+
+expect(
+    client.get(
+        f"{menu_path}/{menu_draft}",
+        headers=parent_a,
+    ),
+    404,
+    "Akses menu draft ditolak",
+)
+
+expect(
+    client.get(
+        f"{menu_path}/999999",
+        headers=parent_a,
+    ),
+    404,
+    "Menu tidak ditemukan ditangani",
+)
+
+print("SELURUH PENGUJIAN MENU MAKANAN BERHASIL.")
+
 # Pengujian pembatasan percobaan login.
 attempt = {
     "email": "rate-limit@example.com",

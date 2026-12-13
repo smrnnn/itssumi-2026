@@ -85,3 +85,8 @@ app.include_router(children_router)
 from app.routers.growth import router as growth_router
 
 app.include_router(growth_router)
+
+
+from app.routers.menus import router as menus_router
+
+app.include_router(menus_router)
