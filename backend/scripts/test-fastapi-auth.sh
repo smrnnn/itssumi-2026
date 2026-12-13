@@ -74,7 +74,7 @@ dump_db \
     --skip-triggers \
     --skip-add-locks \
     --skip-disable-keys \
-    itssumi roles permissions role_has_permissions \
+    itssumi roles permissions role_has_permissions alergen \
     | root_db "$db"
 
 echo "PASS: Database pengujian siap."
@@ -125,6 +125,21 @@ php_test=(
 "${php_test[@]}" php artisan migrate \
     --path=database/migrations/2026_12_12_000004_create_mobile_auth_sessions_table.php \
     --force
+
+
+# Migration batas satu profil anak per akun.
+index_count=$(root_db --batch --skip-column-names "$db" -e "
+    SELECT COUNT(*)
+    FROM information_schema.STATISTICS
+    WHERE TABLE_SCHEMA = DATABASE()
+      AND TABLE_NAME = 'children'
+      AND INDEX_NAME = 'children_user_id_unique'
+      AND NON_UNIQUE = 0;
+")
+
+if [[ "$index_count" == 0 ]]; then
+    "${php_test[@]}" php artisan migrate         --path=database/migrations/2026_12_13_000005_add_unique_user_id_to_children_table.php         --force
+fi
 
 # Jalankan pengujian FastAPI.
 docker exec -i \

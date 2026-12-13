@@ -75,3 +75,8 @@ app.include_router(auth_router)
 from app.routers.profile import router as profile_router
 
 app.include_router(profile_router)
+
+
+from app.routers.children import router as children_router
+
+app.include_router(children_router)

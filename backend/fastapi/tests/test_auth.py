@@ -457,6 +457,237 @@ expect(
     "Login dengan password baru berhasil",
 )
 
+
+# ==========================================
+# PENGUJIAN DATA ANAK DAN ALERGI
+# ==========================================
+
+from datetime import datetime, timedelta, timezone
+from sqlalchemy.exc import IntegrityError
+
+
+children_path = "/api/v1/children"
+
+
+def create_parent(email):
+    response = client.post(
+        base + "/register",
+        json={
+            "name": "Test Orang Tua",
+            "email": email,
+            "password": "Parent-Test-123",
+            "password_confirmation": "Parent-Test-123",
+        },
+    )
+    assert response.status_code == 201
+    return headers(response.json()["access_token"])
+
+
+parent_a = create_parent("parent-a@example.com")
+parent_b = create_parent("parent-b@example.com")
+
+today = datetime.now(
+    timezone(timedelta(hours=7))
+).date()
+
+child_data = {
+    "nama": "Anak Pengujian",
+    "tanggal_lahir": (today - timedelta(days=365)).isoformat(),
+    "jenis_kelamin": "L",
+}
+
+expect(
+    client.get(children_path),
+    401,
+    "Data anak tanpa JWT ditolak",
+)
+
+expect(
+    client.post(
+        children_path,
+        headers=parent_a,
+        json={**child_data, "tanggal_lahir": (today + timedelta(days=1)).isoformat()},
+    ),
+    422,
+    "Tanggal lahir masa depan ditolak",
+)
+
+expect(
+    client.post(
+        children_path,
+        headers=parent_a,
+        json={**child_data, "tanggal_lahir": (today - timedelta(days=2190)).isoformat()},
+    ),
+    422,
+    "Usia di luar batas balita ditolak",
+)
+
+response = client.post(
+    children_path,
+    headers=parent_a,
+    json=child_data,
+)
+
+expect(response, 201, "Profil anak berhasil dibuat")
+
+child_id = response.json()["id"]
+detail_path = f"{children_path}/{child_id}"
+
+expect(
+    client.post(
+        children_path,
+        headers=parent_a,
+        json=child_data,
+    ),
+    409,
+    "Profil anak ganda ditolak",
+)
+
+# Pastikan batas unik juga berlaku di database.
+try:
+    with engine.begin() as connection:
+        connection.execute(
+            text("""
+                INSERT INTO children
+                    (user_id, nama, tanggal_lahir, jenis_kelamin)
+                SELECT user_id, nama, tanggal_lahir, jenis_kelamin
+                FROM children
+                WHERE id = :id
+            """),
+            {"id": child_id},
+        )
+except IntegrityError as error:
+    assert error.orig.args[0] == 1062
+    print("PASS: Database menolak profil anak ganda.")
+else:
+    raise AssertionError("Batas unik belum diterapkan.")
+
+response = client.get(children_path, headers=parent_a)
+
+assert response.status_code == 200
+assert len(response.json()) == 1
+assert response.json()[0]["id"] == child_id
+
+print("PASS: Daftar anak milik orang tua berhasil diambil.")
+
+response = client.get(children_path, headers=parent_b)
+
+assert response.status_code == 200
+assert response.json() == []
+
+print("PASS: Data anak tidak tercampur antar akun.")
+
+expect(
+    client.get(detail_path, headers=parent_a),
+    200,
+    "Detail anak sendiri berhasil diakses",
+)
+
+expect(
+    client.get(detail_path, headers=parent_b),
+    404,
+    "Detail anak pengguna lain ditolak",
+)
+
+expect(
+    client.patch(
+        detail_path,
+        headers=parent_b,
+        json={"nama": "Nama Tidak Sah"},
+    ),
+    404,
+    "Perubahan anak pengguna lain ditolak",
+)
+
+response = client.patch(
+    detail_path,
+    headers=parent_a,
+    json={"nama": "Nama Anak Baru"},
+)
+
+expect(response, 200, "Edit profil anak berhasil")
+
+assert response.json()["nama"] == "Nama Anak Baru"
+
+# Pengujian alergen.
+response = client.get(
+    "/api/v1/allergens",
+    headers=parent_a,
+)
+
+expect(response, 200, "Referensi alergen berhasil diambil")
+
+allergen_ids = [item["id"] for item in response.json()]
+assert len(allergen_ids) == 8
+
+selected = allergen_ids[:2]
+allergy_path = detail_path + "/allergies"
+
+response = client.put(
+    allergy_path,
+    headers=parent_a,
+    json={"alergen_ids": selected},
+)
+
+expect(response, 200, "Alergi anak berhasil disimpan")
+
+assert {item["id"] for item in response.json()} == set(selected)
+
+expect(
+    client.put(
+        allergy_path,
+        headers=parent_a,
+        json={"alergen_ids": [max(allergen_ids) + 1]},
+    ),
+    422,
+    "Referensi alergen tidak valid ditolak",
+)
+
+expect(
+    client.put(
+        allergy_path,
+        headers=parent_a,
+        json={"alergen_ids": [selected[0], selected[0]]},
+    ),
+    422,
+    "Alergen duplikat ditolak",
+)
+
+expect(
+    client.get(allergy_path, headers=parent_b),
+    404,
+    "Akses alergi anak pengguna lain ditolak",
+)
+
+expect(
+    client.put(
+        allergy_path,
+        headers=parent_b,
+        json={"alergen_ids": []},
+    ),
+    404,
+    "Perubahan alergi pengguna lain ditolak",
+)
+
+response = client.get(allergy_path, headers=parent_a)
+
+assert response.status_code == 200
+assert {item["id"] for item in response.json()} == set(selected)
+
+print("PASS: Data alergi sebelumnya tetap terlindungi.")
+
+response = client.put(
+    allergy_path,
+    headers=parent_a,
+    json={"alergen_ids": []},
+)
+
+assert response.status_code == 200
+assert response.json() == []
+
+print("PASS: Pembaruan daftar alergi kosong berhasil.")
+print("SELURUH PENGUJIAN DATA ANAK DAN ALERGI BERHASIL.")
+
 # Pengujian pembatasan percobaan login.
 attempt = {
     "email": "rate-limit@example.com",
