@@ -1111,6 +1111,140 @@ expect(
 
 print("SELURUH PENGUJIAN MENU MAKANAN BERHASIL.")
 
+
+# ==========================================
+# PENGUJIAN USIA DAN AKG
+# ==========================================
+
+from datetime import date
+from app.services.nutrition import (
+    calculate_age,
+    get_akg,
+    InvalidAgeError,
+)
+
+birth = date(2020, 1, 15)
+
+assert calculate_age(
+    birth, date(2020, 1, 15)
+) == (0, 0)
+
+assert calculate_age(
+    birth, date(2020, 7, 14)
+)[1] == 5
+
+assert calculate_age(
+    birth, date(2020, 7, 15)
+)[1] == 6
+
+assert calculate_age(
+    birth, date(2021, 1, 14)
+)[1] == 11
+
+assert calculate_age(
+    birth, date(2021, 1, 15)
+)[1] == 12
+
+print("PASS: Perhitungan batas usia anak benar.")
+
+expected = [
+    (date(2020, 1, 15), (550, 9, 31, 59, 0, 700)),
+    (date(2020, 7, 14), (550, 9, 31, 59, 0, 700)),
+    (date(2020, 7, 15), (800, 15, 35, 105, 11, 900)),
+    (date(2021, 1, 14), (800, 15, 35, 105, 11, 900)),
+    (date(2021, 1, 15), (1350, 20, 45, 215, 19, 1150)),
+    (date(2024, 1, 14), (1350, 20, 45, 215, 19, 1150)),
+    (date(2024, 1, 15), (1400, 25, 50, 220, 20, 1450)),
+    (date(2025, 1, 14), (1400, 25, 50, 220, 20, 1450)),
+]
+
+fields = (
+    "energi_kkal",
+    "protein_g",
+    "lemak_g",
+    "karbohidrat_g",
+    "serat_g",
+    "air_ml",
+)
+
+with engine.connect() as connection:
+
+    for reference_date, expected_values in expected:
+
+        result = get_akg(
+            connection,
+            birth,
+            reference_date,
+        )
+
+        actual = tuple(result[field] for field in fields)
+
+        assert actual == expected_values
+
+        print(
+            f"PASS: AKG usia "
+            f"{result['usia_bulan']} bulan sesuai referensi."
+        )
+
+    try:
+        get_akg(
+            connection,
+            birth,
+            date(2025, 1, 15),
+        )
+    except InvalidAgeError:
+        print("PASS: Usia 60 bulan ditolak.")
+    else:
+        raise AssertionError("Batas usia tidak berlaku.")
+
+    try:
+        get_akg(
+            connection,
+            birth,
+            date(2020, 1, 14),
+        )
+    except InvalidAgeError:
+        print("PASS: Tanggal sebelum kelahiran ditolak.")
+    else:
+        raise AssertionError("Tanggal tidak valid diterima.")
+
+akg_path = detail_path + "/nutrition/akg"
+
+expect(
+    client.get(akg_path),
+    401,
+    "AKG tanpa JWT ditolak",
+)
+
+expect(
+    client.get(akg_path, headers=parent_b),
+    404,
+    "Akses AKG anak pengguna lain ditolak",
+)
+
+response = client.get(
+    akg_path,
+    headers=parent_a,
+)
+
+expect(response, 200, "AKG anak berhasil diambil")
+
+result = response.json()
+
+assert result["child_id"] == child_id
+assert result["usia_hari"] == 365
+
+expected_energy = (
+    800 if result["usia_bulan"] == 11 else 1350
+)
+
+assert result["usia_bulan"] in (11, 12)
+assert result["energi_kkal"] == expected_energy
+assert result["sumber"]
+
+print("PASS: API AKG sesuai kelompok usia anak.")
+print("SELURUH PENGUJIAN AKG BERHASIL.")
+
 # Pengujian pembatasan percobaan login.
 attempt = {
     "email": "rate-limit@example.com",
