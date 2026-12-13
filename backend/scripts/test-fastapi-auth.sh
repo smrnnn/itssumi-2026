@@ -74,7 +74,7 @@ dump_db \
     --skip-triggers \
     --skip-add-locks \
     --skip-disable-keys \
-    itssumi roles permissions role_has_permissions alergen kategori_usia \
+    itssumi roles permissions role_has_permissions alergen kategori_usia standar_antropometri \
     | root_db "$db"
 
 echo "PASS: Database pengujian siap."

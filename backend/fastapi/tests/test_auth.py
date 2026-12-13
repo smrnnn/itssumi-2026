@@ -1245,6 +1245,145 @@ assert result["sumber"]
 print("PASS: API AKG sesuai kelompok usia anak.")
 print("SELURUH PENGUJIAN AKG BERHASIL.")
 
+
+# ==========================================
+# PENGUJIAN ANTROPOMETRI
+# ==========================================
+
+from decimal import Decimal
+
+from app.services.anthropometry import (
+    normalize_height,
+    get_age_lms,
+    get_size_lms,
+)
+
+from app.services.zscore import calculate_zscore
+
+assert normalize_height(
+    23, 80, "berdiri"
+) == (Decimal("80.7"), "PB_U", "BB_PB")
+
+assert normalize_height(
+    24, 90, "terlentang"
+) == (Decimal("89.3"), "TB_U", "BB_TB")
+
+assert normalize_height(
+    35, 100, "berdiri"
+) == (Decimal("100"), "TB_U", "BB_TB")
+
+print("PASS: Koreksi posisi pengukuran benar.")
+print("PASS: Pemilihan indeks usia 24 bulan benar.")
+
+with engine.connect() as connection:
+
+    total = connection.execute(
+        text("SELECT COUNT(*) FROM standar_antropometri")
+    ).scalar_one()
+
+    assert total == 852
+
+    print("PASS: Seluruh referensi antropometri tersedia.")
+
+    lms = get_age_lms(
+        connection, "L", "BB_U", 0
+    )
+
+    assert lms == (0.3487, 3.3464, 0.14602)
+
+    assert abs(
+        calculate_zscore("BB_U", 3.3464, *lms)
+    ) < 1e-8
+
+    print("PASS: Parameter LMS sesuai referensi database.")
+
+    female_lms = get_age_lms(
+        connection, "P", "BB_U", 0
+    )
+
+    assert female_lms != lms
+
+    print("PASS: Referensi jenis kelamin berbeda.")
+
+    low = get_size_lms(
+        connection, "L", "BB_TB", Decimal("80.0")
+    )
+
+    high = get_size_lms(
+        connection, "L", "BB_TB", Decimal("80.5")
+    )
+
+    middle = get_size_lms(
+        connection, "L", "BB_TB", Decimal("80.25")
+    )
+
+    for a, b, c in zip(low, high, middle):
+        assert abs(c - (a + b) / 2) < 1e-8
+
+    print("PASS: Interpolasi parameter LMS berhasil.")
+
+    assert get_size_lms(
+        connection, "L", "BB_TB", Decimal("130")
+    ) is None
+
+    print("PASS: Ukuran di luar referensi tidak dipaksakan.")
+
+assessment_path = (
+    detail_path
+    + "/nutrition/assessment/"
+    + str(record_id)
+)
+
+expect(
+    client.get(assessment_path),
+    401,
+    "Penilaian tanpa JWT ditolak",
+)
+
+expect(
+    client.get(assessment_path, headers=parent_b),
+    404,
+    "Penilaian anak pengguna lain ditolak",
+)
+
+response = client.get(
+    assessment_path,
+    headers=parent_a,
+)
+
+expect(response, 200, "Penilaian antropometri berhasil")
+
+result = response.json()
+
+assert result["child_id"] == child_id
+assert result["record_id"] == record_id
+assert result["berat_badan"] == 9.7
+assert result["tinggi_badan_asli"] == 75.5
+assert result["usia_hari"] == 365
+
+assert {
+    item["indeks"] for item in result["hasil"]
+} == {"BB_U", "PB_U", "BB_PB", "IMT_U"}
+
+for item in result["hasil"]:
+    assert item["z_score"] is not None
+
+assert abs(
+    result["imt"] - 9.7 / (0.755 ** 2)
+) < 0.0001
+
+print("PASS: Perhitungan IMT berhasil.")
+print("PASS: Empat indeks antropometri tersedia.")
+
+for item in result["hasil"]:
+    print(
+        item["indeks"],
+        item["z_score"],
+        item["status"],
+    )
+
+print("SELURUH PENGUJIAN ANTROPOMETRI BERHASIL.")
+
 # Pengujian pembatasan percobaan login.
 attempt = {
     "email": "rate-limit@example.com",

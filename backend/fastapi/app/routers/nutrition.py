@@ -69,3 +69,55 @@ def get_child_akg(
             child_id=child.id,
             **result,
         )
+
+
+from app.routers.growth import find_record
+from app.schemas.nutrition import AssessmentResponse
+from app.services.anthropometry import assess_growth
+
+
+@router.get(
+    "/assessment/{record_id}",
+    response_model=AssessmentResponse,
+)
+def get_assessment(
+    child_id: int,
+    record_id: int,
+    context: AuthContext = Depends(get_current_user),
+):
+
+    with engine.connect() as connection:
+
+        child = find_child(
+            connection,
+            child_id,
+            context.user.id,
+        )
+
+        record = find_record(
+            connection,
+            child_id,
+            record_id,
+        )
+
+        try:
+
+            result = assess_growth(
+                connection, child, record
+            )
+
+        except NutritionReferenceError:
+
+            raise HTTPException(
+                status_code=503,
+                detail="Referensi antropometri belum tersedia.",
+            ) from None
+
+        except ValueError:
+
+            raise HTTPException(
+                status_code=422,
+                detail="Data pengukuran perlu diperiksa kembali.",
+            ) from None
+
+        return AssessmentResponse(**result)
