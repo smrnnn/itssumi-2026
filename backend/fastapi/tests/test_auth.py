@@ -282,6 +282,181 @@ expect(
 )
 
 
+
+# ==========================================
+# PENGUJIAN PROFIL DAN UBAH PASSWORD
+# ==========================================
+
+profile_path = "/api/v1/profile"
+
+profile_account = {
+    "name": "Test Profil",
+    "email": "profile-test@example.com",
+    "password": "Profile-Test-123",
+    "password_confirmation": "Profile-Test-123",
+}
+
+response = client.post(
+    base + "/register",
+    json=profile_account,
+)
+
+expect(response, 201, "Akun pengujian profil dibuat")
+
+profile_token = response.json()["access_token"]
+profile_id = response.json()["user"]["id"]
+
+profile_headers = headers(profile_token)
+
+expect(
+    client.patch(
+        profile_path,
+        json={"name": "Nama Baru"},
+    ),
+    401,
+    "Edit profil tanpa JWT ditolak",
+)
+
+expect(
+    client.patch(
+        profile_path,
+        headers=profile_headers,
+        json={"name": "   "},
+    ),
+    422,
+    "Nama kosong ditolak",
+)
+
+expect(
+    client.patch(
+        profile_path,
+        headers=profile_headers,
+        json={
+            "name": "Nama Baru",
+            "user_id": user_id,
+        },
+    ),
+    422,
+    "Perubahan ID pengguna ditolak",
+)
+
+response = client.patch(
+    profile_path,
+    headers=profile_headers,
+    json={"name": "Nama Profil Baru"},
+)
+
+expect(response, 200, "Edit profil berhasil")
+
+assert response.json()["name"] == "Nama Profil Baru"
+assert response.json()["id"] == profile_id
+
+response = client.get(
+    base + "/me",
+    headers=profile_headers,
+)
+
+assert response.status_code == 200
+assert response.json()["name"] == "Nama Profil Baru"
+
+with engine.connect() as connection:
+    original_name = connection.execute(
+        text("SELECT name FROM users WHERE id = :id"),
+        {"id": user_id},
+    ).scalar_one()
+
+    assert original_name == account["name"]
+
+print("PASS: Perubahan profil tersimpan.")
+print("PASS: Akun pengguna lain tidak berubah.")
+
+# Membuat sesi kedua pada akun yang sama.
+response = client.post(
+    base + "/login",
+    json={
+        "email": profile_account["email"],
+        "password": profile_account["password"],
+    },
+)
+
+expect(response, 200, "Sesi kedua berhasil dibuat")
+
+second_token = response.json()["access_token"]
+
+password_data = {
+    "current_password": profile_account["password"],
+    "new_password": "Profile-New-Test-456",
+    "new_password_confirmation": "Profile-New-Test-456",
+}
+
+expect(
+    client.put(
+        profile_path + "/password",
+        headers=profile_headers,
+        json={
+            **password_data,
+            "current_password": "Wrong-password",
+        },
+    ),
+    400,
+    "Password saat ini yang salah ditolak",
+)
+
+expect(
+    client.put(
+        profile_path + "/password",
+        headers=profile_headers,
+        json={
+            **password_data,
+            "new_password_confirmation": "Wrong-confirmation",
+        },
+    ),
+    422,
+    "Konfirmasi password baru yang salah ditolak",
+)
+
+response = client.put(
+    profile_path + "/password",
+    headers=profile_headers,
+    json=password_data,
+)
+
+expect(response, 200, "Ubah password berhasil")
+
+assert response.json()["login_required"] is True
+
+for old_token in [profile_token, second_token]:
+    assert client.get(
+        base + "/me",
+        headers=headers(old_token),
+    ).status_code == 401
+
+print("PASS: Seluruh sesi JWT lama tidak berlaku.")
+
+expect(
+    client.post(
+        base + "/login",
+        json={
+            "email": profile_account["email"],
+            "password": profile_account["password"],
+        },
+    ),
+    401,
+    "Login dengan password lama ditolak",
+)
+
+expect(
+    client.post(
+        base + "/login",
+        json={
+            "email": profile_account["email"],
+            "password": password_data["new_password"],
+        },
+    ),
+    200,
+    "Login dengan password baru berhasil",
+)
+
 # Pengujian pembatasan percobaan login.
 attempt = {
     "email": "rate-limit@example.com",

@@ -70,3 +70,8 @@ async def validation_error_handler(request, exc):
 
 
 app.include_router(auth_router)
+
+
+from app.routers.profile import router as profile_router
+
+app.include_router(profile_router)
