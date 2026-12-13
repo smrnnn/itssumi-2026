@@ -688,6 +688,223 @@ assert response.json() == []
 print("PASS: Pembaruan daftar alergi kosong berhasil.")
 print("SELURUH PENGUJIAN DATA ANAK DAN ALERGI BERHASIL.")
 
+
+# ==========================================
+# PENGUJIAN RIWAYAT PERTUMBUHAN
+# ==========================================
+
+
+
+growth_path = detail_path + "/growth"
+
+growth_data = {
+    "tanggal_pengukuran": today.isoformat(),
+    "berat_badan": 9.5,
+    "tinggi_badan": 75.5,
+    "posisi_pengukuran": "terlentang",
+    "kondisi_anak": ["Aktif"],
+    "catatan_bunda": "Catatan pengujian",
+    "tempat_pengukuran": "Posyandu",
+}
+
+expect(
+    client.get(growth_path),
+    401,
+    "Riwayat tanpa JWT ditolak",
+)
+
+expect(
+    client.post(
+        growth_path,
+        headers=parent_a,
+        json={**growth_data, "berat_badan": 0},
+    ),
+    422,
+    "Berat badan nol ditolak",
+)
+
+expect(
+    client.post(
+        growth_path,
+        headers=parent_a,
+        json={**growth_data, "tinggi_badan": -10},
+    ),
+    422,
+    "Tinggi badan negatif ditolak",
+)
+
+expect(
+    client.post(
+        growth_path,
+        headers=parent_a,
+        json={**growth_data, "berat_badan": 9.555},
+    ),
+    422,
+    "Presisi pengukuran tidak valid ditolak",
+)
+
+expect(
+    client.post(
+        growth_path,
+        headers=parent_a,
+        json={
+            **growth_data,
+            "tanggal_pengukuran":
+                (today + timedelta(days=1)).isoformat(),
+        },
+    ),
+    422,
+    "Tanggal pengukuran masa depan ditolak",
+)
+
+expect(
+    client.post(
+        growth_path,
+        headers=parent_a,
+        json={
+            **growth_data,
+            "tanggal_pengukuran":
+                (today - timedelta(days=400)).isoformat(),
+        },
+    ),
+    422,
+    "Pengukuran sebelum kelahiran ditolak",
+)
+
+expect(
+    client.post(
+        growth_path,
+        headers=parent_b,
+        json=growth_data,
+    ),
+    404,
+    "Penambahan riwayat anak pengguna lain ditolak",
+)
+
+response = client.post(
+    growth_path,
+    headers=parent_a,
+    json=growth_data,
+)
+
+expect(response, 201, "Riwayat pertumbuhan berhasil disimpan")
+
+record_id = response.json()["id"]
+
+record_path = f"{growth_path}/{record_id}"
+
+assert response.json()["berat_badan"] == 9.5
+assert response.json()["tinggi_badan"] == 75.5
+assert response.json()["kondisi_anak"] == ["Aktif"]
+
+response = client.post(
+    growth_path,
+    headers=parent_a,
+    json={
+        **growth_data,
+        "tanggal_pengukuran":
+            (today - timedelta(days=10)).isoformat(),
+    },
+)
+
+expect(response, 201, "Pengukuran kedua berhasil disimpan")
+
+response = client.get(
+    growth_path,
+    headers=parent_a,
+)
+
+assert response.status_code == 200
+assert len(response.json()) == 2
+assert response.json()[0]["id"] == record_id
+
+print("PASS: Riwayat diurutkan dari pengukuran terbaru.")
+
+expect(
+    client.get(record_path, headers=parent_a),
+    200,
+    "Detail pengukuran berhasil diambil",
+)
+
+expect(
+    client.get(growth_path, headers=parent_b),
+    404,
+    "Daftar riwayat pengguna lain ditolak",
+)
+
+expect(
+    client.get(record_path, headers=parent_b),
+    404,
+    "Detail riwayat pengguna lain ditolak",
+)
+
+expect(
+    client.patch(
+        record_path,
+        headers=parent_b,
+        json={"berat_badan": 99},
+    ),
+    404,
+    "Perubahan riwayat pengguna lain ditolak",
+)
+
+response = client.patch(
+    record_path,
+    headers=parent_a,
+    json={
+        "berat_badan": 9.7,
+        "catatan_bunda": "Catatan diperbarui",
+        "kondisi_anak": ["Aktif", "Nafsu makan baik"],
+    },
+)
+
+expect(response, 200, "Koreksi pengukuran berhasil")
+
+response = client.get(
+    record_path,
+    headers=parent_a,
+)
+
+assert response.status_code == 200
+assert response.json()["berat_badan"] == 9.7
+assert response.json()["tinggi_badan"] == 75.5
+assert response.json()["catatan_bunda"] == "Catatan diperbarui"
+
+print("PASS: Perubahan pengukuran tersimpan dengan benar.")
+
+expect(
+    client.patch(
+        record_path,
+        headers=parent_a,
+        json={"child_id": 999},
+    ),
+    422,
+    "Perubahan kepemilikan riwayat ditolak",
+)
+
+
+expect(
+    client.patch(
+        detail_path,
+        headers=parent_a,
+        json={"tanggal_lahir": today.isoformat()},
+    ),
+    422,
+    "Perubahan tanggal lahir yang merusak riwayat ditolak",
+)
+
+response = client.get(
+    detail_path,
+    headers=parent_a,
+)
+
+assert response.status_code == 200
+assert response.json()["tanggal_lahir"] == child_data["tanggal_lahir"]
+
+print("PASS: Tanggal lahir sebelumnya tetap terlindungi.")
+
+print("SELURUH PENGUJIAN RIWAYAT PERTUMBUHAN BERHASIL.")
+
 # Pengujian pembatasan percobaan login.
 attempt = {
     "email": "rate-limit@example.com",

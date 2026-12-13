@@ -211,6 +211,30 @@ def update_child(
 
         values = data.model_dump(exclude_unset=True)
 
+        if "tanggal_lahir" in values:
+
+            earliest = connection.execute(
+                text("""
+                    SELECT MIN(tanggal_pengukuran)
+                    FROM riwayat_pertumbuhan
+                    WHERE child_id = :child_id
+                """),
+                {"child_id": child_id},
+            ).scalar_one()
+
+            if (
+                earliest is not None
+                and values["tanggal_lahir"] > earliest
+            ):
+                raise HTTPException(
+                    status_code=422,
+                    detail=(
+                        "Tanggal lahir tidak boleh melebihi "
+                        "tanggal pengukuran pertama."
+                    ),
+                )
+
+
         allowed = [
             "nama",
             "tanggal_lahir",

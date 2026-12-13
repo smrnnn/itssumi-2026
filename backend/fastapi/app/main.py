@@ -80,3 +80,8 @@ app.include_router(profile_router)
 from app.routers.children import router as children_router
 
 app.include_router(children_router)
+
+
+from app.routers.growth import router as growth_router
+
+app.include_router(growth_router)
