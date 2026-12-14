@@ -37,6 +37,8 @@ class MenuMakanan extends Model
     {
         return [
             'aktif' => 'boolean',
+            'terverifikasi' => 'boolean',
+            'diverifikasi_pada' => 'datetime',
             'durasi_menit' => 'integer',
             'usia_min_bulan' => 'integer',
             'usia_max_bulan' => 'integer',

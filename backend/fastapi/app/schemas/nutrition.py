@@ -29,7 +29,7 @@ class AKGResponse(BaseModel):
 
 class ZScoreResult(BaseModel):
     indeks: str
-    nilai_pengukuran: float
+    nilai_pengukuran: float | None
     z_score: float | None
     status: str | None
     perlu_verifikasi: bool

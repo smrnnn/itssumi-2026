@@ -1004,6 +1004,47 @@ with engine.begin() as connection:
         },
     )
 
+
+    # Metadata verifikasi khusus database pengujian.
+    reviewer_id = connection.execute(
+        text("""
+            SELECT mh.model_id
+            FROM model_has_roles mh
+            JOIN roles r ON r.id = mh.role_id
+            WHERE r.name = 'super_admin'
+              AND r.guard_name = 'web'
+            LIMIT 1
+        """)
+    ).scalar_one()
+
+    menu_unverified = insert_test_menu(
+        "Menu Belum Terverifikasi Test", "utama", 1
+    )
+
+    menu_inactive_verified = insert_test_menu(
+        "Menu Terverifikasi Nonaktif Test", "utama", 0
+    )
+
+    for verified_id in [
+        menu_utama,
+        menu_selingan,
+        menu_inactive_verified,
+    ]:
+        connection.execute(
+            text("""
+                UPDATE menu_makanan
+                SET terverifikasi = 1,
+                    diverifikasi_pada = NOW(),
+                    diverifikasi_oleh = :reviewer,
+                    catatan_verifikasi = 'Simulasi pengujian'
+                WHERE id = :menu_id
+            """),
+            {
+                "reviewer": reviewer_id,
+                "menu_id": verified_id,
+            },
+        )
+
 print("PASS: Data menu pengujian disiapkan.")
 
 expect(
@@ -1030,7 +1071,27 @@ assert {item["id"] for item in response.json()} == {
     menu_selingan,
 }
 
-print("PASS: Hanya menu aktif yang ditampilkan.")
+
+print("PASS: Hanya menu aktif dan terverifikasi yang ditampilkan.")
+
+expect(
+    client.get(
+        f"{menu_path}/{menu_unverified}",
+        headers=parent_a,
+    ),
+    404,
+    "Menu aktif tetapi belum terverifikasi ditolak",
+)
+
+expect(
+    client.get(
+        f"{menu_path}/{menu_inactive_verified}",
+        headers=parent_a,
+    ),
+    404,
+    "Menu terverifikasi tetapi tidak aktif ditolak",
+)
+
 
 for jenis, expected_id in [
     ("utama", menu_utama),
@@ -1383,6 +1444,204 @@ for item in result["hasil"]:
     )
 
 print("SELURUH PENGUJIAN ANTROPOMETRI BERHASIL.")
+
+
+# ==========================================
+# PENGUJIAN API REKOMENDASI
+# ==========================================
+
+recommendation_path = detail_path + "/nutrition/recommendations"
+
+request_data = {
+    "allergy_confirmed": True,
+    "other_known_allergy": False,
+    "clinical_concern": False,
+    "feeding_ready": True,
+    "alergen_ids": [],
+}
+
+expect(
+    client.post(
+        recommendation_path,
+        json=request_data,
+    ),
+    401,
+    "Rekomendasi tanpa JWT ditolak",
+)
+
+expect(
+    client.post(
+        recommendation_path,
+        headers=parent_b,
+        json=request_data,
+    ),
+    404,
+    "Rekomendasi anak pengguna lain ditolak",
+)
+
+response = client.post(
+    recommendation_path,
+    headers=parent_a,
+    json={
+        **request_data,
+        "allergy_confirmed": False,
+    },
+)
+
+assert response.status_code == 200
+assert response.json()["status"] == "konfirmasi_alergi"
+assert response.json()["menus"] == []
+
+print("PASS: Konfirmasi alergi wajib diberikan.")
+
+response = client.post(
+    recommendation_path,
+    headers=parent_a,
+    json={
+        **request_data,
+        "clinical_concern": True,
+    },
+)
+
+assert response.status_code == 200
+assert response.json()["status"] == "perlu_peninjauan"
+assert response.json()["menus"] == []
+
+print("PASS: Kondisi yang memerlukan peninjauan dibatasi.")
+
+response = client.post(
+    recommendation_path,
+    headers=parent_a,
+    json=request_data,
+)
+
+assert response.status_code == 200
+assert response.json()["status"] == "menu_belum_tersedia"
+
+print("PASS: Menu belum terverifikasi tidak direkomendasikan.")
+
+from app.services.recommendation import texture_for_age
+
+akg_response = client.get(
+    detail_path + "/nutrition/akg",
+    headers=parent_a,
+)
+
+assert akg_response.status_code == 200
+
+akg_result = akg_response.json()
+age = akg_result["usia_bulan"]
+
+# Fixture simulasi hanya pada database pengujian.
+with engine.begin() as connection:
+
+    reviewer_id = connection.execute(
+        text("""
+            SELECT mh.model_id
+            FROM model_has_roles mh
+            JOIN roles r ON r.id = mh.role_id
+            WHERE r.name = 'super_admin'
+              AND r.guard_name = 'web'
+            LIMIT 1
+        """)
+    ).scalar_one()
+
+    connection.execute(
+        text("""
+            UPDATE menu_makanan
+            SET kategori_usia_id = :category,
+                usia_min_bulan = :age,
+                usia_max_bulan = :age,
+                tekstur = :texture,
+                porsi_gram = 100,
+                energi_kkal = 120,
+                protein_g = 5,
+                lemak_g = 4,
+                karbohidrat_g = 16,
+                serat_g = 1,
+                sumber_gizi = 'Referensi simulasi',
+                aktif = 1,
+                terverifikasi = 1,
+                diverifikasi_pada = NOW(),
+                diverifikasi_oleh = :reviewer,
+                catatan_verifikasi = 'Simulasi pengujian'
+            WHERE id = :menu_id
+        """),
+        {
+            "category": akg_result["kategori_usia_id"],
+            "age": age,
+            "texture": texture_for_age(age),
+            "reviewer": reviewer_id,
+            "menu_id": menu_utama,
+        },
+    )
+
+response = client.post(
+    recommendation_path,
+    headers=parent_a,
+    json=request_data,
+)
+
+expect(response, 200, "API rekomendasi berhasil diakses")
+
+recommendation = response.json()
+
+assert recommendation["status"] == "berhasil"
+
+assert [
+    item["id"] for item in recommendation["menus"]
+] == [menu_utama]
+
+contribution = recommendation["menus"][0][
+    "kontribusi_akg_persen"
+]
+
+assert contribution["energi_kkal"] == round(
+    120 / akg_result["energi_kkal"] * 100,
+    2,
+)
+
+print("PASS: Kandidat menu sesuai kriteria.")
+print("PASS: Kontribusi AKG per porsi berhasil dihitung.")
+
+# Tambahkan alergi yang cocok dengan menu pengujian.
+expect(
+    client.put(
+        allergy_path,
+        headers=parent_a,
+        json={"alergen_ids": [allergen_id]},
+    ),
+    200,
+    "Alergi pengujian rekomendasi disimpan",
+)
+
+response = client.post(
+    recommendation_path,
+    headers=parent_a,
+    json=request_data,
+)
+
+assert response.status_code == 200
+assert response.json()["status"] == "konfirmasi_alergi"
+
+print("PASS: Daftar alergi lama tidak dapat digunakan.")
+
+response = client.post(
+    recommendation_path,
+    headers=parent_a,
+    json={
+        **request_data,
+        "alergen_ids": [allergen_id],
+    },
+)
+
+assert response.status_code == 200
+assert response.json()["status"] == "menu_belum_tersedia"
+assert response.json()["menus"] == []
+
+print("PASS: Menu dengan alergen anak berhasil disaring.")
+
+print("SELURUH PENGUJIAN API REKOMENDASI BERHASIL.")
 
 # Pengujian pembatasan percobaan login.
 attempt = {

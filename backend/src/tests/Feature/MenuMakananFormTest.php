@@ -35,6 +35,14 @@ class MenuMakananFormTest extends TestCase
 
         $this->withoutVite();
 
+        // Pasang trigger hanya pada database pengujian.
+        $migration = require database_path(
+            'migrations/2026_12_13_000007_protect_menu_verification.php'
+        );
+
+        $migration->up();
+
+
         $this->seed(KategoriUsiaSeeder::class);
 
         $admin = User::create([
@@ -88,9 +96,9 @@ class MenuMakananFormTest extends TestCase
                 'jenis_menu' => 'utama',
                 'waktu_makan' => 'Sarapan',
                 'usia_min_bulan' => 6,
-                'usia_max_bulan' => 11,
+                'usia_max_bulan' => 8,
                 'durasi_menit' => 25,
-                'tekstur' => 'Lembut',
+                'tekstur' => 'lumat',
                 'deskripsi' => 'Data pengujian',
                 'cara_membuat' => 'Pengujian form',
                 'bahanMenu' => [
@@ -138,9 +146,9 @@ class MenuMakananFormTest extends TestCase
             )->firstOrFail();
 
             $this->assertSame(6, $menu->usia_min_bulan);
-            $this->assertSame(11, $menu->usia_max_bulan);
+            $this->assertSame(8, $menu->usia_max_bulan);
             $this->assertSame(25, $menu->durasi_menit);
-            $this->assertSame('Lembut', $menu->tekstur);
+            $this->assertSame('lumat', $menu->tekstur);
 
             $this->assertFalse($menu->aktif);
             $this->assertNull($menu->energi_kkal);
@@ -162,6 +170,109 @@ class MenuMakananFormTest extends TestCase
             $this->assertDatabaseCount(
                 'menu_makanan', 1
             );
+
+            // PENGUJIAN VERIFIKASI RESEP
+
+            $service = \App\Services\MenuVerificationService::class;
+
+            $publish = function () use ($service, $menu, $admin) {
+
+                $snapshot = $service::snapshot($menu->id);
+
+                $service::publish(
+                    $menu->id,
+                    $admin,
+                    $service::fingerprint($snapshot),
+                    'Catatan simulasi pengujian',
+                    true
+                );
+            };
+
+            // Resep dengan gizi belum lengkap harus ditolak.
+            try {
+                $publish();
+                $this->fail('Resep tidak lengkap berhasil dipublikasikan.');
+            } catch (\DomainException $error) {
+                $this->assertFalse($menu->refresh()->aktif);
+            }
+
+            // Lengkapi data gizi khusus pengujian.
+            $menu->update([
+                'porsi_gram' => 100,
+                'energi_kkal' => 120,
+                'protein_g' => 5,
+                'lemak_g' => 4,
+                'karbohidrat_g' => 16,
+                'serat_g' => 1,
+                'sumber_gizi' => 'Referensi simulasi',
+            ]);
+
+            $publish();
+
+            $menu->refresh();
+
+            $this->assertTrue($menu->aktif);
+            $this->assertTrue($menu->terverifikasi);
+            $this->assertNotNull($menu->diverifikasi_pada);
+
+            $this->assertEquals(
+                $admin->id,
+                $menu->diverifikasi_oleh
+            );
+
+            // Simpan fingerprint sebelum perubahan.
+            $oldFingerprint = $service::fingerprint(
+                $service::snapshot($menu->id)
+            );
+
+            // Ubah salah satu bahan.
+            $menu->bahanMenu()->firstOrFail()->update([
+                'jumlah' => 55,
+            ]);
+
+            $menu->refresh();
+
+            $this->assertFalse($menu->aktif);
+            $this->assertFalse($menu->terverifikasi);
+            $this->assertNull($menu->diverifikasi_pada);
+
+            // Fingerprint lama tidak boleh digunakan.
+            try {
+                $service::publish(
+                    $menu->id,
+                    $admin,
+                    $oldFingerprint,
+                    'Simulasi peninjauan lama',
+                    true
+                );
+
+                $this->fail('Fingerprint lama diterima.');
+
+            } catch (\DomainException $error) {
+                $this->assertFalse($menu->refresh()->aktif);
+            }
+
+            // Publikasikan kembali versi terbaru.
+            $publish();
+
+            $this->assertTrue($menu->refresh()->aktif);
+
+            // Perubahan alergen membatalkan publikasi.
+            $menu->alergen()->detach($alergen->id);
+
+            $this->assertFalse($menu->refresh()->aktif);
+            $this->assertFalse($menu->terverifikasi);
+
+            // Perubahan informasi resep juga membatalkan publikasi.
+            $publish();
+
+            $menu->update([
+                'cara_membuat' => 'Langkah pengujian diperbarui',
+            ]);
+
+            $this->assertFalse($menu->refresh()->aktif);
+            $this->assertFalse($menu->terverifikasi);
+
 
         } finally {
             $undoRepeaterFake();

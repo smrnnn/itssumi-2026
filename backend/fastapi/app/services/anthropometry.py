@@ -152,7 +152,7 @@ def unavailable_result(index, value, reason):
 
     return {
         "indeks": index,
-        "nilai_pengukuran": float(value),
+        "nilai_pengukuran": float(value) if value is not None else None,
         "z_score": None,
         "status": None,
         "perlu_verifikasi": True,
@@ -220,7 +220,7 @@ def assess_growth(connection, child, record):
                 size_index, weight, reason
             ),
             unavailable_result(
-                "IMT_U", 0, reason
+                "IMT_U", None, reason
             ),
         ])
 

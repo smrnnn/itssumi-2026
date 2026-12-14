@@ -97,9 +97,13 @@ class MenuMakananResource extends Resource
                         ->maxValue(1440)
                         ->suffix('menit'),
 
-                    Forms\Components\TextInput::make('tekstur')
+                    Forms\Components\Select::make('tekstur')
                         ->label('Tekstur Makanan')
-                        ->maxLength(255)
+                        ->options([
+                            'lumat' => 'Lumat / Saring (6-8 bulan)',
+                            'cincang' => 'Cincang (9-11 bulan)',
+                            'keluarga' => 'Makanan Keluarga (12-59 bulan)',
+                        ])
                         ->required(),
 
                     Forms\Components\Textarea::make('deskripsi')
@@ -120,7 +124,7 @@ class MenuMakananResource extends Resource
                         ->dehydrated()
                         ->dehydrateStateUsing(fn () => false)
                         ->helperText(
-                            'Menu disimpan sebagai draft sampai proses verifikasi tersedia.'
+                            'Perubahan resep akan mengembalikan menu menjadi draft.'
                         ),
 
                 ])->columns(2),
@@ -132,6 +136,129 @@ class MenuMakananResource extends Resource
 
                     Forms\Components\Repeater::make('bahanMenu')
                         ->label('Daftar Bahan')
+                        ->hintAction(
+                            Forms\Components\Actions\Action::make('bulkInputBahan')
+                                ->label('Input Bahan Sekaligus')
+                                ->icon('heroicon-o-clipboard-document-list')
+                                ->modalHeading('Input Bahan Sekaligus')
+                                ->modalDescription(
+                                    'Masukkan satu bahan setiap baris. Format: nama | jumlah | satuan.'
+                                )
+                                ->modalSubmitActionLabel('Masukkan Bahan')
+                                ->form([
+                                    Forms\Components\Textarea::make('daftar_bahan')
+                                        ->label('Daftar Bahan Makanan')
+                                        ->placeholder(
+                                            "Nasi putih | 100 | gram\nWortel | 10 | gram\nMinyak goreng | 5 | ml"
+                                        )
+                                        ->rows(12)
+                                        ->maxLength(24000)
+                                        ->required(),
+                                ])
+                                ->action(function (
+                                    array $data,
+                                    Forms\Components\Repeater $component,
+                                    Forms\Components\Actions\Action $action
+                                ): void {
+
+                                    $items = [];
+
+                                    $lines = preg_split(
+                                        '/\R/u',
+                                        trim($data['daftar_bahan'])
+                                    );
+
+                                    $reject = function (string $message) use ($action) {
+
+                                        \Filament\Notifications\Notification::make()
+                                            ->title('Input belum valid')
+                                            ->body($message)
+                                            ->danger()
+                                            ->send();
+
+                                        $action->halt();
+                                    };
+
+                                    foreach ($lines as $index => $line) {
+
+                                        if (trim($line) === '') {
+                                            continue;
+                                        }
+
+                                        $parts = array_map(
+                                            'trim',
+                                            explode('|', $line)
+                                        );
+
+                                        if (count($parts) !== 3) {
+                                            $reject(
+                                                'Periksa format pada baris ' . ($index + 1)
+                                            );
+                                        }
+
+                                        [$nama, $jumlah, $satuan] = $parts;
+
+                                        $jumlah = str_replace(',', '.', $jumlah);
+
+                                        if (
+                                            $nama === '' ||
+                                            mb_strlen($nama) > 150 ||
+                                            $satuan === '' ||
+                                            mb_strlen($satuan) > 30 ||
+                                            !preg_match('/^\d{1,7}(\.\d{1,2})?$/D', $jumlah) ||
+                                            (float) $jumlah <= 0
+                                        ) {
+                                            $reject(
+                                                'Data bahan tidak valid pada baris ' . ($index + 1)
+                                            );
+                                        }
+
+                                        $items[] = [
+                                            'nama_bahan' => $nama,
+                                            'jumlah' => $jumlah,
+                                            'satuan' => $satuan,
+                                        ];
+                                    }
+
+                                    if (empty($items)) {
+                                        $reject('Daftar bahan masih kosong.');
+                                    }
+
+                                    $state = $component->getState() ?? [];
+
+                                    // Buang baris input kosong yang belum tersimpan.
+                                    foreach ($state as $key => $item) {
+                                        if (
+                                            !str_starts_with((string) $key, 'record-') &&
+                                            blank($item['nama_bahan'] ?? null) &&
+                                            blank($item['jumlah'] ?? null) &&
+                                            blank($item['satuan'] ?? null)
+                                        ) {
+                                            unset($state[$key]);
+                                        }
+                                    }
+
+                                    if (count($state) + count($items) > 100) {
+                                        $reject('Maksimal 100 bahan dalam satu resep.');
+                                    }
+
+                                    // Tambahkan bahan tanpa menghapus bahan lama.
+                                    foreach ($items as $item) {
+                                        $state[(string) \Illuminate\Support\Str::uuid()] = $item;
+                                    }
+
+                                    $component->state($state);
+                                    $component->callAfterStateUpdated();
+
+                                    \Filament\Notifications\Notification::make()
+                                        ->title(
+                                            count($items) . ' bahan berhasil dimasukkan'
+                                        )
+                                        ->success()
+                                        ->send();
+                                })
+                        )
+
                         ->relationship()
                         ->orderColumn('urutan')
                         ->schema([
@@ -305,6 +432,16 @@ class MenuMakananResource extends Resource
                     ->suffix(' kkal')
                     ->placeholder('Belum diverifikasi'),
 
+                Tables\Columns\IconColumn::make('terverifikasi')
+                    ->label('Terverifikasi')
+                    ->boolean(),
+
+                Tables\Columns\TextColumn::make('diverifikasi_pada')
+                    ->label('Waktu Verifikasi')
+                    ->dateTime('d/m/Y H:i')
+                    ->placeholder('Belum ditinjau')
+                    ->toggleable(),
+
                 Tables\Columns\IconColumn::make('aktif')
                     ->label('Aktif')
                     ->boolean(),
@@ -322,6 +459,100 @@ class MenuMakananResource extends Resource
             ])
             ->actions([
                 Tables\Actions\EditAction::make(),
+
+                Tables\Actions\Action::make('verifyMenu')
+                    ->label('Verifikasi & Publikasikan')
+                    ->icon('heroicon-o-check-circle')
+                    ->color('success')
+                    ->visible(
+                        fn (MenuMakanan $record): bool =>
+                            !$record->aktif &&
+                            (\Filament\Facades\Filament::auth()
+                                ->user()?->hasRole('super_admin') ?? false)
+                    )
+                    ->modalHeading('Peninjauan Resep')
+                    ->modalDescription(
+                        'Pastikan resep sudah diperiksa oleh peninjau yang kompeten sebelum dipublikasikan.'
+                    )
+                    ->modalSubmitActionLabel('Publikasikan Menu')
+                    ->modalWidth('5xl')
+                    ->fillForm(function (MenuMakanan $record): array {
+
+                        $snapshot = \App\Services\MenuVerificationService::snapshot(
+                            $record->id
+                        );
+
+                        return [
+                            'ringkasan' => json_encode(
+                                $snapshot,
+                                JSON_PRETTY_PRINT |
+                                JSON_UNESCAPED_UNICODE |
+                                JSON_UNESCAPED_SLASHES
+                            ),
+                            'fingerprint' =>
+                                \App\Services\MenuVerificationService::fingerprint(
+                                    $snapshot
+                                ),
+                            'konfirmasi' => false,
+                        ];
+                    })
+                    ->form([
+
+                        Forms\Components\Textarea::make('ringkasan')
+                            ->label('Data Resep yang Ditinjau')
+                            ->rows(16)
+                            ->disabled()
+                            ->dehydrated(false),
+
+                        Forms\Components\Hidden::make('fingerprint')
+                            ->required(),
+
+                        Forms\Components\Checkbox::make('konfirmasi')
+                            ->label(
+                                'Saya mengonfirmasi bahwa bahan, alergen, risiko kontaminasi silang, usia, tekstur, porsi dan nilai gizi telah ditinjau.'
+                            )
+                            ->rule('accepted')
+                            ->required(),
+
+                        Forms\Components\Textarea::make('catatan_verifikasi')
+                            ->label('Catatan Peninjauan')
+                            ->helperText(
+                                'Cantumkan sumber gizi, identitas atau kualifikasi peninjau, serta hasil pemeriksaan resep.'
+                            )
+                            ->rows(5)
+                            ->required()
+                            ->maxLength(2000),
+
+                    ])
+                    ->action(function (
+                        MenuMakanan $record,
+                        array $data
+                    ): void {
+
+                        try {
+                            \App\Services\MenuVerificationService::publish(
+                                $record->id,
+                                \Filament\Facades\Filament::auth()->user(),
+                                $data['fingerprint'],
+                                $data['catatan_verifikasi'],
+                                ($data['konfirmasi'] ?? false) === true
+                            );
+
+                            \Filament\Notifications\Notification::make()
+                                ->title('Menu berhasil dipublikasikan')
+                                ->success()
+                                ->send();
+
+                        } catch (\DomainException $error) {
+
+                            \Filament\Notifications\Notification::make()
+                                ->title('Verifikasi belum berhasil')
+                                ->body($error->getMessage())
+                                ->danger()
+                                ->send();
+                        }
+                    }),
+
             ])
             ->bulkActions([]);
     }

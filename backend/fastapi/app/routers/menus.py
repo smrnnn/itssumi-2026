@@ -72,6 +72,10 @@ def list_menus(
         JOIN kategori_usia k
             ON k.id = m.kategori_usia_id
         WHERE m.aktif = 1
+              AND m.terverifikasi = 1
+              AND m.diverifikasi_pada IS NOT NULL
+              AND m.diverifikasi_oleh IS NOT NULL
+              AND TRIM(COALESCE(m.catatan_verifikasi, '')) <> ''
     """
 
     params = {
@@ -123,6 +127,10 @@ def get_menu(
                     ON k.id = m.kategori_usia_id
                 WHERE m.id = :menu_id
                   AND m.aktif = 1
+              AND m.terverifikasi = 1
+              AND m.diverifikasi_pada IS NOT NULL
+              AND m.diverifikasi_oleh IS NOT NULL
+              AND TRIM(COALESCE(m.catatan_verifikasi, '')) <> ''
             """),
             {"menu_id": menu_id},
         ).mappings().one_or_none()
