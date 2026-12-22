@@ -1,5 +1,5 @@
-
 import 'package:flutter/material.dart';
+
 import '../../core/theme/app_theme.dart';
 import '../toddler/update_growth_screen.dart';
 import '../../models/child_profile.dart';
@@ -48,16 +48,11 @@ class ProfilScreen extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          'Profil balita',
-          style: AppTheme.headlineLgMobile,
-        ),
+        Text('Profil balita', style: AppTheme.headlineLgMobile),
         const SizedBox(height: 6),
         Text(
           'Kelola profil dan data gizi si kecil.',
-          style: AppTheme.bodyMd.copyWith(
-            color: AppTheme.onSurfaceVariant,
-          ),
+          style: AppTheme.bodyMd.copyWith(color: AppTheme.onSurfaceVariant),
         ),
         const SizedBox(height: 20),
 
@@ -88,9 +83,9 @@ class ProfilScreen extends StatelessWidget {
 
               Text(
                 'Tambahkan profil anak agar aplikasi dapat '
-                    'menghitung kebutuhan gizi, memantau '
-                    'pertumbuhan, dan menyaring rekomendasi '
-                    'menu berdasarkan alergi.',
+                'menghitung kebutuhan gizi, memantau '
+                'pertumbuhan, dan menyaring rekomendasi '
+                'menu berdasarkan alergi.',
                 textAlign: TextAlign.center,
                 style: AppTheme.bodyMd.copyWith(
                   color: AppTheme.onSurfaceVariant,
@@ -114,10 +109,7 @@ class ProfilScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                '3 langkah mudah memulai',
-                style: AppTheme.headlineMd,
-              ),
+              Text('3 langkah mudah memulai', style: AppTheme.headlineMd),
               const SizedBox(height: 20),
 
               _step(
@@ -152,17 +144,11 @@ class ProfilScreen extends StatelessWidget {
   // PROFIL DENGAN DATA
   // ==========================================
 
-  Widget _buildProfile(
-      BuildContext context,
-      ChildProfile child,
-      ) {
-    final age = CalculationHelper.calculateAge(
-      child.birthDate,
-    );
+  Widget _buildProfile(BuildContext context, ChildProfile child) {
+    final age = CalculationHelper.calculateAge(child.birthDate);
 
-    final akg = CalculationHelper.calculateAKG(
-      child.birthDate,
-    );
+    // Nilai AKG asli akan dimuat dari FastAPI pada tahap berikutnya.
+    const akg = <String, String>{};
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -180,15 +166,9 @@ class ProfilScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                'Status gizi terakhir',
-                style: AppTheme.headlineMd,
-              ),
+              Text('Status gizi terakhir', style: AppTheme.headlineMd),
               const SizedBox(height: 6),
-              Text(
-                'Menunggu perhitungan Z-score',
-                style: AppTheme.bodySm,
-              ),
+              Text('Menunggu perhitungan Z-score', style: AppTheme.bodySm),
               const SizedBox(height: 16),
 
               _metricGrid([
@@ -248,7 +228,7 @@ class ProfilScreen extends StatelessWidget {
               _information(
                 Icons.info_outline_rounded,
                 'Data diinput pengguna dan belum '
-                    'diverifikasi petugas kesehatan.',
+                'diverifikasi petugas kesehatan.',
               ),
             ],
           ),
@@ -261,13 +241,10 @@ class ProfilScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                'Kebutuhan gizi harian (AKG)',
-                style: AppTheme.headlineMd,
-              ),
+              Text('Kebutuhan gizi harian (AKG)', style: AppTheme.headlineMd),
               const SizedBox(height: 6),
               Text(
-                'Target nutrisi berdasarkan usia $age',
+                'Nilai AKG dari server belum dihubungkan.',
                 style: AppTheme.bodySm,
               ),
               const SizedBox(height: 16),
@@ -321,7 +298,7 @@ class ProfilScreen extends StatelessWidget {
 
               Text(
                 'AKG merupakan acuan kebutuhan gizi harian, '
-                    'bukan hasil penilaian status gizi anak.',
+                'bukan hasil penilaian status gizi anak.',
                 style: AppTheme.bodySm,
               ),
             ],
@@ -330,10 +307,7 @@ class ProfilScreen extends StatelessWidget {
 
         const SizedBox(height: 24),
 
-        Text(
-          'Aksi & fitur cepat',
-          style: AppTheme.headlineMd,
-        ),
+        Text('Aksi & fitur cepat', style: AppTheme.headlineMd),
         const SizedBox(height: 14),
 
         _primaryButton(
@@ -342,9 +316,7 @@ class ProfilScreen extends StatelessWidget {
           onPressed: () async {
             final result = await Navigator.push<bool>(
               context,
-              MaterialPageRoute(
-                builder: (_) => const UpdateGrowthScreen(),
-              ),
+              MaterialPageRoute(builder: (_) => const UpdateGrowthScreen()),
             );
 
             if (!context.mounted) return;
@@ -365,9 +337,7 @@ class ProfilScreen extends StatelessWidget {
               foregroundColor: AppTheme.primary,
               backgroundColor: Colors.white,
               minimumSize: const Size(0, 52),
-              side: const BorderSide(
-                color: AppTheme.outlineVariant,
-              ),
+              side: const BorderSide(color: AppTheme.outlineVariant),
               padding: const EdgeInsets.all(14),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(14),
@@ -375,10 +345,7 @@ class ProfilScreen extends StatelessWidget {
             ),
             child: Row(
               children: [
-                const Icon(
-                  Icons.restaurant_menu_rounded,
-                  size: 21,
-                ),
+                const Icon(Icons.restaurant_menu_rounded, size: 21),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
@@ -402,10 +369,7 @@ class ProfilScreen extends StatelessWidget {
   // KARTU IDENTITAS ANAK
   // ==========================================
 
-  Widget _buildIdentity(
-      ChildProfile child,
-      String age,
-      ) {
+  Widget _buildIdentity(ChildProfile child, String age) {
     return _card(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -431,23 +395,13 @@ class ProfilScreen extends StatelessWidget {
 
               Expanded(
                 child: Column(
-                  crossAxisAlignment:
-                  CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      child.name,
-                      style: AppTheme.headlineMd,
-                    ),
+                    Text(child.name, style: AppTheme.headlineMd),
                     const SizedBox(height: 5),
-                    Text(
-                      '$age • ${child.gender}',
-                      style: AppTheme.bodySm,
-                    ),
+                    Text('$age • ${child.gender}', style: AppTheme.bodySm),
                     const SizedBox(height: 4),
-                    Text(
-                      'Lahir ${child.birthDate}',
-                      style: AppTheme.bodySm,
-                    ),
+                    Text('Lahir ${child.birthDate}', style: AppTheme.bodySm),
                     const SizedBox(height: 10),
                     Container(
                       padding: const EdgeInsets.symmetric(
@@ -456,8 +410,7 @@ class ProfilScreen extends StatelessWidget {
                       ),
                       decoration: BoxDecoration(
                         color: _yellow,
-                        borderRadius:
-                        BorderRadius.circular(20),
+                        borderRadius: BorderRadius.circular(20),
                       ),
                       child: Text(
                         'Status gizi belum dinilai',
@@ -485,8 +438,7 @@ class ProfilScreen extends StatelessWidget {
               borderRadius: BorderRadius.circular(14),
             ),
             child: Column(
-              crossAxisAlignment:
-              CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(
                   children: [
@@ -518,7 +470,7 @@ class ProfilScreen extends StatelessWidget {
 
                 if (child.allergies.isEmpty)
                   Text(
-                    'Tidak ada alergi yang dicatat.',
+                    'Belum ada alergen tercatat. Ini bukan jaminan bebas alergi.',
                     style: AppTheme.bodySm,
                   )
                 else
@@ -527,15 +479,13 @@ class ProfilScreen extends StatelessWidget {
                     runSpacing: 8,
                     children: child.allergies.map((allergy) {
                       return Container(
-                        padding:
-                        const EdgeInsets.symmetric(
+                        padding: const EdgeInsets.symmetric(
                           horizontal: 12,
                           vertical: 7,
                         ),
                         decoration: BoxDecoration(
                           color: Colors.white,
-                          borderRadius:
-                          BorderRadius.circular(20),
+                          borderRadius: BorderRadius.circular(20),
                         ),
                         child: Text(
                           allergy,
@@ -565,14 +515,10 @@ class ProfilScreen extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: AppTheme.outlineVariant,
-        ),
+        border: Border.all(color: AppTheme.outlineVariant),
         boxShadow: [
           BoxShadow(
-            color: AppTheme.onSurface.withValues(
-              alpha: 0.035,
-            ),
+            color: AppTheme.onSurface.withValues(alpha: 0.035),
             blurRadius: 12,
             offset: const Offset(0, 4),
           ),
@@ -582,11 +528,7 @@ class ProfilScreen extends StatelessWidget {
     );
   }
 
-  Widget _step(
-      int number,
-      String title,
-      String description,
-      ) {
+  Widget _step(int number, String title, String description) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -615,9 +557,7 @@ class ProfilScreen extends StatelessWidget {
             children: [
               Text(
                 title,
-                style: AppTheme.labelLg.copyWith(
-                  fontWeight: FontWeight.w700,
-                ),
+                style: AppTheme.labelLg.copyWith(fontWeight: FontWeight.w700),
               ),
               const SizedBox(height: 4),
               Text(description, style: AppTheme.bodySm),
@@ -633,17 +573,13 @@ class ProfilScreen extends StatelessWidget {
       builder: (context, constraints) {
         final width = constraints.maxWidth;
         final columns = width < 260 ? 1 : 2;
-        final itemWidth =
-            (width - (columns - 1) * 10) / columns;
+        final itemWidth = (width - (columns - 1) * 10) / columns;
 
         return Wrap(
           spacing: 10,
           runSpacing: 10,
           children: children.map((child) {
-            return SizedBox(
-              width: itemWidth,
-              child: child,
-            );
+            return SizedBox(width: itemWidth, child: child);
           }).toList(),
         );
       },
@@ -651,16 +587,14 @@ class ProfilScreen extends StatelessWidget {
   }
 
   Widget _metric(
-      String label,
-      String value,
-      String description,
-      Color color,
-      IconData? icon,
-      ) {
+    String label,
+    String value,
+    String description,
+    Color color,
+    IconData? icon,
+  ) {
     return Container(
-      constraints: const BoxConstraints(
-        minHeight: 105,
-      ),
+      constraints: const BoxConstraints(minHeight: 105),
       padding: const EdgeInsets.all(13),
       decoration: BoxDecoration(
         color: color,
@@ -670,18 +604,11 @@ class ProfilScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (icon != null) ...[
-            Icon(
-              icon,
-              size: 21,
-              color: AppTheme.primary,
-            ),
+            Icon(icon, size: 21, color: AppTheme.primary),
             const SizedBox(height: 8),
           ],
 
-          Text(
-            label,
-            style: AppTheme.labelMd,
-          ),
+          Text(label, style: AppTheme.labelMd),
 
           const SizedBox(height: 5),
 
@@ -696,35 +623,20 @@ class ProfilScreen extends StatelessWidget {
 
           if (description.isNotEmpty) ...[
             const SizedBox(height: 4),
-            Text(
-              description,
-              style: AppTheme.bodySm,
-            ),
+            Text(description, style: AppTheme.bodySm),
           ],
         ],
       ),
     );
   }
 
-  Widget _information(
-      IconData icon,
-      String message,
-      ) {
+  Widget _information(IconData icon, String message) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(
-          icon,
-          color: AppTheme.primary,
-          size: 17,
-        ),
+        Icon(icon, color: AppTheme.primary, size: 17),
         const SizedBox(width: 8),
-        Expanded(
-          child: Text(
-            message,
-            style: AppTheme.bodySm,
-          ),
-        ),
+        Expanded(child: Text(message, style: AppTheme.bodySm)),
       ],
     );
   }
