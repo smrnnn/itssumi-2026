@@ -8,6 +8,8 @@ from fastapi import (
 )
 
 from sqlalchemy import text
+from fastapi.responses import Response
+from app.services.menu_photos import read_menu_photo
 
 from app.database import engine
 
@@ -179,3 +181,44 @@ def get_menu(
                 for row in allergens
             ],
         )
+
+# ==========================================
+# FOTO MENU TERPUBLIKASI
+# ==========================================
+
+@router.get("/{menu_id}/photo", response_class=Response)
+def get_menu_photo(
+    menu_id: int,
+    context: AuthContext = Depends(get_current_user),
+):
+    with engine.connect() as connection:
+        row = connection.execute(
+            text("""
+                SELECT m.foto_path
+                FROM menu_makanan m
+                WHERE m.id = :menu_id
+                  AND m.aktif = 1
+                  AND m.terverifikasi = 1
+                  AND m.diverifikasi_pada IS NOT NULL
+                  AND m.diverifikasi_oleh IS NOT NULL
+                  AND TRIM(COALESCE(m.catatan_verifikasi, '')) <> ''
+            """),
+            {"menu_id": menu_id},
+        ).mappings().one_or_none()
+
+    photo = read_menu_photo(row["foto_path"]) if row is not None else None
+    if photo is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Foto menu tidak tersedia.",
+        )
+
+    media_type, content = photo
+    return Response(
+        content=content,
+        media_type=media_type,
+        headers={
+            "Cache-Control": "private, no-store",
+            "X-Content-Type-Options": "nosniff",
+        },
+    )
