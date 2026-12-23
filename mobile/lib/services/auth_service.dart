@@ -1,75 +1,155 @@
-import 'dart:convert';
-import 'dart:math';
-import 'package:crypto/crypto.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
-// Penyimpanan akun DEMO lokal. Untuk produksi pindahkan autentikasi ke Laravel API.
+import 'api_client.dart';
+
 class AuthService {
-  static const _usersKey = 'demo_users_v2';
-  static const _activeKey = 'active_user_email_v2';
-  static const _legacyEmail = 'userEmail';
-  static const _legacyPassword = 'userPassword';
+  static const _storage = FlutterSecureStorage();
+  static const _tokenKey = 'itssumi_access_token';
 
-  String _normalize(String email) => email.trim().toLowerCase();
-  String _hash(String salt, String password) => sha256.convert(utf8.encode('$salt:$password')).toString();
-  String _salt() {
-    final rnd = Random.secure();
-    return List.generate(24, (_) => rnd.nextInt(256).toRadixString(16).padLeft(2, '0')).join();
+  final ApiClient _api = ApiClient();
+
+  static const String _basePath = '/api/v1/auth';
+
+  // Mengambil token JWT.
+  Future<String?> getToken() async {
+    return _storage.read(key: _tokenKey);
   }
 
-  Future<Map<String, dynamic>> _readUsers(SharedPreferences prefs) async {
-    final value = prefs.getString(_usersKey);
-    final users = value == null ? <String, dynamic>{} : Map<String, dynamic>.from(jsonDecode(value) as Map);
-    // Migrasikan akun demo versi lama (tanpa menghapus data anak lama secara otomatis).
-    final email = prefs.getString(_legacyEmail);
-    final password = prefs.getString(_legacyPassword);
-    if (email != null && password != null) {
-      final id = _normalize(email);
-      if (!users.containsKey(id)) {
-        final salt = _salt();
-        users[id] = {'salt': salt, 'hash': _hash(salt, password)};
-        await prefs.setString(_usersKey, jsonEncode(users));
+  // Registrasi pengguna baru.
+  Future<bool> register(
+    String email,
+    String password, {
+    required String name,
+    required String passwordConfirmation,
+  }) async {
+    try {
+      final response = await _api.request(
+        'POST',
+        '$_basePath/register',
+        body: {
+          'name': name.trim(),
+          'email': email.trim().toLowerCase(),
+          'password': password,
+          'password_confirmation': passwordConfirmation,
+        },
+      );
+
+      // Jika registrasi menghasilkan token,
+      // jangan gunakan sebagai sesi login otomatis.
+      if (response is Map<String, dynamic>) {
+        final token = response['access_token'];
+
+        if (token is String && token.isNotEmpty) {
+          try {
+            await _api.request('POST', '$_basePath/logout', token: token);
+          } on ApiException {
+            // Akun sudah dibuat. Token tidak disimpan
+            // dan akan kedaluwarsa sesuai batas server.
+          }
+        }
       }
-      await prefs.remove(_legacyEmail);
-      await prefs.remove(_legacyPassword);
+
+      return true;
+    } on ApiException catch (error) {
+      if (error.statusCode == 409) {
+        return false;
+      }
+
+      rethrow;
     }
-    return users;
   }
 
-  Future<bool> register(String email, String password) async {
-    final prefs = await SharedPreferences.getInstance();
-    final users = await _readUsers(prefs);
-    final id = _normalize(email);
-    if (id.isEmpty || users.containsKey(id)) return false;
-    final salt = _salt();
-    users[id] = {'salt': salt, 'hash': _hash(salt, password)};
-    await prefs.setString(_usersKey, jsonEncode(users));
-    return true;
-  }
-
+  // Login menggunakan akun dari database.
   Future<bool> login(String email, String password) async {
-    final prefs = await SharedPreferences.getInstance();
-    final users = await _readUsers(prefs);
-    final id = _normalize(email);
-    final record = users[id];
-    if (record is! Map) return false;
-    if (record['hash'] != _hash(record['salt'].toString(), password)) return false;
-    await prefs.setString(_activeKey, id);
-    await prefs.setBool('isLoggedIn', true);
-    return true;
+    try {
+      final response = await _api.request(
+        'POST',
+        '$_basePath/login',
+        body: {'email': email.trim().toLowerCase(), 'password': password},
+      );
+
+      if (response is! Map<String, dynamic>) {
+        throw const ApiException('Respons autentikasi tidak valid.');
+      }
+
+      final token = response['access_token'];
+
+      if (token is! String || token.isEmpty) {
+        throw const ApiException('Token autentikasi tidak tersedia.');
+      }
+
+      await _storage.write(key: _tokenKey, value: token);
+
+      return true;
+    } on ApiException catch (error) {
+      if (error.statusCode == 401) {
+        return false;
+      }
+
+      rethrow;
+    }
   }
 
+  // Mengambil profil pengguna dari FastAPI.
+  Future<Map<String, dynamic>?> getCurrentUser() async {
+    final token = await getToken();
+
+    if (token == null || token.isEmpty) {
+      return null;
+    }
+
+    try {
+      final response = await _api.request('GET', '$_basePath/me', token: token);
+
+      if (response is! Map<String, dynamic> || response['email'] is! String) {
+        throw const ApiException('Respons profil pengguna tidak valid.');
+      }
+
+      if (await getToken() != token) {
+        return null;
+      }
+
+      return response;
+    } on ApiException catch (error) {
+      if (error.statusCode == 401) {
+        if (await getToken() == token) {
+          await _storage.delete(key: _tokenKey);
+        }
+
+        return null;
+      }
+
+      rethrow;
+    }
+  }
+
+  // Mempertahankan kompatibilitas dengan halaman lama.
   Future<String?> currentUserEmail() async {
-    final prefs = await SharedPreferences.getInstance();
-    if (!(prefs.getBool('isLoggedIn') ?? false)) return null;
-    return prefs.getString(_activeKey);
+    final user = await getCurrentUser();
+    return user?['email'] as String?;
   }
 
-  Future<bool> isLoggedIn() async => (await currentUserEmail()) != null;
+  // Memeriksa sesi login ke server.
+  Future<bool> isLoggedIn() async {
+    return (await getCurrentUser()) != null;
+  }
 
+  // Logout dan pembatalan sesi JWT.
   Future<void> logout() async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.remove(_activeKey);
-    await prefs.setBool('isLoggedIn', false);
+    final token = await getToken();
+
+    if (token != null && token.isNotEmpty) {
+      try {
+        await _api.request('POST', '$_basePath/logout', token: token);
+      } on ApiException catch (error) {
+        if (error.statusCode != 401) {
+          rethrow;
+        }
+      }
+    }
+
+    if (await getToken() == token) {
+      await _storage.delete(key: _tokenKey);
+    }
   }
 }
