@@ -7,10 +7,12 @@ import '../toddler/toddler_input_screen.dart';
 import '../../models/child_profile.dart';
 import '../../services/child_service.dart';
 import '../../services/auth_service.dart';
+import '../../services/api_client.dart';
 
 import 'beranda_screen.dart';
 import 'catatan_screen.dart';
 import 'profil_screen.dart';
+import 'menu_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
@@ -26,6 +28,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
   bool _isLoggingOut = false;
   bool _loadingChildData = true;
   bool _loadFailed = false;
+  bool _sessionExpired = false;
   bool _openingInput = false;
   int _loadGeneration = 0;
 
@@ -48,6 +51,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     setState(() {
       _loadingChildData = true;
       _loadFailed = false;
+      _sessionExpired = false;
       _childData = null;
       _hasData = false;
     });
@@ -61,6 +65,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
         _childData = profile;
         _hasData = profile != null;
         _loadingChildData = false;
+      });
+    } on ApiException catch (error) {
+      if (!mounted || generation != _loadGeneration) return;
+      setState(() {
+        _loadingChildData = false;
+        _loadFailed = true;
+        _sessionExpired = error.statusCode == 401;
       });
     } catch (_) {
       if (!mounted || generation != _loadGeneration) return;
@@ -81,7 +92,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
       case 0:
         return 'Beranda';
       case 1:
-        return 'Rekomendasi Menu';
+        return 'Katalog Menu';
       case 2:
         return 'Catatan';
       case 3:
@@ -409,6 +420,15 @@ class _DashboardScreenState extends State<DashboardScreen> {
       );
     }
 
+    if (_sessionExpired) {
+      return _stateCard(
+        'Sesi berakhir atau berubah',
+        'Masuk kembali untuk memuat data balita yang tersimpan.',
+        actionLabel: 'Masuk kembali',
+        onAction: _isLoggingOut ? null : _handleLogout,
+      );
+    }
+
     if (_loadFailed) {
       return _stateCard(
         'Gagal memuat data balita',
@@ -443,11 +463,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
         );
 
       case 1:
-        // Jangan gunakan resep demo untuk profil asli.
-        return _stateCard(
-          'Menu belum terhubung',
-          'Katalog dan rekomendasi menu akan tersedia setelah '
-              'integrasi API menu dan pemeriksaan alergi selesai.',
+        return MenuScreen(
+          hasData: _hasData,
+          childData: _childData,
+          onAddData: _navigateToInput,
         );
 
       case 2:

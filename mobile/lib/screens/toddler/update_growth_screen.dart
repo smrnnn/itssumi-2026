@@ -8,6 +8,7 @@ import '../../services/growth_api_service.dart';
 import '../../models/child_profile.dart';
 import '../../utils/calculation_helper.dart';
 import '../../widgets/growth_form_widgets.dart';
+import '../../widgets/reauth_dialog.dart';
 
 class UpdateGrowthScreen extends StatefulWidget {
   const UpdateGrowthScreen({super.key});
@@ -30,6 +31,9 @@ class _UpdateGrowthScreenState extends State<UpdateGrowthScreen> {
   bool _saving = false;
   bool _loadFailed = false;
   bool _uncertainSave = false;
+  bool _sessionExpired = false;
+  int? _userId;
+  String? _userEmail;
   String? _selectedPosition;
   String? _sessionToken;
   GrowthApiService? _growthApi;
@@ -48,6 +52,16 @@ class _UpdateGrowthScreenState extends State<UpdateGrowthScreen> {
         throw const ApiException('Sesi berakhir. Silakan login kembali.');
       }
 
+      final user = await _auth.getCurrentUser();
+      if (user == null ||
+          user['id'] is! int ||
+          user['email'] is! String ||
+          await _auth.getToken() != token) {
+        throw const ApiException(
+          'Sesi berakhir atau berubah.',
+          statusCode: 401,
+        );
+      }
       final growthApi = await GrowthApiService.open();
       if (await _auth.getToken() != token) {
         throw const ApiException('Sesi pengguna berubah.');
@@ -60,6 +74,9 @@ class _UpdateGrowthScreenState extends State<UpdateGrowthScreen> {
       if (!mounted) return;
       setState(() {
         _growthApi = growthApi;
+        _userId = user['id'] as int;
+        _userEmail = user['email'] as String;
+        _sessionExpired = false;
         _sessionToken = token;
         _existingProfile = profile;
         _loading = false;
@@ -112,8 +129,68 @@ class _UpdateGrowthScreenState extends State<UpdateGrowthScreen> {
         .showSnackBar(SnackBar(content: Text(message)));
   }
 
+  Future<void> _renewSession() async {
+    if (_saving || _uncertainSave) return;
+    final previousToken = _sessionToken;
+    final userId = _userId;
+    final email = _userEmail;
+    if (previousToken == null || userId == null || email == null) {
+      _message('Identitas sesi belum tersedia. Buka ulang halaman.');
+      return;
+    }
+
+    setState(() => _saving = true);
+    try {
+      final current = await _auth.getToken();
+      if (!mounted) return;
+      if (current != null && current != previousToken) {
+        _message('Sesi akun berubah. Buka ulang halaman.');
+        return;
+      }
+      final token = await showDialog<String>(
+        context: context,
+        barrierDismissible: false,
+        builder: (_) => ReauthDialog(
+          email: email,
+          authenticate: (password) => _auth.reauthenticate(
+            previousToken: previousToken,
+            userId: userId,
+            email: email,
+            password: password,
+          ),
+        ),
+      );
+
+      if (!mounted || token == null) return;
+      _sessionToken = token;
+      final growthApi = await GrowthApiService.open();
+      if (!mounted) return;
+      final active = await _auth.getToken();
+      if (!mounted) return;
+      if (active != token) {
+        throw const ApiException('Sesi akun berubah. Buka ulang halaman.');
+      }
+
+      setState(() {
+        _growthApi = growthApi;
+        _sessionExpired = false;
+      });
+      _message('Berhasil masuk. Periksa isian, lalu tekan Simpan catatan.');
+    } on ApiException catch (error) {
+      if (mounted) _message(error.message);
+    } catch (_) {
+      if (mounted) _message('Gagal memperbarui sesi. Silakan coba lagi.');
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
   Future<void> _handleSave() async {
     if (_saving || _loading || _uncertainSave) return;
+    if (_sessionExpired) {
+      await _renewSession();
+      return;
+    }
     final profile = _existingProfile;
     final childId = profile?.id;
     final growthApi = _growthApi;
@@ -165,13 +242,17 @@ class _UpdateGrowthScreenState extends State<UpdateGrowthScreen> {
 
     var requestStarted = false;
     try {
-      if (_sessionToken == null || await _auth.getToken() != _sessionToken) {
-        throw const ApiException(
-          'Sesi berakhir. Silakan login kembali.',
-          statusCode: 401,
-        );
-      }
+      final activeToken = await _auth.getToken();
       if (!mounted) return;
+      if (activeToken == null || activeToken.isEmpty) {
+        setState(() => _sessionExpired = true);
+        _message('Sesi berakhir. Masuk kembali untuk menyimpan isian.');
+        return;
+      }
+      if (_sessionToken == null || activeToken != _sessionToken) {
+        _message('Sesi akun berubah. Buka ulang halaman.');
+        return;
+      }
 
       requestStarted = true;
       await growthApi.createRecord(
@@ -193,7 +274,13 @@ class _UpdateGrowthScreenState extends State<UpdateGrowthScreen> {
       if (!mounted) return;
       // Jika hasil POST tidak pasti, jangan kirim ulang secara buta.
       final code = error.statusCode;
-      if (requestStarted && (code == null || code >= 500 || code == 401)) {
+      if (requestStarted && code == 401 && error.fromServer) {
+        // FastAPI menolak autentikasi sebelum menyimpan catatan.
+        // Jangan hapus isian atau kirim ulang secara otomatis.
+        setState(() => _sessionExpired = true);
+        _message('Sesi berakhir. Masuk kembali untuk menyimpan isian.');
+      } else if (requestStarted &&
+          (code == null || code >= 500 || code == 401)) {
         setState(() => _uncertainSave = true);
         _message('Penyimpanan belum dapat dikonfirmasi. Periksa riwayat.');
       } else {
@@ -294,6 +381,18 @@ class _UpdateGrowthScreenState extends State<UpdateGrowthScreen> {
               const SizedBox(height: 16),
               _buildProfile(child),
               const SizedBox(height: 16),
+              if (_sessionExpired) ...[
+                const Card(
+                  child: Padding(
+                    padding: EdgeInsets.all(12),
+                    child: Text(
+                      'Sesi tidak berlaku. Isian belum dikirim ulang. '
+                      'Masuk kembali menggunakan akun yang sama.',
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 16),
+              ],
               GrowthFormCard(
                 title: 'Jadwal & lokasi pengukuran',
                 icon: Icons.event_note,
@@ -549,7 +648,7 @@ class _UpdateGrowthScreenState extends State<UpdateGrowthScreen> {
             ? null
             : GrowthFormActions(
                 saving: _saving,
-                label: 'Simpan catatan',
+                label: _sessionExpired ? 'Masuk kembali' : 'Simpan catatan',
                 onSave: _handleSave,
                 onCancel: () => Navigator.pop(context),
               ),

@@ -90,6 +90,47 @@ class AuthService {
     }
   }
 
+  // Memperbarui sesi untuk akun yang sama, tanpa menyimpan password.
+  Future<String> reauthenticate({
+    required String previousToken,
+    required int userId,
+    required String email,
+    required String password,
+  }) async {
+    final before = await getToken();
+    if (before != null && before != previousToken) {
+      throw const ApiException('Sesi akun berubah. Buka ulang halaman.');
+    }
+
+    final response = await _api.request(
+      'POST',
+      '$_basePath/login',
+      body: {'email': email.trim().toLowerCase(), 'password': password},
+    );
+
+    if (response is! Map<String, dynamic>) {
+      throw const ApiException('Respons autentikasi tidak valid.');
+    }
+
+    final token = response['access_token'];
+    final user = response['user'];
+    if (token is! String ||
+        token.isEmpty ||
+        user is! Map<String, dynamic> ||
+        user['id'] != userId ||
+        user['email'] != email.trim().toLowerCase()) {
+      throw const ApiException('Identitas akun tidak sesuai.');
+    }
+
+    final current = await getToken();
+    if (current != before && current != null) {
+      throw const ApiException('Sesi akun berubah. Buka ulang halaman.');
+    }
+
+    await _storage.write(key: _tokenKey, value: token);
+    return token;
+  }
+
   // Mengambil profil pengguna dari FastAPI.
   Future<Map<String, dynamic>?> getCurrentUser() async {
     final token = await getToken();

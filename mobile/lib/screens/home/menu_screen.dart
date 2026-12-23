@@ -1,15 +1,19 @@
 import 'package:flutter/material.dart';
+
 import '../../core/theme/app_theme.dart';
 import '../../models/child_profile.dart';
-import '../../models/demo_recipe.dart';
-import '../../utils/calculation_helper.dart';
-import '../../widgets/recipe_photo.dart';
+import '../../models/menu_item.dart';
+import '../../services/api_client.dart';
+import '../../services/menu_api_service.dart';
+import '../../widgets/menu_photo.dart';
 import '../menu/menu_detail_screen.dart';
+import '../menu/recommendation_screen.dart';
 
 class MenuScreen extends StatefulWidget {
   final bool hasData;
   final ChildProfile? childData;
   final VoidCallback onAddData;
+
   const MenuScreen({
     super.key,
     required this.hasData,
@@ -23,7 +27,111 @@ class MenuScreen extends StatefulWidget {
 
 class _MenuScreenState extends State<MenuScreen> {
   bool _main = true;
-  String _mealTime = 'Semua waktu';
+  bool _loading = true;
+  bool _hasMore = false;
+  bool _sessionExpired = false;
+  int _generation = 0;
+  int _offset = 0;
+  String? _error;
+  MenuApiService? _api;
+  final List<MenuItem> _menus = [];
+
+  @override
+  void initState() {
+    super.initState();
+    _loadFirst();
+  }
+
+  Future<void> _loadFirst() => _load(append: false);
+
+  Future<void> _load({required bool append}) async {
+    if (append && (_loading || !_hasMore)) return;
+    final generation = ++_generation;
+    final type = _main ? 'utama' : 'selingan';
+    final offset = append ? _offset : 0;
+
+    setState(() {
+      _loading = true;
+      _error = null;
+      _sessionExpired = false;
+      if (!append) {
+        _menus.clear();
+        _offset = 0;
+        _hasMore = false;
+      }
+    });
+
+    try {
+      final api = _api ?? await MenuApiService.open();
+      if (!mounted || generation != _generation) return;
+      _api = api;
+      final page = await api.listMenus(type: type, offset: offset);
+      if (!mounted || generation != _generation) return;
+
+      setState(() {
+        final existing = _menus.map((menu) => menu.id).toSet();
+        _menus.addAll(page.where((menu) => existing.add(menu.id)));
+        _offset = offset + page.length;
+        _hasMore = page.length == MenuApiService.pageSize;
+        _loading = false;
+      });
+    } on ApiException catch (error) {
+      if (!mounted || generation != _generation) return;
+      setState(() {
+        _sessionExpired = error.statusCode == 401;
+        if (_sessionExpired) {
+          _menus.clear();
+          _hasMore = false;
+        }
+        _error = _sessionExpired
+            ? 'Sesi berakhir. Keluar lalu masuk kembali.'
+            : error.message;
+        _loading = false;
+      });
+    } catch (_) {
+      if (!mounted || generation != _generation) return;
+      setState(() {
+        _error = 'Gagal memuat menu. Coba lagi.';
+        _loading = false;
+      });
+    }
+  }
+
+  void _selectCategory(bool main) {
+    if (_main == main) return;
+    setState(() => _main = main);
+    _loadFirst();
+  }
+
+  Future<void> _openDetail(MenuItem menu) async {
+    final api = _api;
+    if (api == null) return;
+    // Detail mengambil data lagi dari backend, bukan dari resep demo.
+    await Navigator.push<void>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => MenuDetailScreen(menuId: menu.id, api: api),
+      ),
+    );
+    if (mounted) await _loadFirst();
+  }
+
+  Future<void> _openRecommendations(ChildProfile child) async {
+    final api = _api;
+    final childId = child.id;
+    if (api == null || childId == null || _sessionExpired) return;
+    await Navigator.push<void>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => RecommendationScreen(
+          childId: childId,
+          childName: child.name,
+          api: api,
+        ),
+      ),
+    );
+    if (mounted) await _loadFirst();
+  }
 
   Widget _card(Widget child) => Container(
     width: double.infinity,
@@ -42,194 +150,252 @@ class _MenuScreenState extends State<MenuScreen> {
       color: AppTheme.tertiaryFixed,
       borderRadius: BorderRadius.circular(12),
     ),
-    child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      const Icon(Icons.info_outline, size: 19, color: AppTheme.tertiary),
-      const SizedBox(width: 8),
-      Expanded(child: Text(text, style: AppTheme.bodySm.copyWith(
-        color: AppTheme.onTertiaryFixed,
-      ))),
-    ]),
-  );
-
-  Widget _empty(String title, String message, {bool add = false}) => _card(
-    Column(children: [
-      const CircleAvatar(
-        radius: 40, backgroundColor: AppTheme.surfaceContainer,
-        child: Icon(Icons.restaurant_menu_rounded, size: 40, color: AppTheme.primary),
-      ),
-      const SizedBox(height: 16),
-      Text(title, style: AppTheme.headlineMd, textAlign: TextAlign.center),
-      const SizedBox(height: 8),
-      Text(message, style: AppTheme.bodyMd, textAlign: TextAlign.center),
-      if (add) ...[
-        const SizedBox(height: 18),
-        SizedBox(width: double.infinity, child: FilledButton.icon(
-          onPressed: widget.onAddData,
-          icon: const Icon(Icons.add),
-          label: const Text('Tambah data balita sekarang'),
-        )),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Icon(Icons.info_outline, size: 19, color: AppTheme.tertiary),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Text(
+            text,
+            style: AppTheme.bodySm.copyWith(color: AppTheme.onTertiaryFixed),
+          ),
+        ),
       ],
-    ]),
+    ),
   );
 
-  Widget _chip(String label, bool selected, VoidCallback tap) => ChoiceChip(
-    label: Text(label), selected: selected,
-    onSelected: (_) => tap(),
-    selectedColor: AppTheme.primaryFixed,
-    backgroundColor: Colors.white,
-    labelStyle: AppTheme.labelMd.copyWith(
-      color: selected ? AppTheme.primary : AppTheme.onSurfaceVariant,
+  Widget _state(String title, String message, {VoidCallback? action}) => _card(
+    Column(
+      children: [
+        const CircleAvatar(
+          radius: 32,
+          backgroundColor: AppTheme.surfaceContainer,
+          child: Icon(
+            Icons.restaurant_menu_rounded,
+            size: 30,
+            color: AppTheme.primary,
+          ),
+        ),
+        const SizedBox(height: 14),
+        Text(title, style: AppTheme.headlineMd, textAlign: TextAlign.center),
+        const SizedBox(height: 8),
+        Text(message, style: AppTheme.bodyMd, textAlign: TextAlign.center),
+        if (action != null) ...[
+          const SizedBox(height: 12),
+          FilledButton(onPressed: action, child: const Text('Coba lagi')),
+        ],
+      ],
     ),
-    side: BorderSide(color: selected ? AppTheme.primary : AppTheme.outlineVariant),
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+  );
+
+  Widget _category(String label, bool main) {
+    final selected = _main == main;
+    return OutlinedButton(
+      onPressed: () => _selectCategory(main),
+      style: OutlinedButton.styleFrom(
+        backgroundColor: selected ? AppTheme.primary : Colors.white,
+        foregroundColor: selected ? Colors.white : AppTheme.primary,
+        side: BorderSide(
+          color: selected ? AppTheme.primary : AppTheme.outlineVariant,
+        ),
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 14),
+      ),
+      child: Text(label, textAlign: TextAlign.center),
+    );
+  }
+
+  Widget _tag(String value) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+    decoration: BoxDecoration(
+      color: AppTheme.surfaceContainer,
+      borderRadius: BorderRadius.circular(12),
+    ),
+    child: Text(
+      value,
+      style: AppTheme.labelMd.copyWith(color: AppTheme.primary),
+    ),
+  );
+
+  Widget _menuCard(MenuItem menu) => _card(
+    Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        MenuPhoto(menuId: menu.id, photoPath: menu.photoPath, api: _api),
+        const SizedBox(height: 12),
+        Wrap(
+          spacing: 8,
+          runSpacing: 6,
+          children: [
+            _tag(menu.ageLabel),
+            if (menu.mealTime != null) _tag(menu.mealTime!),
+          ],
+        ),
+        const SizedBox(height: 8),
+        Text(menu.name, style: AppTheme.headlineMd),
+        if (menu.minutes != null || menu.texture != null) ...[
+          const SizedBox(height: 5),
+          Text(
+            [
+              if (menu.minutes != null) '${menu.minutes} menit',
+              if (menu.texture != null) menu.texture!,
+            ].join(' · '),
+            style: AppTheme.bodySm,
+          ),
+        ],
+        if (menu.description != null) ...[
+          const SizedBox(height: 8),
+          Text(
+            menu.description!,
+            style: AppTheme.bodyMd,
+            maxLines: 3,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ],
+        const SizedBox(height: 12),
+        SizedBox(
+          width: double.infinity,
+          child: OutlinedButton(
+            onPressed: () => _openDetail(menu),
+            child: const Text('Lihat resep & bahan'),
+          ),
+        ),
+      ],
+    ),
   );
 
   @override
   Widget build(BuildContext context) {
     final child = widget.childData;
-    if (!widget.hasData || child == null) {
-      return ListView(
-        padding: const EdgeInsets.fromLTRB(18, 22, 18, 28),
+    final error = _error;
+    return RefreshIndicator(
+      onRefresh: _loadFirst,
+      child: ListView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: const EdgeInsets.fromLTRB(18, 20, 18, 28),
         children: [
-          Text('Rekomendasi menu', style: AppTheme.headlineLgMobile),
+          Text('Katalog menu', style: AppTheme.headlineLgMobile),
           const SizedBox(height: 6),
-          Text('Nutrisi si kecil sesuai usia dan catatan alergi.', style: AppTheme.bodyMd),
-          const SizedBox(height: 18),
-          _empty('Belum ada profil balita',
-              'Tambahkan profil agar rekomendasi dapat disesuaikan dengan usia dan alergi yang dicatat.', add: true),
+          Text(
+            'Jelajahi menu yang telah dipublikasikan.',
+            style: AppTheme.bodyMd,
+          ),
+          const SizedBox(height: 16),
+          if (widget.hasData && child != null) ...[
+            _card(
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      const CircleAvatar(
+                        radius: 28,
+                        backgroundColor: AppTheme.primaryFixed,
+                        child: Icon(
+                          Icons.child_care,
+                          size: 30,
+                          color: AppTheme.primary,
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(child.name, style: AppTheme.headlineMd),
+                            const SizedBox(height: 5),
+                            Text(
+                              'Cek kandidat menu sesuai profil dan konfirmasi alergi.',
+                              style: AppTheme.bodySm,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  SizedBox(
+                    width: double.infinity,
+                    child: FilledButton.icon(
+                      onPressed:
+                          _loading ||
+                              _sessionExpired ||
+                              _api == null ||
+                              child.id == null
+                          ? null
+                          : () => _openRecommendations(child),
+                      icon: const Icon(Icons.restaurant_menu_rounded),
+                      label: const Text('Cek rekomendasi untuk anak'),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 14),
+          ] else ...[
+            _card(
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('Belum ada profil balita', style: AppTheme.headlineMd),
+                  const SizedBox(height: 8),
+                  Text(
+                    'Katalog tetap dapat dilihat. Lengkapi profil untuk mendapatkan rekomendasi personal.',
+                    style: AppTheme.bodySm,
+                  ),
+                  TextButton(
+                    onPressed: widget.onAddData,
+                    child: const Text('Tambah data balita'),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 14),
+          ],
+          _notice(
+            'Katalog umum, bukan rekomendasi untuk usia atau alergi anak. Periksa detail bahan sebelum menggunakan resep.',
+          ),
+          const SizedBox(height: 16),
+          Row(
+            children: [
+              Expanded(child: _category('Menu utama', true)),
+              const SizedBox(width: 8),
+              Expanded(child: _category('Menu selingan', false)),
+            ],
+          ),
+          const SizedBox(height: 16),
+          if (_loading && _menus.isEmpty)
+            const Padding(
+              padding: EdgeInsets.all(28),
+              child: Center(
+                child: CircularProgressIndicator(color: AppTheme.primary),
+              ),
+            )
+          else if (error != null && _menus.isEmpty)
+            _state(
+              _sessionExpired ? 'Sesi tidak berlaku' : 'Gagal memuat katalog',
+              error,
+              action: _sessionExpired ? null : _loadFirst,
+            )
+          else if (_menus.isEmpty)
+            _state(
+              'Belum ada menu',
+              'Belum ada menu terpublikasi dalam kategori ini.',
+            )
+          else ...[
+            for (final menu in _menus) ...[
+              _menuCard(menu),
+              const SizedBox(height: 14),
+            ],
+            if (error != null) ...[_notice(error), const SizedBox(height: 10)],
+            if (_hasMore)
+              OutlinedButton(
+                onPressed: _loading ? null : () => _load(append: true),
+                child: Text(_loading ? 'Memuat...' : 'Muat menu lainnya'),
+              ),
+          ],
         ],
-      );
-    }
-
-    final months = recipeAgeMonths(child.birthDate);
-    final allergies = child.allergies.where((a) => !isNoAllergy(a)).toList();
-    final keys = allergies.map(allergyKey).whereType<String>().toSet();
-    final unknown = allergies.where((a) => allergyKey(a) == null).toList();
-    final energy = months == null ? '-' :
-    (CalculationHelper.calculateAKG(child.birthDate)['energi'] ?? '-');
-    final eligible = months == null || unknown.isNotEmpty
-        ? <DemoRecipe>[]
-        : demoRecipes.where((recipe) =>
-    months >= recipe.minAge && months <= recipe.maxAge &&
-        !recipe.allergenKeys.any(keys.contains) &&
-        recipe.isMain == _main &&
-        (_mealTime == 'Semua waktu' || recipe.mealTime == _mealTime)).toList();
-
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(18, 20, 18, 28),
-      children: [
-        _card(Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Row(children: [
-            const CircleAvatar(radius: 29, backgroundColor: AppTheme.primaryFixed,
-                child: Icon(Icons.child_care, color: AppTheme.primary, size: 30)),
-            const SizedBox(width: 12),
-            Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(child.name, style: AppTheme.headlineMd),
-              const SizedBox(height: 4),
-              Text('${months == null ? "Usia belum diketahui" : CalculationHelper.calculateAge(child.birthDate)} · ${child.gender}',
-                  style: AppTheme.bodySm),
-              const SizedBox(height: 4),
-              Text('Status gizi: belum dinilai', style: AppTheme.bodySm),
-            ])),
-          ]),
-          const SizedBox(height: 14),
-          Text(allergies.isEmpty ? 'Tidak ada alergi yang dicatat.'
-              : 'Alergi tercatat: ${allergies.join(', ')}', style: AppTheme.bodyMd),
-          const SizedBox(height: 6),
-          Text(months == null ? 'Tanggal lahir tidak valid'
-              : months < 6 ? 'Katalog MPASI belum tersedia untuk usia ini'
-              : months < 12 ? 'Fase MPASI 6–11 bulan'
-              : 'Fase makanan keluarga, tekstur disesuaikan', style: AppTheme.bodySm),
-        ])),
-        const SizedBox(height: 16),
-        Row(children: [
-          Expanded(child: _category('Menu utama', true)),
-          const SizedBox(width: 8),
-          Expanded(child: _category('Menu selingan', false)),
-        ]),
-        const SizedBox(height: 10),
-        if (_main) Wrap(spacing: 8, runSpacing: 6, children: [
-          for (final time in ['Semua waktu', 'Sarapan', 'Makan siang', 'Makan malam'])
-            _chip(time, _mealTime == time, () => setState(() => _mealTime = time)),
-        ]),
-        const SizedBox(height: 16),
-        _card(Row(children: [
-          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('Target gizi harian', style: AppTheme.labelLg),
-            Text(months == null ? '—' : '$energy kkal', style: AppTheme.headlineLgMobile),
-            Text('Acuan AKG berdasarkan usia; bukan resep individual.', style: AppTheme.bodySm),
-          ])),
-          const SizedBox(width: 8),
-          const Icon(Icons.monitor_heart_outlined, color: AppTheme.primary, size: 28),
-        ])),
-        const SizedBox(height: 16),
-        Text('Pilihan menu', style: AppTheme.headlineMd),
-        const SizedBox(height: 6),
-        Text('Katalog contoh • belum diverifikasi ahli gizi', style: AppTheme.bodySm),
-        const SizedBox(height: 12),
-        if (unknown.isNotEmpty)
-          _notice('Alergi ${unknown.join(', ')} belum dikenali oleh katalog demo. Rekomendasi ditahan sampai bahan dapat diperiksa.'),
-        if (unknown.isNotEmpty) const SizedBox(height: 12),
-        if (eligible.isEmpty)
-          _empty('Belum ada menu yang sesuai',
-              months == null ? 'Periksa tanggal lahir pada profil.'
-                  : months < 6 || months > 83 ? 'Belum ada resep contoh untuk kelompok usia ini.'
-                  : 'Tidak ada resep dalam kategori ini yang memenuhi penyaringan usia dan alergi yang tersedia.'),
-        for (final recipe in eligible) ...[
-          _recipeCard(recipe),
-          const SizedBox(height: 14),
-        ],
-        _notice('Penyaringan bahan bukan jaminan bebas alergen. Periksa label bahan, kontaminasi silang, dan sesuaikan tekstur dengan kemampuan anak.'),
-      ],
-    );
-  }
-
-  Widget _category(String label, bool main) {
-    final selected = _main == main;
-    return SizedBox(
-      child: OutlinedButton(
-        onPressed: () => setState(() {
-          _main = main;
-          _mealTime = 'Semua waktu';
-        }),
-        style: OutlinedButton.styleFrom(
-          backgroundColor: selected ? AppTheme.primary : Colors.white,
-          foregroundColor: selected ? Colors.white : AppTheme.primary,
-          side: BorderSide(color: selected ? AppTheme.primary : AppTheme.outlineVariant),
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 14),
-        ),
-        child: Text(label, textAlign: TextAlign.center),
       ),
     );
   }
-
-  Widget _recipeCard(DemoRecipe recipe) => _card(
-    Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      RecipePhoto(recipe: recipe),
-      const SizedBox(height: 12),
-      Wrap(spacing: 8, runSpacing: 6, children: [
-        _tag(recipe.mealTime), _tag(recipe.ageLabel),
-      ]),
-      const SizedBox(height: 8),
-      Text(recipe.name, style: AppTheme.headlineMd),
-      const SizedBox(height: 5),
-      Text('± ${recipe.minutes} menit · ${recipe.texture}', style: AppTheme.bodySm),
-      const SizedBox(height: 8),
-      Text(recipe.description, style: AppTheme.bodyMd),
-      const SizedBox(height: 12),
-      SizedBox(width: double.infinity, child: OutlinedButton(
-        onPressed: () => Navigator.push(context, MaterialPageRoute<void>(
-          builder: (_) => MenuDetailScreen(menuName: recipe.name),
-        )),
-        child: const Text('Lihat resep & cara buat →'),
-      )),
-    ]),
-  );
-
-  Widget _tag(String value) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
-    decoration: BoxDecoration(color: AppTheme.surfaceContainer,
-        borderRadius: BorderRadius.circular(12)),
-    child: Text(value, style: AppTheme.labelMd.copyWith(color: AppTheme.primary)),
-  );
 }

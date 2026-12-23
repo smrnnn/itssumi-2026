@@ -31,17 +31,25 @@ class _CatatanScreenState extends State<CatatanScreen> {
   bool _openingForm = false;
 
   Future<void> _openGrowthForm() async {
-    if (_openingForm) return;
+    if (_openingForm) {
+      return;
+    }
     setState(() => _openingForm = true);
     try {
       final result = await Navigator.push<bool>(
         context,
         MaterialPageRoute<bool>(builder: (_) => const UpdateGrowthScreen()),
       );
-      if (!mounted) return;
-      if (result == true) widget.onDataUpdated();
+      if (!mounted) {
+        return;
+      }
+      if (result == true) {
+        widget.onDataUpdated();
+      }
     } finally {
-      if (mounted) setState(() => _openingForm = false);
+      if (mounted) {
+        setState(() => _openingForm = false);
+      }
     }
   }
 
@@ -182,7 +190,7 @@ class _CatatanScreenState extends State<CatatanScreen> {
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: Text(
-                            'Status gizi belum dinilai',
+                            'Lihat penilaian per indeks',
                             style: AppTheme.labelMd.copyWith(
                               color: AppTheme.onTertiaryFixed,
                             ),
@@ -496,7 +504,9 @@ class _CatatanScreenState extends State<CatatanScreen> {
   );
 
   String _measurement(double? value, String unit) {
-    if (value == null || !value.isFinite || value <= 0) return '—';
+    if (value == null || !value.isFinite || value <= 0) {
+      return '—';
+    }
     return '${value.toStringAsFixed(1)} $unit';
   }
 
@@ -657,7 +667,9 @@ class _CatatanScreenState extends State<CatatanScreen> {
       final day = int.parse(slash.group(1)!);
       final month = int.parse(slash.group(2)!);
       var year = int.parse(slash.group(3)!);
-      if (year < 100) year += 2000;
+      if (year < 100) {
+        year += 2000;
+      }
       final parsed = DateTime(year, month, day);
       if (parsed.year == year && parsed.month == month && parsed.day == day) {
         return parsed;
@@ -692,7 +704,9 @@ class _GrowthLinePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    if (values.isEmpty || size.width < 100 || size.height < 100) return;
+    if (values.isEmpty || size.width < 100 || size.height < 100) {
+      return;
+    }
 
     const left = 46.0;
     const right = 12.0;
@@ -704,7 +718,9 @@ class _GrowthLinePainter extends CustomPainter {
       size.width - right,
       size.height - bottom,
     );
-    if (plot.width <= 0 || plot.height <= 0) return;
+    if (plot.width <= 0 || plot.height <= 0) {
+      return;
+    }
 
     final smallest = values.reduce(math.min);
     final largest = values.reduce(math.max);
@@ -716,7 +732,9 @@ class _GrowthLinePainter extends CustomPainter {
     final step = _niceStep((desiredMax - desiredMin) / 4);
     final axisMin = (desiredMin / step).floorToDouble() * step;
     var axisMax = (desiredMax / step).ceilToDouble() * step;
-    if (axisMax <= axisMin) axisMax = axisMin + step;
+    if (axisMax <= axisMin) {
+      axisMax = axisMin + step;
+    }
     final tickCount = ((axisMax - axisMin) / step).round();
 
     final gridPaint = Paint()
@@ -798,7 +816,9 @@ class _GrowthLinePainter extends CustomPainter {
     final indices = <int>{0, values.length ~/ 2, values.length - 1}.toList()
       ..sort();
     for (final index in indices) {
-      if (index >= dates.length) continue;
+      if (index >= dates.length) {
+        continue;
+      }
       final painter = TextPainter(
         text: TextSpan(text: dates[index], style: labelStyle),
         textDirection: TextDirection.ltr,
@@ -813,7 +833,9 @@ class _GrowthLinePainter extends CustomPainter {
   }
 
   double _niceStep(double raw) {
-    if (raw <= 0 || !raw.isFinite) return 1;
+    if (raw <= 0 || !raw.isFinite) {
+      return 1;
+    }
     final magnitude = math
         .pow(10, (math.log(raw) / math.ln10).floor())
         .toDouble();
@@ -834,7 +856,9 @@ class _GrowthLinePainter extends CustomPainter {
     if (step >= 1 && step == step.roundToDouble()) {
       return number.toStringAsFixed(0);
     }
-    if (step >= 0.1) return number.toStringAsFixed(1);
+    if (step >= 0.1) {
+      return number.toStringAsFixed(1);
+    }
     return number.toStringAsFixed(2);
   }
 
@@ -868,7 +892,9 @@ class _GrowthLinePainter extends CustomPainter {
       return true;
     }
     for (var i = 0; i < values.length; i++) {
-      if (old.values[i] != values[i] || old.dates[i] != dates[i]) return true;
+      if (old.values[i] != values[i] || old.dates[i] != dates[i]) {
+        return true;
+      }
     }
     return false;
   }

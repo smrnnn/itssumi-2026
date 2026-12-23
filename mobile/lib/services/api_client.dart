@@ -8,7 +8,10 @@ class ApiException implements Exception {
   final String message;
   final int? statusCode;
 
-  const ApiException(this.message, {this.statusCode});
+  // True hanya jika status berasal dari respons HTTP server.
+  final bool fromServer;
+
+  const ApiException(this.message, {this.statusCode, this.fromServer = false});
 
   @override
   String toString() => message;
@@ -83,6 +86,7 @@ class ApiClient {
         throw ApiException(
           _errorMessage(response.statusCode),
           statusCode: response.statusCode,
+          fromServer: true,
         );
       }
 

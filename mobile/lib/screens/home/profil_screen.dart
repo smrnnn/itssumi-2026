@@ -5,6 +5,7 @@ import '../toddler/update_growth_screen.dart';
 import '../../models/child_profile.dart';
 import '../../utils/calculation_helper.dart';
 import '../../widgets/growth_assessment_notice.dart';
+import '../../widgets/akg_reference_card.dart';
 
 class ProfilScreen extends StatelessWidget {
   final bool hasData;
@@ -25,8 +26,6 @@ class ProfilScreen extends StatelessWidget {
   static const Color _lavender = Color(0xFFEDF2FE);
   static const Color _cyan = Color(0xFFE6FAFF);
   static const Color _yellow = Color(0xFFFFF9DB);
-  static const Color _green = Color(0xFFE8F6ED);
-  static const Color _peach = Color(0xFFFFF0E4);
 
   @override
   Widget build(BuildContext context) {
@@ -147,9 +146,6 @@ class ProfilScreen extends StatelessWidget {
   Widget _buildProfile(BuildContext context, ChildProfile child) {
     final age = CalculationHelper.calculateAge(child.birthDate);
 
-    // Nilai AKG asli akan dimuat dari FastAPI pada tahap berikutnya.
-    const akg = <String, String>{};
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -161,14 +157,14 @@ class ProfilScreen extends StatelessWidget {
 
         const SizedBox(height: 16),
 
-        // STATUS GIZI TERAKHIR
+        // PENGUKURAN TERAKHIR
         _card(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Status gizi terakhir', style: AppTheme.headlineMd),
+              Text('Pengukuran terakhir', style: AppTheme.headlineMd),
               const SizedBox(height: 6),
-              Text('Menunggu perhitungan Z-score', style: AppTheme.bodySm),
+              Text('Data pengukuran yang tercatat', style: AppTheme.bodySm),
               const SizedBox(height: 16),
 
               _metricGrid([
@@ -185,34 +181,6 @@ class ProfilScreen extends StatelessWidget {
                   '',
                   _cyan,
                   Icons.straighten,
-                ),
-                _metric(
-                  'BB/U',
-                  'Belum dinilai',
-                  'Berat menurut usia',
-                  _lavender,
-                  null,
-                ),
-                _metric(
-                  'TB/U',
-                  'Belum dinilai',
-                  'Tinggi menurut usia',
-                  _lavender,
-                  null,
-                ),
-                _metric(
-                  'BB/TB',
-                  'Belum dinilai',
-                  'Berat menurut tinggi',
-                  _lavender,
-                  null,
-                ),
-                _metric(
-                  'IMT/U',
-                  'Belum dinilai',
-                  'Indeks massa tubuh',
-                  _lavender,
-                  null,
                 ),
               ]),
 
@@ -236,74 +204,7 @@ class ProfilScreen extends StatelessWidget {
 
         const SizedBox(height: 16),
 
-        // KEBUTUHAN GIZI HARIAN
-        _card(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text('Kebutuhan gizi harian (AKG)', style: AppTheme.headlineMd),
-              const SizedBox(height: 6),
-              Text(
-                'Nilai AKG dari server belum dihubungkan.',
-                style: AppTheme.bodySm,
-              ),
-              const SizedBox(height: 16),
-
-              _metricGrid([
-                _metric(
-                  'Energi',
-                  akg['energi'] ?? '-',
-                  'kkal',
-                  _yellow,
-                  Icons.bolt_outlined,
-                ),
-                _metric(
-                  'Protein',
-                  akg['protein'] ?? '-',
-                  'gram',
-                  _lavender,
-                  Icons.egg_outlined,
-                ),
-                _metric(
-                  'Lemak',
-                  akg['lemak'] ?? '-',
-                  'gram',
-                  _peach,
-                  Icons.opacity,
-                ),
-                _metric(
-                  'Karbohidrat',
-                  akg['karbo'] ?? '-',
-                  'gram',
-                  _lavender,
-                  Icons.rice_bowl_outlined,
-                ),
-                _metric(
-                  'Serat',
-                  akg['serat'] ?? '-',
-                  'gram',
-                  _green,
-                  Icons.eco_outlined,
-                ),
-                _metric(
-                  'Cairan',
-                  akg['air'] ?? '-',
-                  'ml',
-                  _cyan,
-                  Icons.water_drop_outlined,
-                ),
-              ]),
-
-              const SizedBox(height: 12),
-
-              Text(
-                'AKG merupakan acuan kebutuhan gizi harian, '
-                'bukan hasil penilaian status gizi anak.',
-                style: AppTheme.bodySm,
-              ),
-            ],
-          ),
-        ),
+        AkgReferenceCard(child: child),
 
         const SizedBox(height: 24),
 
@@ -413,7 +314,7 @@ class ProfilScreen extends StatelessWidget {
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: Text(
-                        'Status gizi belum dinilai',
+                        'Lihat penilaian per indeks',
                         style: AppTheme.labelMd.copyWith(
                           color: const Color(0xFF745A15),
                           fontWeight: FontWeight.w600,
