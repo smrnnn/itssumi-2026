@@ -1,5 +1,7 @@
 services:
   fastapi:
+    volumes:
+      - ./src/storage/app/public/menu-makanan:/menu-photos:ro
     build:
       context: ./fastapi
       dockerfile: Dockerfile
