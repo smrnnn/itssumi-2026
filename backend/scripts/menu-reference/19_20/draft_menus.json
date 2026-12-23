@@ -1,0 +1,2966 @@
+[
+  {
+    "ref": "K23-11-01",
+    "nama": "Bubur Singkong Isi Ikan dan Ayam dengan Saus Jeruk",
+    "usia_min_bulan": 6,
+    "usia_max_bulan": 8,
+    "jenis_menu": "utama",
+    "tekstur": "lumat",
+    "sumber": "Kemenkes 2023 - Buku Resep MPASI",
+    "halaman": 11,
+    "url": "https://ayosehat.kemkes.go.id/download/dp/d8a32723535961f3f2a6e44f0f8ba915.pdf#page=11",
+    "tipe_data": "rincian parsial",
+    "porsi_resep": 3,
+    "gizi_per_porsi": {
+      "energi_kkal": 91,
+      "protein_g": 3.1,
+      "lemak_g": 3.5
+    },
+    "bahan": [
+      {
+        "nama_bahan": "Singkong",
+        "jumlah": 75.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Ikan kembung",
+        "jumlah": 15.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Ayam",
+        "jumlah": 15.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Kaldu ayam",
+        "jumlah": 250.0,
+        "satuan": "ml"
+      },
+      {
+        "nama_bahan": "Minyak kelapa",
+        "jumlah": 5.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Bayam",
+        "jumlah": 20.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Jeruk manis",
+        "jumlah": 100.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Bawang merah",
+        "jumlah": 1.0,
+        "satuan": "siung"
+      },
+      {
+        "nama_bahan": "Bawang putih",
+        "jumlah": 1.0,
+        "satuan": "siung"
+      },
+      {
+        "nama_bahan": "Daun salam",
+        "jumlah": 1.0,
+        "satuan": "lembar"
+      },
+      {
+        "nama_bahan": "Serai",
+        "jumlah": 1.0,
+        "satuan": "batang"
+      }
+    ],
+    "cara_membuat": "Olah singkong dan sumber protein dalam kaldu berbumbu; tambahkan bayam, masak hingga matang, lalu lumatkan. Rujuk sumber untuk penyajian.",
+    "alergen_teridentifikasi": [
+      "Ikan"
+    ],
+    "jenis_usulan": false,
+    "catatan": "",
+    "konteks": "PMT/makanan lokal: tinjau kesesuaian penggunaan umum"
+  },
+  {
+    "ref": "K23-12-02",
+    "nama": "Bubur Soto Ayam Santan",
+    "usia_min_bulan": 6,
+    "usia_max_bulan": 8,
+    "jenis_menu": "utama",
+    "tekstur": "lumat",
+    "sumber": "Kemenkes 2023 - Buku Resep MPASI",
+    "halaman": 12,
+    "url": "https://ayosehat.kemkes.go.id/download/dp/d8a32723535961f3f2a6e44f0f8ba915.pdf#page=12",
+    "tipe_data": "rincian parsial",
+    "porsi_resep": 3,
+    "gizi_per_porsi": {
+      "energi_kkal": 96,
+      "protein_g": 4.6,
+      "lemak_g": 4.1
+    },
+    "bahan": [
+      {
+        "nama_bahan": "Nasi putih",
+        "jumlah": 60.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Ayam cincang",
+        "jumlah": 45.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Tahu",
+        "jumlah": 30.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Labu siam",
+        "jumlah": 30.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Wortel",
+        "jumlah": 15.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Minyak",
+        "jumlah": 5.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Santan",
+        "jumlah": 30.0,
+        "satuan": "ml"
+      },
+      {
+        "nama_bahan": "Kaldu ayam",
+        "jumlah": 300.0,
+        "satuan": "ml"
+      },
+      {
+        "nama_bahan": "Jeruk",
+        "jumlah": 100.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Daun salam",
+        "jumlah": 1.0,
+        "satuan": "lembar"
+      },
+      {
+        "nama_bahan": "Serai",
+        "jumlah": 1.0,
+        "satuan": "batang"
+      },
+      {
+        "nama_bahan": "Daun jeruk",
+        "jumlah": 1.0,
+        "satuan": "lembar"
+      },
+      {
+        "nama_bahan": "Bawang merah",
+        "jumlah": 1.0,
+        "satuan": "siung"
+      },
+      {
+        "nama_bahan": "Bawang putih",
+        "jumlah": 1.0,
+        "satuan": "siung"
+      },
+      {
+        "nama_bahan": "Kunyit",
+        "jumlah": 1.0,
+        "satuan": "cm"
+      },
+      {
+        "nama_bahan": "Jahe",
+        "jumlah": 1.0,
+        "satuan": "cm"
+      }
+    ],
+    "cara_membuat": "Tumis aromatik dan ayam, lanjutkan memasak nasi dan sayuran dalam kuah santan-kaldu. Lumatkan setelah matang.",
+    "alergen_teridentifikasi": [
+      "Kedelai"
+    ],
+    "jenis_usulan": false,
+    "catatan": "",
+    "konteks": "PMT/makanan lokal: tinjau kesesuaian penggunaan umum"
+  },
+  {
+    "ref": "K23-13-03",
+    "nama": "Bubur Sup Daging Kacang Merah",
+    "usia_min_bulan": 6,
+    "usia_max_bulan": 8,
+    "jenis_menu": "utama",
+    "tekstur": "lumat",
+    "sumber": "Kemenkes 2023 - Buku Resep MPASI",
+    "halaman": 13,
+    "url": "https://ayosehat.kemkes.go.id/download/dp/d8a32723535961f3f2a6e44f0f8ba915.pdf#page=13",
+    "tipe_data": "rincian parsial",
+    "porsi_resep": 3,
+    "gizi_per_porsi": {},
+    "bahan": [
+      {
+        "nama_bahan": "Nasi",
+        "jumlah": 50.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Ayam cincang",
+        "jumlah": 30.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Telur ayam",
+        "jumlah": 25.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Buncis",
+        "jumlah": 10.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Wortel",
+        "jumlah": 10.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Kacang merah",
+        "jumlah": 10.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Daun bawang",
+        "jumlah": 10.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Seledri",
+        "jumlah": 1.0,
+        "satuan": "batang"
+      },
+      {
+        "nama_bahan": "Kaldu ayam",
+        "jumlah": 300.0,
+        "satuan": "ml"
+      },
+      {
+        "nama_bahan": "Minyak",
+        "jumlah": 2.5,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Bawang merah",
+        "jumlah": 2.0,
+        "satuan": "siung"
+      },
+      {
+        "nama_bahan": "Bawang putih",
+        "jumlah": 2.0,
+        "satuan": "siung"
+      },
+      {
+        "nama_bahan": "Jeruk",
+        "jumlah": 100.0,
+        "satuan": "gram"
+      }
+    ],
+    "cara_membuat": "Rebus kacang hingga empuk, gabungkan dengan tumisan ayam, nasi, sayuran dan telur. Masak seluruh bahan dan saring/lumatkan.",
+    "alergen_teridentifikasi": [
+      "Telur"
+    ],
+    "jenis_usulan": false,
+    "catatan": "Angka protein dari ekstraksi sumber terlihat tidak konsisten dengan energi; gizi sengaja dikosongkan. Cek PDF asli.",
+    "konteks": "PMT/makanan lokal: tinjau kesesuaian penggunaan umum"
+  },
+  {
+    "ref": "K23-14-04",
+    "nama": "Bubur Kanju Rumbi Ayam dan Udang",
+    "usia_min_bulan": 6,
+    "usia_max_bulan": 8,
+    "jenis_menu": "utama",
+    "tekstur": "lumat",
+    "sumber": "Kemenkes 2023 - Buku Resep MPASI",
+    "halaman": 14,
+    "url": "https://ayosehat.kemkes.go.id/download/dp/d8a32723535961f3f2a6e44f0f8ba915.pdf#page=14",
+    "tipe_data": "rincian parsial",
+    "porsi_resep": 3,
+    "gizi_per_porsi": {
+      "energi_kkal": 87,
+      "protein_g": 5.1,
+      "lemak_g": 2.9
+    },
+    "bahan": [
+      {
+        "nama_bahan": "Nasi",
+        "jumlah": 60.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Dada ayam",
+        "jumlah": 30.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Udang",
+        "jumlah": 20.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Wortel",
+        "jumlah": 15.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Jagung pipil",
+        "jumlah": 15.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Santan",
+        "jumlah": 15.0,
+        "satuan": "ml"
+      },
+      {
+        "nama_bahan": "Kaldu ayam",
+        "jumlah": 350.0,
+        "satuan": "ml"
+      },
+      {
+        "nama_bahan": "Daun pandan",
+        "jumlah": 2.0,
+        "satuan": "lembar"
+      },
+      {
+        "nama_bahan": "Bawang merah",
+        "jumlah": 1.0,
+        "satuan": "siung"
+      },
+      {
+        "nama_bahan": "Bawang putih",
+        "jumlah": 1.0,
+        "satuan": "siung"
+      },
+      {
+        "nama_bahan": "Pepaya",
+        "jumlah": 50.0,
+        "satuan": "gram"
+      }
+    ],
+    "cara_membuat": "Masak ayam dan udang bersama bubur, bumbu dan sayuran sampai matang. Sesuaikan konsistensi; lihat rincian bumbu sumber.",
+    "alergen_teridentifikasi": [
+      "Udang / kerang"
+    ],
+    "jenis_usulan": false,
+    "catatan": "Bumbu rempah belum seluruhnya ditranskripsi.",
+    "konteks": "PMT/makanan lokal: tinjau kesesuaian penggunaan umum"
+  },
+  {
+    "ref": "K23-15-05",
+    "nama": "Puding Kentang Ayam dan Telur",
+    "usia_min_bulan": 6,
+    "usia_max_bulan": 8,
+    "jenis_menu": "selingan",
+    "tekstur": "lumat",
+    "sumber": "Kemenkes 2023 - Buku Resep MPASI",
+    "halaman": 15,
+    "url": "https://ayosehat.kemkes.go.id/download/dp/d8a32723535961f3f2a6e44f0f8ba915.pdf#page=15",
+    "tipe_data": "rincian parsial",
+    "porsi_resep": 3,
+    "gizi_per_porsi": {
+      "energi_kkal": 95,
+      "protein_g": 4,
+      "lemak_g": 3.6
+    },
+    "bahan": [
+      {
+        "nama_bahan": "Kentang",
+        "jumlah": 100.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Ayam cincang",
+        "jumlah": 30.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Telur puyuh",
+        "jumlah": 10.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Tahu",
+        "jumlah": 15.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Wortel",
+        "jumlah": 15.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Labu kuning",
+        "jumlah": 10.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Santan",
+        "jumlah": 15.0,
+        "satuan": "ml"
+      },
+      {
+        "nama_bahan": "Kaldu ayam",
+        "jumlah": 50.0,
+        "satuan": "ml"
+      },
+      {
+        "nama_bahan": "Minyak",
+        "jumlah": 1.0,
+        "satuan": "sdm"
+      },
+      {
+        "nama_bahan": "Bawang merah",
+        "jumlah": 2.0,
+        "satuan": "siung"
+      },
+      {
+        "nama_bahan": "Bawang putih",
+        "jumlah": 2.0,
+        "satuan": "siung"
+      },
+      {
+        "nama_bahan": "Serai",
+        "jumlah": 1.0,
+        "satuan": "batang"
+      },
+      {
+        "nama_bahan": "Daun salam",
+        "jumlah": 1.0,
+        "satuan": "lembar"
+      },
+      {
+        "nama_bahan": "Jeruk",
+        "jumlah": 100.0,
+        "satuan": "gram"
+      }
+    ],
+    "cara_membuat": "Campurkan kentang yang dilumatkan dengan tumisan ayam, sayur, tahu dan telur; kukus dalam wadah tahan panas. Tinjau konsistensi lumat.",
+    "alergen_teridentifikasi": [
+      "Telur",
+      "Kedelai"
+    ],
+    "jenis_usulan": true,
+    "catatan": "Jenis selingan diusulkan untuk katalog; tinjau kembali.",
+    "konteks": "PMT/makanan lokal: tinjau kesesuaian penggunaan umum"
+  },
+  {
+    "ref": "K23-19-06",
+    "nama": "Nasi Tim Ikan Tuna Telur Puyuh",
+    "usia_min_bulan": 9,
+    "usia_max_bulan": 11,
+    "jenis_menu": "utama",
+    "tekstur": "cincang",
+    "sumber": "Kemenkes 2023 - Buku Resep MPASI",
+    "halaman": 19,
+    "url": "https://ayosehat.kemkes.go.id/download/dp/d8a32723535961f3f2a6e44f0f8ba915.pdf#page=19",
+    "tipe_data": "rincian parsial",
+    "porsi_resep": 3,
+    "gizi_per_porsi": {
+      "energi_kkal": 120,
+      "protein_g": 4.6,
+      "lemak_g": 4.3
+    },
+    "bahan": [
+      {
+        "nama_bahan": "Nasi putih",
+        "jumlah": 115.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Ikan tuna",
+        "jumlah": 30.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Telur puyuh",
+        "jumlah": 30.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Wortel",
+        "jumlah": 15.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Tomat",
+        "jumlah": 10.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Minyak kelapa",
+        "jumlah": 7.5,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Kaldu ayam",
+        "jumlah": 75.0,
+        "satuan": "ml"
+      },
+      {
+        "nama_bahan": "Pepaya",
+        "jumlah": 50.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Semangka",
+        "jumlah": 180.0,
+        "satuan": "gram"
+      }
+    ],
+    "cara_membuat": "Tim nasi bersama ikan, telur, kaldu dan sayur hingga matang; pelengkap buah sesuai sumber.",
+    "alergen_teridentifikasi": [
+      "Ikan",
+      "Telur"
+    ],
+    "jenis_usulan": false,
+    "catatan": "",
+    "konteks": "PMT/makanan lokal: tinjau kesesuaian penggunaan umum"
+  },
+  {
+    "ref": "K23-20-07",
+    "nama": "Nasi Tim Ayam Lele Cincang",
+    "usia_min_bulan": 9,
+    "usia_max_bulan": 11,
+    "jenis_menu": "utama",
+    "tekstur": "cincang",
+    "sumber": "Kemenkes 2023 - Buku Resep MPASI",
+    "halaman": 20,
+    "url": "https://ayosehat.kemkes.go.id/download/dp/d8a32723535961f3f2a6e44f0f8ba915.pdf#page=20",
+    "tipe_data": "rincian parsial",
+    "porsi_resep": 3,
+    "gizi_per_porsi": {
+      "energi_kkal": 125,
+      "protein_g": 4.5,
+      "lemak_g": 4.9
+    },
+    "bahan": [
+      {
+        "nama_bahan": "Nasi putih",
+        "jumlah": 100.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Ayam cincang",
+        "jumlah": 30.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Ikan lele",
+        "jumlah": 10.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Wortel",
+        "jumlah": 10.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Minyak",
+        "jumlah": 5.0,
+        "satuan": "ml"
+      },
+      {
+        "nama_bahan": "Santan",
+        "jumlah": 10.0,
+        "satuan": "ml"
+      },
+      {
+        "nama_bahan": "Bawang bombay",
+        "jumlah": 1.5,
+        "satuan": "sdm"
+      },
+      {
+        "nama_bahan": "Kaldu ayam",
+        "jumlah": 200.0,
+        "satuan": "ml"
+      },
+      {
+        "nama_bahan": "Semangka",
+        "jumlah": 180.0,
+        "satuan": "gram"
+      }
+    ],
+    "cara_membuat": "Masak bahan dalam wadah tim dengan kaldu sampai nasi lunak dan protein matang.",
+    "alergen_teridentifikasi": [
+      "Ikan"
+    ],
+    "jenis_usulan": false,
+    "catatan": "",
+    "konteks": "PMT/makanan lokal: tinjau kesesuaian penggunaan umum"
+  },
+  {
+    "ref": "K23-21-08",
+    "nama": "Mie Kukus Telur Puyuh",
+    "usia_min_bulan": 9,
+    "usia_max_bulan": 11,
+    "jenis_menu": "selingan",
+    "tekstur": "cincang",
+    "sumber": "Kemenkes 2023 - Buku Resep MPASI",
+    "halaman": 21,
+    "url": "https://ayosehat.kemkes.go.id/download/dp/d8a32723535961f3f2a6e44f0f8ba915.pdf#page=21",
+    "tipe_data": "rincian parsial",
+    "porsi_resep": 3,
+    "gizi_per_porsi": {
+      "energi_kkal": 135,
+      "protein_g": 5.1,
+      "lemak_g": 7.6
+    },
+    "bahan": [
+      {
+        "nama_bahan": "Mi",
+        "jumlah": 85.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Telur puyuh",
+        "jumlah": 60.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Wortel",
+        "jumlah": 50.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Keju",
+        "jumlah": 50.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Daun bawang",
+        "jumlah": 10.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Air",
+        "jumlah": 300.0,
+        "satuan": "ml"
+      },
+      {
+        "nama_bahan": "Pepaya",
+        "jumlah": 150.0,
+        "satuan": "gram"
+      }
+    ],
+    "cara_membuat": "Olah mi dengan sayur dan keju, masukkan ke wadah bersama telur puyuh matang, lalu kukus. Periksa tekstur dan ukuran aman.",
+    "alergen_teridentifikasi": [
+      "Telur",
+      "Susu sapi"
+    ],
+    "jenis_usulan": true,
+    "catatan": "Minyak dan bumbu tidak terukur; periksa label mi, potensi gandum dan garam. Jenis selingan usulan.",
+    "konteks": "PMT/makanan lokal: tinjau kesesuaian penggunaan umum"
+  },
+  {
+    "ref": "K23-22-09",
+    "nama": "Nasi Tim Ikan Telur Sayuran",
+    "usia_min_bulan": 9,
+    "usia_max_bulan": 11,
+    "jenis_menu": "utama",
+    "tekstur": "cincang",
+    "sumber": "Kemenkes 2023 - Buku Resep MPASI",
+    "halaman": 22,
+    "url": "https://ayosehat.kemkes.go.id/download/dp/d8a32723535961f3f2a6e44f0f8ba915.pdf#page=22",
+    "tipe_data": "rincian parsial",
+    "porsi_resep": 3,
+    "gizi_per_porsi": {},
+    "bahan": [
+      {
+        "nama_bahan": "Telur puyuh",
+        "jumlah": 30.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Ikan kembung",
+        "jumlah": 30.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Sawi hijau",
+        "jumlah": 10.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Tomat",
+        "jumlah": 20.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Kaldu ayam",
+        "jumlah": 300.0,
+        "satuan": "ml"
+      },
+      {
+        "nama_bahan": "Minyak kelapa",
+        "jumlah": 7.5,
+        "satuan": "ml"
+      },
+      {
+        "nama_bahan": "Semangka",
+        "jumlah": 180.0,
+        "satuan": "gram"
+      }
+    ],
+    "cara_membuat": "Buat nasi tim bersama ikan dan minyak, lanjutkan dengan sayur serta telur hingga matang.",
+    "alergen_teridentifikasi": [
+      "Ikan",
+      "Telur"
+    ],
+    "jenis_usulan": false,
+    "catatan": "Nasi tercantum dua kali di ekstraksi; takaran nasi dan gizi ditahan sampai PDF diperiksa.",
+    "konteks": "PMT/makanan lokal: tinjau kesesuaian penggunaan umum"
+  },
+  {
+    "ref": "K23-23-10",
+    "nama": "Tim Bubur Manado Daging dan Udang",
+    "usia_min_bulan": 9,
+    "usia_max_bulan": 11,
+    "jenis_menu": "utama",
+    "tekstur": "cincang",
+    "sumber": "Kemenkes 2023 - Buku Resep MPASI",
+    "halaman": 23,
+    "url": "https://ayosehat.kemkes.go.id/download/dp/d8a32723535961f3f2a6e44f0f8ba915.pdf#page=23",
+    "tipe_data": "rincian parsial",
+    "porsi_resep": 3,
+    "gizi_per_porsi": {
+      "energi_kkal": 119,
+      "protein_g": 6.4,
+      "lemak_g": 4.4
+    },
+    "bahan": [
+      {
+        "nama_bahan": "Nasi",
+        "jumlah": 50.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Labu kuning",
+        "jumlah": 40.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Sapi cincang",
+        "jumlah": 40.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Udang",
+        "jumlah": 30.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Jagung",
+        "jumlah": 20.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Bayam",
+        "jumlah": 10.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Minyak",
+        "jumlah": 5.0,
+        "satuan": "ml"
+      },
+      {
+        "nama_bahan": "Daun bawang",
+        "jumlah": 10.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Kaldu daging",
+        "jumlah": 100.0,
+        "satuan": "ml"
+      },
+      {
+        "nama_bahan": "Bawang merah",
+        "jumlah": 1.0,
+        "satuan": "siung"
+      },
+      {
+        "nama_bahan": "Bawang putih",
+        "jumlah": 1.0,
+        "satuan": "siung"
+      },
+      {
+        "nama_bahan": "Buah naga",
+        "jumlah": 180.0,
+        "satuan": "gram"
+      }
+    ],
+    "cara_membuat": "Masak tumisan protein dalam kaldu, gabungkan nasi, labu, jagung serta bayam sampai lunak.",
+    "alergen_teridentifikasi": [
+      "Udang / kerang"
+    ],
+    "jenis_usulan": false,
+    "catatan": "Garam tidak terukur.",
+    "konteks": "PMT/makanan lokal: tinjau kesesuaian penggunaan umum"
+  },
+  {
+    "ref": "K23-27-11",
+    "nama": "Nasi Sup Telur Puyuh Bola Tahu Ayam",
+    "usia_min_bulan": 12,
+    "usia_max_bulan": 23,
+    "jenis_menu": "utama",
+    "tekstur": "keluarga",
+    "sumber": "Kemenkes 2023 - Buku Resep MPASI",
+    "halaman": 27,
+    "url": "https://ayosehat.kemkes.go.id/download/dp/d8a32723535961f3f2a6e44f0f8ba915.pdf#page=27",
+    "tipe_data": "rincian parsial",
+    "porsi_resep": 3,
+    "gizi_per_porsi": {
+      "energi_kkal": 260,
+      "protein_g": 10.4,
+      "lemak_g": 10.7
+    },
+    "bahan": [
+      {
+        "nama_bahan": "Nasi",
+        "jumlah": 150.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Tahu",
+        "jumlah": 45.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Ayam cincang",
+        "jumlah": 60.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Telur puyuh",
+        "jumlah": 60.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Wortel",
+        "jumlah": 30.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Jagung",
+        "jumlah": 30.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Brokoli",
+        "jumlah": 30.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Seledri",
+        "jumlah": 10.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Daun bawang",
+        "jumlah": 10.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Tapioka",
+        "jumlah": 15.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Bawang goreng",
+        "jumlah": 10.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Melon",
+        "jumlah": 135.0,
+        "satuan": "gram"
+      }
+    ],
+    "cara_membuat": "Buat adonan tahu, ayam dan tapioka; masak dalam kuah, kemudian tambahkan sayuran serta telur. Sajikan bersama nasi.",
+    "alergen_teridentifikasi": [
+      "Kedelai",
+      "Telur"
+    ],
+    "jenis_usulan": false,
+    "catatan": "Bumbu dan air belum lengkap; bola harus disesuaikan ukuran dan tekstur.",
+    "konteks": "PMT/makanan lokal: tinjau kesesuaian penggunaan umum"
+  },
+  {
+    "ref": "K23-28-12",
+    "nama": "Nasi Soto Ayam Kuah Kuning",
+    "usia_min_bulan": 12,
+    "usia_max_bulan": 23,
+    "jenis_menu": "utama",
+    "tekstur": "keluarga",
+    "sumber": "Kemenkes 2023 - Buku Resep MPASI",
+    "halaman": 28,
+    "url": "https://ayosehat.kemkes.go.id/download/dp/d8a32723535961f3f2a6e44f0f8ba915.pdf#page=28",
+    "tipe_data": "rincian parsial",
+    "porsi_resep": 3,
+    "gizi_per_porsi": {
+      "energi_kkal": 263,
+      "protein_g": 9.5,
+      "lemak_g": 10.9
+    },
+    "bahan": [
+      {
+        "nama_bahan": "Nasi",
+        "jumlah": 150.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Ayam bertulang",
+        "jumlah": 100.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Soun",
+        "jumlah": 10.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Telur puyuh",
+        "jumlah": 60.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Taoge",
+        "jumlah": 30.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Minyak",
+        "jumlah": 10.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Daun salam",
+        "jumlah": 1.0,
+        "satuan": "lembar"
+      },
+      {
+        "nama_bahan": "Serai",
+        "jumlah": 1.0,
+        "satuan": "batang"
+      },
+      {
+        "nama_bahan": "Daun jeruk",
+        "jumlah": 1.0,
+        "satuan": "lembar"
+      },
+      {
+        "nama_bahan": "Lengkuas",
+        "jumlah": 0.5,
+        "satuan": "cm"
+      },
+      {
+        "nama_bahan": "Kemiri",
+        "jumlah": 1.0,
+        "satuan": "butir"
+      },
+      {
+        "nama_bahan": "Bawang merah",
+        "jumlah": 1.0,
+        "satuan": "siung"
+      },
+      {
+        "nama_bahan": "Bawang putih",
+        "jumlah": 1.0,
+        "satuan": "siung"
+      },
+      {
+        "nama_bahan": "Kunyit",
+        "jumlah": 0.5,
+        "satuan": "cm"
+      },
+      {
+        "nama_bahan": "Jahe",
+        "jumlah": 0.5,
+        "satuan": "cm"
+      }
+    ],
+    "cara_membuat": "Siapkan kuah ayam berbumbu dan ayam suwir; gabungkan soun, taoge matang serta telur. Sajikan dengan nasi.",
+    "alergen_teridentifikasi": [
+      "Telur"
+    ],
+    "jenis_usulan": false,
+    "catatan": "Cek jenis taoge, soun, kuah, bumbu, pelengkap buah dan berat bagian dapat dimakan.",
+    "konteks": "PMT/makanan lokal: tinjau kesesuaian penggunaan umum"
+  },
+  {
+    "ref": "K23-29-13",
+    "nama": "Sup Telur Puyuh Ikan Air Tawar Labu Kuning",
+    "usia_min_bulan": 12,
+    "usia_max_bulan": 23,
+    "jenis_menu": "utama",
+    "tekstur": "keluarga",
+    "sumber": "Kemenkes 2023 - Buku Resep MPASI",
+    "halaman": 29,
+    "url": "https://ayosehat.kemkes.go.id/download/dp/d8a32723535961f3f2a6e44f0f8ba915.pdf#page=29",
+    "tipe_data": "rincian parsial",
+    "porsi_resep": 3,
+    "gizi_per_porsi": {
+      "energi_kkal": 261,
+      "protein_g": 13.6,
+      "lemak_g": 9.1
+    },
+    "bahan": [
+      {
+        "nama_bahan": "Nasi",
+        "jumlah": 150.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Kentang",
+        "jumlah": 70.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Labu kuning",
+        "jumlah": 50.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Ikan nila",
+        "jumlah": 120.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Telur puyuh",
+        "jumlah": 60.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Kacang merah",
+        "jumlah": 15.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Tomat",
+        "jumlah": 45.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Daun bawang",
+        "jumlah": 10.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Bawang merah goreng",
+        "jumlah": 5.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Bawang putih goreng",
+        "jumlah": 5.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Kaldu ayam",
+        "jumlah": 150.0,
+        "satuan": "ml"
+      },
+      {
+        "nama_bahan": "Pepaya",
+        "jumlah": 150.0,
+        "satuan": "gram"
+      }
+    ],
+    "cara_membuat": "Rebus sayuran dan kacang hingga lunak, masukkan ikan yang sudah bersih dari duri serta telur. Sajikan dengan nasi.",
+    "alergen_teridentifikasi": [
+      "Telur",
+      "Ikan"
+    ],
+    "jenis_usulan": false,
+    "catatan": "Bumbu tidak terukur.",
+    "konteks": "PMT/makanan lokal: tinjau kesesuaian penggunaan umum"
+  },
+  {
+    "ref": "K23-30-14",
+    "nama": "Nasi Ikan Kuah Kuning",
+    "usia_min_bulan": 12,
+    "usia_max_bulan": 23,
+    "jenis_menu": "utama",
+    "tekstur": "keluarga",
+    "sumber": "Kemenkes 2023 - Buku Resep MPASI",
+    "halaman": 30,
+    "url": "https://ayosehat.kemkes.go.id/download/dp/d8a32723535961f3f2a6e44f0f8ba915.pdf#page=30",
+    "tipe_data": "rincian parsial",
+    "porsi_resep": 3,
+    "gizi_per_porsi": {
+      "energi_kkal": 267,
+      "protein_g": 28.5,
+      "lemak_g": 10.7
+    },
+    "bahan": [
+      {
+        "nama_bahan": "Nasi",
+        "jumlah": 150.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Ikan kembung",
+        "jumlah": 360.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Labu siam",
+        "jumlah": 75.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Tempe",
+        "jumlah": 75.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Tomat",
+        "jumlah": 60.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Minyak",
+        "jumlah": 15.0,
+        "satuan": "ml"
+      },
+      {
+        "nama_bahan": "Santan",
+        "jumlah": 35.0,
+        "satuan": "ml"
+      },
+      {
+        "nama_bahan": "Air",
+        "jumlah": 750.0,
+        "satuan": "ml"
+      },
+      {
+        "nama_bahan": "Jeruk nipis",
+        "jumlah": 2.0,
+        "satuan": "buah"
+      },
+      {
+        "nama_bahan": "Daun salam",
+        "jumlah": 2.0,
+        "satuan": "lembar"
+      },
+      {
+        "nama_bahan": "Serai",
+        "jumlah": 1.0,
+        "satuan": "batang"
+      },
+      {
+        "nama_bahan": "Lengkuas",
+        "jumlah": 2.0,
+        "satuan": "cm"
+      },
+      {
+        "nama_bahan": "Bawang merah",
+        "jumlah": 5.0,
+        "satuan": "siung"
+      },
+      {
+        "nama_bahan": "Bawang putih",
+        "jumlah": 3.0,
+        "satuan": "siung"
+      },
+      {
+        "nama_bahan": "Kemiri",
+        "jumlah": 3.0,
+        "satuan": "buah"
+      },
+      {
+        "nama_bahan": "Jahe",
+        "jumlah": 2.0,
+        "satuan": "cm"
+      },
+      {
+        "nama_bahan": "Kunyit",
+        "jumlah": 2.0,
+        "satuan": "cm"
+      },
+      {
+        "nama_bahan": "Semangka",
+        "jumlah": 270.0,
+        "satuan": "gram"
+      }
+    ],
+    "cara_membuat": "Masak ikan, tempe dan sayur dengan kuah rempah bersantan. Sajikan dengan nasi; pastikan tidak ada duri.",
+    "alergen_teridentifikasi": [
+      "Ikan",
+      "Kedelai"
+    ],
+    "jenis_usulan": false,
+    "catatan": "Cek berat ikan bersih dan angka protein dari PDF.",
+    "konteks": "PMT/makanan lokal: tinjau kesesuaian penggunaan umum"
+  },
+  {
+    "ref": "K23-31-15",
+    "nama": "Nugget Tempe Ayam Sayuran",
+    "usia_min_bulan": 12,
+    "usia_max_bulan": 23,
+    "jenis_menu": "selingan",
+    "tekstur": "keluarga",
+    "sumber": "Kemenkes 2023 - Buku Resep MPASI",
+    "halaman": 31,
+    "url": "https://ayosehat.kemkes.go.id/download/dp/d8a32723535961f3f2a6e44f0f8ba915.pdf#page=31",
+    "tipe_data": "rincian parsial",
+    "porsi_resep": 3,
+    "gizi_per_porsi": {
+      "energi_kkal": 191,
+      "protein_g": 10.5,
+      "lemak_g": 9
+    },
+    "bahan": [
+      {
+        "nama_bahan": "Tempe",
+        "jumlah": 200.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Ayam cincang",
+        "jumlah": 100.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Telur ayam",
+        "jumlah": 100.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Wortel",
+        "jumlah": 50.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Keju",
+        "jumlah": 50.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Daun bawang",
+        "jumlah": 10.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Bawang goreng",
+        "jumlah": 10.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Bawang putih",
+        "jumlah": 10.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Terigu adonan",
+        "jumlah": 20.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Tapioka",
+        "jumlah": 20.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Terigu pelapis",
+        "jumlah": 30.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Tepung panir",
+        "jumlah": 100.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Semangka",
+        "jumlah": 270.0,
+        "satuan": "gram"
+      }
+    ],
+    "cara_membuat": "Campur bahan adonan, kukus hingga matang, potong dan lapisi sesuai sumber. Periksa cara olah akhir serta ukuran sajian.",
+    "alergen_teridentifikasi": [
+      "Kedelai",
+      "Telur",
+      "Susu sapi",
+      "Gandum"
+    ],
+    "jenis_usulan": true,
+    "catatan": "Minyak dan air pelapis belum terukur; jenis selingan usulan.",
+    "konteks": "PMT/makanan lokal: tinjau kesesuaian penggunaan umum"
+  },
+  {
+    "ref": "K23-35-16",
+    "nama": "Nasi Bakar Ayam Santan",
+    "usia_min_bulan": 24,
+    "usia_max_bulan": 59,
+    "jenis_menu": "utama",
+    "tekstur": "keluarga",
+    "sumber": "Kemenkes 2023 - Buku Resep MPASI",
+    "halaman": 35,
+    "url": "https://ayosehat.kemkes.go.id/download/dp/d8a32723535961f3f2a6e44f0f8ba915.pdf#page=35",
+    "tipe_data": "rincian parsial",
+    "porsi_resep": 3,
+    "gizi_per_porsi": {
+      "energi_kkal": 421,
+      "protein_g": 18.2,
+      "lemak_g": 18.2
+    },
+    "bahan": [
+      {
+        "nama_bahan": "Beras",
+        "jumlah": 150.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Bawang putih goreng",
+        "jumlah": 5.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Bawang merah goreng",
+        "jumlah": 5.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Margarin",
+        "jumlah": 10.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Minyak",
+        "jumlah": 20.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Dada ayam",
+        "jumlah": 120.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Tahu",
+        "jumlah": 60.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Udang",
+        "jumlah": 60.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Bayam",
+        "jumlah": 30.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Wortel",
+        "jumlah": 30.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Santan",
+        "jumlah": 50.0,
+        "satuan": "ml"
+      },
+      {
+        "nama_bahan": "Pepaya",
+        "jumlah": 300.0,
+        "satuan": "gram"
+      }
+    ],
+    "cara_membuat": "Siapkan nasi gurih dan tumisan ayam, udang, tahu serta sayuran bersantan. Olah nasi dengan isian sesuai halaman lanjutan.",
+    "alergen_teridentifikasi": [
+      "Kedelai",
+      "Udang / kerang"
+    ],
+    "jenis_usulan": false,
+    "catatan": "Lihat juga halaman 36; bumbu dan air belum lengkap.",
+    "konteks": "PMT/makanan lokal: tinjau kesesuaian penggunaan umum"
+  },
+  {
+    "ref": "K23-37-17",
+    "nama": "Nasi Sup Tabas Udang Sayur",
+    "usia_min_bulan": 24,
+    "usia_max_bulan": 59,
+    "jenis_menu": "utama",
+    "tekstur": "keluarga",
+    "sumber": "Kemenkes 2023 - Buku Resep MPASI",
+    "halaman": 37,
+    "url": "https://ayosehat.kemkes.go.id/download/dp/d8a32723535961f3f2a6e44f0f8ba915.pdf#page=37",
+    "tipe_data": "rincian parsial",
+    "porsi_resep": 3,
+    "gizi_per_porsi": {},
+    "bahan": [
+      {
+        "nama_bahan": "Nasi",
+        "jumlah": 300.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Ikan tenggiri",
+        "jumlah": 150.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Putih telur",
+        "jumlah": 1.0,
+        "satuan": "butir"
+      },
+      {
+        "nama_bahan": "Tapioka",
+        "jumlah": 20.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Tahu",
+        "jumlah": 90.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Daun bawang",
+        "jumlah": 10.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Bawang merah goreng",
+        "jumlah": 5.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Bawang putih goreng",
+        "jumlah": 5.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Saus tiram",
+        "jumlah": 5.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Minyak wijen",
+        "jumlah": 10.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Udang",
+        "jumlah": 90.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Kaldu udang",
+        "jumlah": 500.0,
+        "satuan": "ml"
+      },
+      {
+        "nama_bahan": "Pakcoy",
+        "jumlah": 60.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Soun",
+        "jumlah": 60.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Wortel",
+        "jumlah": 60.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Kecap ikan",
+        "jumlah": 5.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Semangka",
+        "jumlah": 540.0,
+        "satuan": "gram"
+      }
+    ],
+    "cara_membuat": "Siapkan tahu berisi adonan ikan yang dikukus, lalu sajikan dengan sup udang dan sayuran bersama nasi.",
+    "alergen_teridentifikasi": [
+      "Ikan",
+      "Udang / kerang",
+      "Telur",
+      "Kedelai"
+    ],
+    "jenis_usulan": false,
+    "catatan": "Lihat halaman 38; cek saus tiram/wijen dan seluruh bumbu; gizi belum disalin.",
+    "konteks": "PMT/makanan lokal: tinjau kesesuaian penggunaan umum"
+  },
+  {
+    "ref": "K23-39-18",
+    "nama": "Nasi Masak Ayam Kecap Sayur",
+    "usia_min_bulan": 24,
+    "usia_max_bulan": 59,
+    "jenis_menu": "utama",
+    "tekstur": "keluarga",
+    "sumber": "Kemenkes 2023 - Buku Resep MPASI",
+    "halaman": 39,
+    "url": "https://ayosehat.kemkes.go.id/download/dp/d8a32723535961f3f2a6e44f0f8ba915.pdf#page=39",
+    "tipe_data": "rincian parsial",
+    "porsi_resep": 3,
+    "gizi_per_porsi": {
+      "energi_kkal": 424,
+      "protein_g": 22.9,
+      "lemak_g": 18.1
+    },
+    "bahan": [
+      {
+        "nama_bahan": "Nasi",
+        "jumlah": 300.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Dada ayam",
+        "jumlah": 120.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Telur puyuh",
+        "jumlah": 60.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Tahu",
+        "jumlah": 150.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Pakcoy",
+        "jumlah": 100.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Kecap manis",
+        "jumlah": 40.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Air",
+        "jumlah": 50.0,
+        "satuan": "ml"
+      },
+      {
+        "nama_bahan": "Minyak",
+        "jumlah": 20.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Bawang putih",
+        "jumlah": 1.0,
+        "satuan": "siung"
+      },
+      {
+        "nama_bahan": "Bawang bombay",
+        "jumlah": 0.25,
+        "satuan": "buah"
+      },
+      {
+        "nama_bahan": "Jeruk",
+        "jumlah": 300.0,
+        "satuan": "gram"
+      }
+    ],
+    "cara_membuat": "Tumis ayam dengan aromatik, kemudian masukkan tahu, telur, sayur, kecap dan kuah. Sajikan dengan nasi.",
+    "alergen_teridentifikasi": [
+      "Telur",
+      "Kedelai"
+    ],
+    "jenis_usulan": false,
+    "catatan": "Periksa komposisi kecap dan bumbu yang tidak terukur.",
+    "konteks": "PMT/makanan lokal: tinjau kesesuaian penggunaan umum"
+  },
+  {
+    "ref": "K23-40-19",
+    "nama": "Bola-bola Nasi Rabuk Ikan",
+    "usia_min_bulan": 24,
+    "usia_max_bulan": 59,
+    "jenis_menu": "utama",
+    "tekstur": "keluarga",
+    "sumber": "Kemenkes 2023 - Buku Resep MPASI",
+    "halaman": 40,
+    "url": "https://ayosehat.kemkes.go.id/download/dp/d8a32723535961f3f2a6e44f0f8ba915.pdf#page=40",
+    "tipe_data": "rincian parsial",
+    "porsi_resep": 3,
+    "gizi_per_porsi": {
+      "energi_kkal": 468,
+      "protein_g": 14.4,
+      "lemak_g": 17.4
+    },
+    "bahan": [
+      {
+        "nama_bahan": "Beras",
+        "jumlah": 150.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Minyak",
+        "jumlah": 40.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Buncis",
+        "jumlah": 18.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Wortel",
+        "jumlah": 10.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Jagung",
+        "jumlah": 45.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Terigu",
+        "jumlah": 50.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Telur adonan",
+        "jumlah": 30.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Rabuk ikan",
+        "jumlah": 50.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Bawang bombay",
+        "jumlah": 10.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Bawang putih goreng",
+        "jumlah": 5.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Bawang merah goreng",
+        "jumlah": 5.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Telur pelapis",
+        "jumlah": 50.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Buah naga",
+        "jumlah": 300.0,
+        "satuan": "gram"
+      }
+    ],
+    "cara_membuat": "Campurkan nasi serta tumisan sayur, bentuk dengan isian ikan, lalu lapisi sesuai petunjuk sumber dan masak hingga matang.",
+    "alergen_teridentifikasi": [
+      "Ikan",
+      "Telur",
+      "Gandum"
+    ],
+    "jenis_usulan": true,
+    "catatan": "Pelapis, minyak akhir, bumbu dan ukuran sajian perlu diperiksa. Jenis utama usulan mengikuti format menu.",
+    "konteks": "PMT/makanan lokal: tinjau kesesuaian penggunaan umum"
+  },
+  {
+    "ref": "K22-9-20",
+    "nama": "Bubur Ikan Jagung",
+    "usia_min_bulan": 6,
+    "usia_max_bulan": 8,
+    "jenis_menu": "utama",
+    "tekstur": "lumat",
+    "sumber": "Kemenkes 2022 - Buku Resep Makanan Lokal Balita dan Ibu Hamil",
+    "halaman": 6,
+    "url": "https://kesprimkom.kemkes.go.id/assets/uploads/contents/others/Buku_Resep_Makanan_Lokal_Balita_dan_Ibu_Hamil.pdf#page=9",
+    "tipe_data": "rincian parsial",
+    "porsi_resep": null,
+    "gizi_per_porsi": {},
+    "bahan": [
+      {
+        "nama_bahan": "Tepung jagung",
+        "jumlah": 15.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Ikan",
+        "jumlah": 10.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Tempe",
+        "jumlah": 5.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Pisang kepok",
+        "jumlah": 25.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Kangkung",
+        "jumlah": 20.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Minyak kelapa",
+        "jumlah": 1.0,
+        "satuan": "sdt"
+      }
+    ],
+    "cara_membuat": "Masak ikan, tempe, pisang dan sayur; gabungkan hasil lumatan dengan bubur tepung jagung.",
+    "alergen_teridentifikasi": [
+      "Ikan",
+      "Kedelai"
+    ],
+    "jenis_usulan": false,
+    "catatan": "Gizi pada sumber adalah per resep, bukan dipastikan per porsi.",
+    "konteks": "PMT/makanan lokal: tinjau kesesuaian penggunaan umum"
+  },
+  {
+    "ref": "K22-10-21",
+    "nama": "Nasi Tim Ikan Telur Puyuh Wortel",
+    "usia_min_bulan": 9,
+    "usia_max_bulan": 11,
+    "jenis_menu": "utama",
+    "tekstur": "cincang",
+    "sumber": "Kemenkes 2022 - Buku Resep Makanan Lokal Balita dan Ibu Hamil",
+    "halaman": 7,
+    "url": "https://kesprimkom.kemkes.go.id/assets/uploads/contents/others/Buku_Resep_Makanan_Lokal_Balita_dan_Ibu_Hamil.pdf#page=10",
+    "tipe_data": "rincian parsial",
+    "porsi_resep": null,
+    "gizi_per_porsi": {},
+    "bahan": [
+      {
+        "nama_bahan": "Beras",
+        "jumlah": 25.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Ikan",
+        "jumlah": 20.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Telur puyuh",
+        "jumlah": 1.0,
+        "satuan": "butir"
+      },
+      {
+        "nama_bahan": "Wortel",
+        "jumlah": 15.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Tomat",
+        "jumlah": 10.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Minyak kelapa",
+        "jumlah": 5.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Kaldu",
+        "jumlah": 75.0,
+        "satuan": "ml"
+      },
+      {
+        "nama_bahan": "Pepaya",
+        "jumlah": 50.0,
+        "satuan": "gram"
+      }
+    ],
+    "cara_membuat": "Masak beras, ikan dan telur dengan kaldu hingga matang; tambahkan sayur dan buah pelengkap sebagaimana sumber.",
+    "alergen_teridentifikasi": [
+      "Ikan",
+      "Telur"
+    ],
+    "jenis_usulan": false,
+    "catatan": "Cara pembuatan menyebut kangkung sementara tabel bahan menyebut wortel; tinjau. Gizi per resep.",
+    "konteks": "PMT/makanan lokal: tinjau kesesuaian penggunaan umum"
+  },
+  {
+    "ref": "K22-13-22",
+    "nama": "Tim Ikan Menado",
+    "usia_min_bulan": 12,
+    "usia_max_bulan": 23,
+    "jenis_menu": "utama",
+    "tekstur": "keluarga",
+    "sumber": "Kemenkes 2022 - Buku Resep Makanan Lokal Balita dan Ibu Hamil",
+    "halaman": 10,
+    "url": "https://kesprimkom.kemkes.go.id/assets/uploads/contents/others/Buku_Resep_Makanan_Lokal_Balita_dan_Ibu_Hamil.pdf#page=13",
+    "tipe_data": "rincian parsial",
+    "porsi_resep": null,
+    "gizi_per_porsi": {},
+    "bahan": [
+      {
+        "nama_bahan": "Jagung muda",
+        "jumlah": 60.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Telur ayam",
+        "jumlah": 10.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Kangkung",
+        "jumlah": 15.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Tomat",
+        "jumlah": 10.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Minyak kelapa",
+        "jumlah": 5.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Kaldu ayam",
+        "jumlah": 100.0,
+        "satuan": "ml"
+      }
+    ],
+    "cara_membuat": "Tim jagung, labu, ikan serta telur dalam kaldu; lanjutkan dengan sayur, pisang dan minyak.",
+    "alergen_teridentifikasi": [
+      "Ikan",
+      "Telur"
+    ],
+    "jenis_usulan": false,
+    "catatan": "Satuan ikan, labu dan pisang pada ekstraksi tidak jelas; cek sumber. Gizi per resep.",
+    "konteks": "PMT/makanan lokal: tinjau kesesuaian penggunaan umum"
+  },
+  {
+    "ref": "K22-14-23",
+    "nama": "Soto Lamongan dan Jeruk",
+    "usia_min_bulan": 12,
+    "usia_max_bulan": 23,
+    "jenis_menu": "utama",
+    "tekstur": "keluarga",
+    "sumber": "Kemenkes 2022 - Buku Resep Makanan Lokal Balita dan Ibu Hamil",
+    "halaman": 11,
+    "url": "https://kesprimkom.kemkes.go.id/assets/uploads/contents/others/Buku_Resep_Makanan_Lokal_Balita_dan_Ibu_Hamil.pdf#page=14",
+    "tipe_data": "rincian parsial",
+    "porsi_resep": null,
+    "gizi_per_porsi": {},
+    "bahan": [
+      {
+        "nama_bahan": "Nasi",
+        "jumlah": 50.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Ayam cincang",
+        "jumlah": 25.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Soun",
+        "jumlah": 10.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Telur puyuh",
+        "jumlah": 1.0,
+        "satuan": "butir"
+      },
+      {
+        "nama_bahan": "Wortel",
+        "jumlah": 1.0,
+        "satuan": "sdm"
+      },
+      {
+        "nama_bahan": "Minyak",
+        "jumlah": 0.5,
+        "satuan": "sdt"
+      },
+      {
+        "nama_bahan": "Jeruk",
+        "jumlah": 50.0,
+        "satuan": "gram"
+      }
+    ],
+    "cara_membuat": "Masak kuah ayam dengan rempah, hidangkan dengan nasi, soun, wortel, ayam dan telur.",
+    "alergen_teridentifikasi": [
+      "Telur"
+    ],
+    "jenis_usulan": false,
+    "catatan": "Bumbu lengkap dan basis gizi harus ditinjau.",
+    "konteks": "PMT/makanan lokal: tinjau kesesuaian penggunaan umum"
+  },
+  {
+    "ref": "K22-16-24",
+    "nama": "Nugget Sayuran",
+    "usia_min_bulan": 12,
+    "usia_max_bulan": 23,
+    "jenis_menu": "selingan",
+    "tekstur": "keluarga",
+    "sumber": "Kemenkes 2022 - Buku Resep Makanan Lokal Balita dan Ibu Hamil",
+    "halaman": 13,
+    "url": "https://kesprimkom.kemkes.go.id/assets/uploads/contents/others/Buku_Resep_Makanan_Lokal_Balita_dan_Ibu_Hamil.pdf#page=16",
+    "tipe_data": "rincian parsial",
+    "porsi_resep": 2,
+    "gizi_per_porsi": {
+      "energi_kkal": 270.5,
+      "protein_g": 10.6,
+      "lemak_g": 15.7
+    },
+    "bahan": [
+      {
+        "nama_bahan": "Ubi jalar merah",
+        "jumlah": 150.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Telur ayam",
+        "jumlah": 50.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Ayam",
+        "jumlah": 30.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Bayam",
+        "jumlah": 1.0,
+        "satuan": "cangkir"
+      },
+      {
+        "nama_bahan": "Wortel",
+        "jumlah": 20.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Bawang putih",
+        "jumlah": 3.0,
+        "satuan": "siung"
+      }
+    ],
+    "cara_membuat": "Satukan bahan adonan yang sudah disiapkan, bentuk pipih dan masak hingga matang. Tinjau ukuran serta cara olah akhir.",
+    "alergen_teridentifikasi": [
+      "Telur"
+    ],
+    "jenis_usulan": false,
+    "catatan": "Garam dan minyak belum terukur.",
+    "konteks": "PMT/makanan lokal: tinjau kesesuaian penggunaan umum"
+  },
+  {
+    "ref": "K22-17-25",
+    "nama": "Nasi Ayam Katsu Tumis Sayuran dan Melon",
+    "usia_min_bulan": 24,
+    "usia_max_bulan": 59,
+    "jenis_menu": "utama",
+    "tekstur": "keluarga",
+    "sumber": "Kemenkes 2022 - Buku Resep Makanan Lokal Balita dan Ibu Hamil",
+    "halaman": 14,
+    "url": "https://kesprimkom.kemkes.go.id/assets/uploads/contents/others/Buku_Resep_Makanan_Lokal_Balita_dan_Ibu_Hamil.pdf#page=17",
+    "tipe_data": "rincian parsial",
+    "porsi_resep": 3,
+    "gizi_per_porsi": {
+      "energi_kkal": 403.3,
+      "protein_g": 12,
+      "lemak_g": 17.7
+    },
+    "bahan": [
+      {
+        "nama_bahan": "Nasi",
+        "jumlah": 225.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Ayam fillet",
+        "jumlah": 75.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Terigu",
+        "jumlah": 10.0,
+        "satuan": "sdm"
+      },
+      {
+        "nama_bahan": "Tepung jagung",
+        "jumlah": 10.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Tepung roti",
+        "jumlah": 50.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Telur",
+        "jumlah": 0.5,
+        "satuan": "butir"
+      },
+      {
+        "nama_bahan": "Wortel",
+        "jumlah": 30.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Buncis",
+        "jumlah": 30.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Jagung",
+        "jumlah": 30.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Bawang bombay",
+        "jumlah": 30.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Bawang putih",
+        "jumlah": 30.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Melon",
+        "jumlah": 3.0,
+        "satuan": "potong"
+      }
+    ],
+    "cara_membuat": "Buat ayam berlapis tepung matang dan tumisan sayur. Sajikan bersama nasi dan buah, sesuai sumber.",
+    "alergen_teridentifikasi": [
+      "Telur",
+      "Gandum"
+    ],
+    "jenis_usulan": false,
+    "catatan": "Minyak, air dan bumbu perlu dilengkapi.",
+    "konteks": "PMT/makanan lokal: tinjau kesesuaian penggunaan umum"
+  },
+  {
+    "ref": "K22-18-26",
+    "nama": "Nasi Bakar Ikan Tongkol dan Pepaya",
+    "usia_min_bulan": 24,
+    "usia_max_bulan": 59,
+    "jenis_menu": "utama",
+    "tekstur": "keluarga",
+    "sumber": "Kemenkes 2022 - Buku Resep Makanan Lokal Balita dan Ibu Hamil",
+    "halaman": 15,
+    "url": "https://kesprimkom.kemkes.go.id/assets/uploads/contents/others/Buku_Resep_Makanan_Lokal_Balita_dan_Ibu_Hamil.pdf#page=18",
+    "tipe_data": "rincian parsial",
+    "porsi_resep": null,
+    "gizi_per_porsi": {},
+    "bahan": [
+      {
+        "nama_bahan": "Nasi",
+        "jumlah": 350.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Ikan tongkol",
+        "jumlah": 90.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Bayam",
+        "jumlah": 15.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Tahu",
+        "jumlah": 45.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Santan",
+        "jumlah": 70.0,
+        "satuan": "ml"
+      },
+      {
+        "nama_bahan": "Jahe",
+        "jumlah": 0.5,
+        "satuan": "cm"
+      },
+      {
+        "nama_bahan": "Lengkuas",
+        "jumlah": 0.5,
+        "satuan": "cm"
+      },
+      {
+        "nama_bahan": "Serai",
+        "jumlah": 3.0,
+        "satuan": "batang"
+      },
+      {
+        "nama_bahan": "Daun salam",
+        "jumlah": 3.0,
+        "satuan": "lembar"
+      },
+      {
+        "nama_bahan": "Kemangi",
+        "jumlah": 1.0,
+        "satuan": "ikat"
+      },
+      {
+        "nama_bahan": "Bawang merah",
+        "jumlah": 2.0,
+        "satuan": "siung"
+      },
+      {
+        "nama_bahan": "Bawang putih",
+        "jumlah": 2.0,
+        "satuan": "siung"
+      },
+      {
+        "nama_bahan": "Kemiri",
+        "jumlah": 2.0,
+        "satuan": "butir"
+      }
+    ],
+    "cara_membuat": "Siapkan isian ikan tongkol dan sayur bersantan untuk nasi bungkus; selesaikan dengan cara masak yang tercantum di sumber.",
+    "alergen_teridentifikasi": [
+      "Ikan",
+      "Kedelai"
+    ],
+    "jenis_usulan": false,
+    "catatan": "Sumber menyebut dua porsi tetapi instruksi membagi tiga. Gizi ditahan; buah dan bumbu perlu ditinjau.",
+    "konteks": "PMT/makanan lokal: tinjau kesesuaian penggunaan umum"
+  },
+  {
+    "ref": "K22-19-27",
+    "nama": "Pepes Tahu",
+    "usia_min_bulan": 24,
+    "usia_max_bulan": 59,
+    "jenis_menu": "selingan",
+    "tekstur": "keluarga",
+    "sumber": "Kemenkes 2022 - Buku Resep Makanan Lokal Balita dan Ibu Hamil",
+    "halaman": 16,
+    "url": "https://kesprimkom.kemkes.go.id/assets/uploads/contents/others/Buku_Resep_Makanan_Lokal_Balita_dan_Ibu_Hamil.pdf#page=19",
+    "tipe_data": "rincian parsial",
+    "porsi_resep": 2,
+    "gizi_per_porsi": {
+      "energi_kkal": 304.7,
+      "protein_g": 17.9,
+      "lemak_g": 17
+    },
+    "bahan": [
+      {
+        "nama_bahan": "Tahu",
+        "jumlah": 300.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Wortel",
+        "jumlah": 100.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Bawang putih",
+        "jumlah": 2.0,
+        "satuan": "siung"
+      },
+      {
+        "nama_bahan": "Bawang merah",
+        "jumlah": 3.0,
+        "satuan": "siung"
+      },
+      {
+        "nama_bahan": "Ayam",
+        "jumlah": 10.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Telur ayam",
+        "jumlah": 50.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Kerupuk aci",
+        "jumlah": 15.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Daun bawang",
+        "jumlah": 10.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Margarin",
+        "jumlah": 5.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Tapioka",
+        "jumlah": 15.0,
+        "satuan": "gram"
+      }
+    ],
+    "cara_membuat": "Siapkan campuran tahu, sayur, telur serta ayam yang telah ditumis; bungkus daun dan kukus sampai matang.",
+    "alergen_teridentifikasi": [
+      "Kedelai",
+      "Telur"
+    ],
+    "jenis_usulan": false,
+    "catatan": "Periksa margarin, kerupuk, daun pembungkus dan kelengkapan tahap.",
+    "konteks": "PMT/makanan lokal: tinjau kesesuaian penggunaan umum"
+  },
+  {
+    "ref": "K22-20-28",
+    "nama": "Omelet Mie Ceria",
+    "usia_min_bulan": 24,
+    "usia_max_bulan": 59,
+    "jenis_menu": "selingan",
+    "tekstur": "keluarga",
+    "sumber": "Kemenkes 2022 - Buku Resep Makanan Lokal Balita dan Ibu Hamil",
+    "halaman": 17,
+    "url": "https://kesprimkom.kemkes.go.id/assets/uploads/contents/others/Buku_Resep_Makanan_Lokal_Balita_dan_Ibu_Hamil.pdf#page=20",
+    "tipe_data": "rincian parsial",
+    "porsi_resep": 2,
+    "gizi_per_porsi": {
+      "energi_kkal": 335.9,
+      "protein_g": 15.9,
+      "lemak_g": 21.7
+    },
+    "bahan": [
+      {
+        "nama_bahan": "Ayam giling",
+        "jumlah": 50.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Telur",
+        "jumlah": 100.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Sawi",
+        "jumlah": 40.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Taoge",
+        "jumlah": 50.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Daun bawang",
+        "jumlah": 10.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Kecap asin",
+        "jumlah": 7.5,
+        "satuan": "ml"
+      },
+      {
+        "nama_bahan": "Merica",
+        "jumlah": 3.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Wortel",
+        "jumlah": 50.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Minyak",
+        "jumlah": 20.0,
+        "satuan": "ml"
+      },
+      {
+        "nama_bahan": "Mi kering",
+        "jumlah": 40.0,
+        "satuan": "gram"
+      }
+    ],
+    "cara_membuat": "Campurkan bahan omelet dan masak di wajan hingga seluruh adonan matang.",
+    "alergen_teridentifikasi": [
+      "Telur"
+    ],
+    "jenis_usulan": false,
+    "catatan": "Periksa komposisi mi, kecap dan taoge untuk alergen.",
+    "konteks": "PMT/makanan lokal: tinjau kesesuaian penggunaan umum"
+  },
+  {
+    "ref": "K22-21-29",
+    "nama": "Roti Goreng Isi Ragout Ayam Sayuran",
+    "usia_min_bulan": 24,
+    "usia_max_bulan": 59,
+    "jenis_menu": "utama",
+    "tekstur": "keluarga",
+    "sumber": "Kemenkes 2022 - Buku Resep Makanan Lokal Balita dan Ibu Hamil",
+    "halaman": 18,
+    "url": "https://kesprimkom.kemkes.go.id/assets/uploads/contents/others/Buku_Resep_Makanan_Lokal_Balita_dan_Ibu_Hamil.pdf#page=21",
+    "tipe_data": "rincian parsial",
+    "porsi_resep": 5,
+    "gizi_per_porsi": {
+      "energi_kkal": 319.2,
+      "protein_g": 16.8,
+      "lemak_g": 12
+    },
+    "bahan": [
+      {
+        "nama_bahan": "Susu cair",
+        "jumlah": 300.0,
+        "satuan": "ml"
+      },
+      {
+        "nama_bahan": "Roti tawar",
+        "jumlah": 10.0,
+        "satuan": "buah"
+      },
+      {
+        "nama_bahan": "Bawang bombay",
+        "jumlah": 0.5,
+        "satuan": "buah"
+      },
+      {
+        "nama_bahan": "Margarin",
+        "jumlah": 7.5,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Ayam rebus",
+        "jumlah": 160.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Wortel",
+        "jumlah": 60.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Buncis",
+        "jumlah": 30.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Terigu",
+        "jumlah": 3.0,
+        "satuan": "sdm"
+      },
+      {
+        "nama_bahan": "Telur",
+        "jumlah": 1.0,
+        "satuan": "butir"
+      }
+    ],
+    "cara_membuat": "Siapkan isian ragout ayam dan sayuran; susun di antara roti dan olah dengan pelapis seperti sumber.",
+    "alergen_teridentifikasi": [
+      "Susu sapi",
+      "Telur",
+      "Gandum"
+    ],
+    "jenis_usulan": true,
+    "catatan": "Bumbu serta tepung panir belum lengkap; jenis utama usulan mengikuti label menu sumber.",
+    "konteks": "PMT/makanan lokal: tinjau kesesuaian penggunaan umum"
+  },
+  {
+    "ref": "K22-23-30",
+    "nama": "Stik Ikan dan Sayur Renyah",
+    "usia_min_bulan": 24,
+    "usia_max_bulan": 59,
+    "jenis_menu": "utama",
+    "tekstur": "keluarga",
+    "sumber": "Kemenkes 2022 - Buku Resep Makanan Lokal Balita dan Ibu Hamil",
+    "halaman": 20,
+    "url": "https://kesprimkom.kemkes.go.id/assets/uploads/contents/others/Buku_Resep_Makanan_Lokal_Balita_dan_Ibu_Hamil.pdf#page=23",
+    "tipe_data": "rincian parsial",
+    "porsi_resep": 2,
+    "gizi_per_porsi": {
+      "energi_kkal": 315.2,
+      "protein_g": 15.3,
+      "lemak_g": 19.2
+    },
+    "bahan": [
+      {
+        "nama_bahan": "Fillet ikan",
+        "jumlah": 100.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Wortel",
+        "jumlah": 40.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Kangkung",
+        "jumlah": 25.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Telur",
+        "jumlah": 1.0,
+        "satuan": "butir"
+      },
+      {
+        "nama_bahan": "Tepung bumbu",
+        "jumlah": 50.0,
+        "satuan": "gram"
+      }
+    ],
+    "cara_membuat": "Siapkan pelapis dari sayuran, tepung dan telur untuk potongan ikan; matangkan sesuai sumber.",
+    "alergen_teridentifikasi": [
+      "Ikan",
+      "Telur"
+    ],
+    "jenis_usulan": true,
+    "catatan": "Menu PMT; pengelompokan utama perlu ditinjau, cek ukuran aman dan alergen tepung.",
+    "konteks": "PMT/makanan lokal: tinjau kesesuaian penggunaan umum"
+  },
+  {
+    "ref": "T-24-31",
+    "nama": "Bubur Salju",
+    "usia_min_bulan": 6,
+    "usia_max_bulan": 8,
+    "jenis_menu": "selingan",
+    "tekstur": "lumat",
+    "sumber": "Dinkes/PPKB Trenggalek - Dapur Cinta",
+    "halaman": 3,
+    "url": "https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=24",
+    "tipe_data": "indeks menu",
+    "porsi_resep": null,
+    "gizi_per_porsi": {},
+    "bahan": [],
+    "cara_membuat": null,
+    "alergen_teridentifikasi": [],
+    "jenis_usulan": false,
+    "catatan": "Contoh pada jadwal selingan, belum ditranskripsi resep. Jangan publikasikan sebelum tinjauan.",
+    "konteks": "Program Dapur Cinta: tinjau kesesuaian penggunaan umum"
+  },
+  {
+    "ref": "T-24-32",
+    "nama": "Alpukat Lumat",
+    "usia_min_bulan": 6,
+    "usia_max_bulan": 8,
+    "jenis_menu": "selingan",
+    "tekstur": "lumat",
+    "sumber": "Dinkes/PPKB Trenggalek - Dapur Cinta",
+    "halaman": 3,
+    "url": "https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=24",
+    "tipe_data": "indeks menu",
+    "porsi_resep": null,
+    "gizi_per_porsi": {},
+    "bahan": [],
+    "cara_membuat": null,
+    "alergen_teridentifikasi": [],
+    "jenis_usulan": false,
+    "catatan": "Contoh pada jadwal selingan, belum ditranskripsi resep. Jangan publikasikan sebelum tinjauan.",
+    "konteks": "Program Dapur Cinta: tinjau kesesuaian penggunaan umum"
+  },
+  {
+    "ref": "T-24-33",
+    "nama": "Bubur Violet",
+    "usia_min_bulan": 6,
+    "usia_max_bulan": 8,
+    "jenis_menu": "selingan",
+    "tekstur": "lumat",
+    "sumber": "Dinkes/PPKB Trenggalek - Dapur Cinta",
+    "halaman": 3,
+    "url": "https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=24",
+    "tipe_data": "indeks menu",
+    "porsi_resep": null,
+    "gizi_per_porsi": {},
+    "bahan": [],
+    "cara_membuat": null,
+    "alergen_teridentifikasi": [],
+    "jenis_usulan": false,
+    "catatan": "Contoh pada jadwal selingan, belum ditranskripsi resep. Jangan publikasikan sebelum tinjauan.",
+    "konteks": "Program Dapur Cinta: tinjau kesesuaian penggunaan umum"
+  },
+  {
+    "ref": "T-24-34",
+    "nama": "Labu Jeruk Lumat",
+    "usia_min_bulan": 6,
+    "usia_max_bulan": 8,
+    "jenis_menu": "selingan",
+    "tekstur": "lumat",
+    "sumber": "Dinkes/PPKB Trenggalek - Dapur Cinta",
+    "halaman": 3,
+    "url": "https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=24",
+    "tipe_data": "indeks menu",
+    "porsi_resep": null,
+    "gizi_per_porsi": {},
+    "bahan": [],
+    "cara_membuat": null,
+    "alergen_teridentifikasi": [],
+    "jenis_usulan": false,
+    "catatan": "Contoh pada jadwal selingan, belum ditranskripsi resep. Jangan publikasikan sebelum tinjauan.",
+    "konteks": "Program Dapur Cinta: tinjau kesesuaian penggunaan umum"
+  },
+  {
+    "ref": "T-24-35",
+    "nama": "Pisang Lumat",
+    "usia_min_bulan": 6,
+    "usia_max_bulan": 8,
+    "jenis_menu": "selingan",
+    "tekstur": "lumat",
+    "sumber": "Dinkes/PPKB Trenggalek - Dapur Cinta",
+    "halaman": 3,
+    "url": "https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=24",
+    "tipe_data": "indeks menu",
+    "porsi_resep": null,
+    "gizi_per_porsi": {},
+    "bahan": [],
+    "cara_membuat": null,
+    "alergen_teridentifikasi": [],
+    "jenis_usulan": false,
+    "catatan": "Contoh pada jadwal selingan, belum ditranskripsi resep. Jangan publikasikan sebelum tinjauan.",
+    "konteks": "Program Dapur Cinta: tinjau kesesuaian penggunaan umum"
+  },
+  {
+    "ref": "T-24-36",
+    "nama": "Melon Lumat",
+    "usia_min_bulan": 6,
+    "usia_max_bulan": 8,
+    "jenis_menu": "selingan",
+    "tekstur": "lumat",
+    "sumber": "Dinkes/PPKB Trenggalek - Dapur Cinta",
+    "halaman": 3,
+    "url": "https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=24",
+    "tipe_data": "indeks menu",
+    "porsi_resep": null,
+    "gizi_per_porsi": {},
+    "bahan": [],
+    "cara_membuat": null,
+    "alergen_teridentifikasi": [],
+    "jenis_usulan": false,
+    "catatan": "Contoh pada jadwal selingan, belum ditranskripsi resep. Jangan publikasikan sebelum tinjauan.",
+    "konteks": "Program Dapur Cinta: tinjau kesesuaian penggunaan umum"
+  },
+  {
+    "ref": "T-24-37",
+    "nama": "Bubur Tosca",
+    "usia_min_bulan": 6,
+    "usia_max_bulan": 8,
+    "jenis_menu": "selingan",
+    "tekstur": "lumat",
+    "sumber": "Dinkes/PPKB Trenggalek - Dapur Cinta",
+    "halaman": 3,
+    "url": "https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=24",
+    "tipe_data": "indeks menu",
+    "porsi_resep": null,
+    "gizi_per_porsi": {},
+    "bahan": [],
+    "cara_membuat": null,
+    "alergen_teridentifikasi": [],
+    "jenis_usulan": false,
+    "catatan": "Contoh pada jadwal selingan, belum ditranskripsi resep. Jangan publikasikan sebelum tinjauan.",
+    "konteks": "Program Dapur Cinta: tinjau kesesuaian penggunaan umum"
+  },
+  {
+    "ref": "T-32-38",
+    "nama": "Schotel Tahu",
+    "usia_min_bulan": 9,
+    "usia_max_bulan": 11,
+    "jenis_menu": "selingan",
+    "tekstur": "cincang",
+    "sumber": "Dinkes/PPKB Trenggalek - Dapur Cinta",
+    "halaman": 11,
+    "url": "https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=32",
+    "tipe_data": "indeks menu",
+    "porsi_resep": null,
+    "gizi_per_porsi": {},
+    "bahan": [],
+    "cara_membuat": null,
+    "alergen_teridentifikasi": [],
+    "jenis_usulan": false,
+    "catatan": "Contoh pada jadwal selingan, belum ditranskripsi resep. Jangan publikasikan sebelum tinjauan.",
+    "konteks": "Program Dapur Cinta: tinjau kesesuaian penggunaan umum"
+  },
+  {
+    "ref": "T-32-39",
+    "nama": "Puding Roti Tawar",
+    "usia_min_bulan": 9,
+    "usia_max_bulan": 11,
+    "jenis_menu": "selingan",
+    "tekstur": "cincang",
+    "sumber": "Dinkes/PPKB Trenggalek - Dapur Cinta",
+    "halaman": 11,
+    "url": "https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=32",
+    "tipe_data": "indeks menu",
+    "porsi_resep": null,
+    "gizi_per_porsi": {},
+    "bahan": [],
+    "cara_membuat": null,
+    "alergen_teridentifikasi": [],
+    "jenis_usulan": false,
+    "catatan": "Contoh pada jadwal selingan, belum ditranskripsi resep. Jangan publikasikan sebelum tinjauan.",
+    "konteks": "Program Dapur Cinta: tinjau kesesuaian penggunaan umum"
+  },
+  {
+    "ref": "T-32-40",
+    "nama": "Talam Pisang",
+    "usia_min_bulan": 9,
+    "usia_max_bulan": 11,
+    "jenis_menu": "selingan",
+    "tekstur": "cincang",
+    "sumber": "Dinkes/PPKB Trenggalek - Dapur Cinta",
+    "halaman": 11,
+    "url": "https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=32",
+    "tipe_data": "indeks menu",
+    "porsi_resep": null,
+    "gizi_per_porsi": {},
+    "bahan": [],
+    "cara_membuat": null,
+    "alergen_teridentifikasi": [],
+    "jenis_usulan": false,
+    "catatan": "Contoh pada jadwal selingan, belum ditranskripsi resep. Jangan publikasikan sebelum tinjauan.",
+    "konteks": "Program Dapur Cinta: tinjau kesesuaian penggunaan umum"
+  },
+  {
+    "ref": "T-32-41",
+    "nama": "Puding Labu Kuning",
+    "usia_min_bulan": 9,
+    "usia_max_bulan": 11,
+    "jenis_menu": "selingan",
+    "tekstur": "cincang",
+    "sumber": "Dinkes/PPKB Trenggalek - Dapur Cinta",
+    "halaman": 11,
+    "url": "https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=32",
+    "tipe_data": "indeks menu",
+    "porsi_resep": null,
+    "gizi_per_porsi": {},
+    "bahan": [],
+    "cara_membuat": null,
+    "alergen_teridentifikasi": [],
+    "jenis_usulan": false,
+    "catatan": "Contoh pada jadwal selingan, belum ditranskripsi resep. Jangan publikasikan sebelum tinjauan.",
+    "konteks": "Program Dapur Cinta: tinjau kesesuaian penggunaan umum"
+  },
+  {
+    "ref": "T-32-42",
+    "nama": "Roti Kukus Pisang",
+    "usia_min_bulan": 9,
+    "usia_max_bulan": 11,
+    "jenis_menu": "selingan",
+    "tekstur": "cincang",
+    "sumber": "Dinkes/PPKB Trenggalek - Dapur Cinta",
+    "halaman": 11,
+    "url": "https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=32",
+    "tipe_data": "indeks menu",
+    "porsi_resep": null,
+    "gizi_per_porsi": {},
+    "bahan": [],
+    "cara_membuat": null,
+    "alergen_teridentifikasi": [],
+    "jenis_usulan": false,
+    "catatan": "Contoh pada jadwal selingan, belum ditranskripsi resep. Jangan publikasikan sebelum tinjauan.",
+    "konteks": "Program Dapur Cinta: tinjau kesesuaian penggunaan umum"
+  },
+  {
+    "ref": "T-32-43",
+    "nama": "Bubur Singkong Gurih",
+    "usia_min_bulan": 9,
+    "usia_max_bulan": 11,
+    "jenis_menu": "selingan",
+    "tekstur": "cincang",
+    "sumber": "Dinkes/PPKB Trenggalek - Dapur Cinta",
+    "halaman": 11,
+    "url": "https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=32",
+    "tipe_data": "indeks menu",
+    "porsi_resep": null,
+    "gizi_per_porsi": {},
+    "bahan": [],
+    "cara_membuat": null,
+    "alergen_teridentifikasi": [],
+    "jenis_usulan": false,
+    "catatan": "Contoh pada jadwal selingan, belum ditranskripsi resep. Jangan publikasikan sebelum tinjauan.",
+    "konteks": "Program Dapur Cinta: tinjau kesesuaian penggunaan umum"
+  },
+  {
+    "ref": "T-32-44",
+    "nama": "Puding Pepaya",
+    "usia_min_bulan": 9,
+    "usia_max_bulan": 11,
+    "jenis_menu": "selingan",
+    "tekstur": "cincang",
+    "sumber": "Dinkes/PPKB Trenggalek - Dapur Cinta",
+    "halaman": 11,
+    "url": "https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=32",
+    "tipe_data": "indeks menu",
+    "porsi_resep": null,
+    "gizi_per_porsi": {},
+    "bahan": [],
+    "cara_membuat": null,
+    "alergen_teridentifikasi": [],
+    "jenis_usulan": false,
+    "catatan": "Contoh pada jadwal selingan, belum ditranskripsi resep. Jangan publikasikan sebelum tinjauan.",
+    "konteks": "Program Dapur Cinta: tinjau kesesuaian penggunaan umum"
+  },
+  {
+    "ref": "T-40-45",
+    "nama": "Tahu Sakura",
+    "usia_min_bulan": 12,
+    "usia_max_bulan": 23,
+    "jenis_menu": "selingan",
+    "tekstur": "keluarga",
+    "sumber": "Dinkes/PPKB Trenggalek - Dapur Cinta",
+    "halaman": 19,
+    "url": "https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=40",
+    "tipe_data": "indeks menu",
+    "porsi_resep": null,
+    "gizi_per_porsi": {},
+    "bahan": [],
+    "cara_membuat": null,
+    "alergen_teridentifikasi": [],
+    "jenis_usulan": false,
+    "catatan": "Jadwal sumber usia 12–24 bulan; dibatasi sampai 23 bulan untuk batch ini. Belum ditranskripsi resep.",
+    "konteks": "Program Dapur Cinta: tinjau kesesuaian penggunaan umum"
+  },
+  {
+    "ref": "T-40-46",
+    "nama": "Bakwan Jagung",
+    "usia_min_bulan": 12,
+    "usia_max_bulan": 23,
+    "jenis_menu": "selingan",
+    "tekstur": "keluarga",
+    "sumber": "Dinkes/PPKB Trenggalek - Dapur Cinta",
+    "halaman": 19,
+    "url": "https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=40",
+    "tipe_data": "indeks menu",
+    "porsi_resep": null,
+    "gizi_per_porsi": {},
+    "bahan": [],
+    "cara_membuat": null,
+    "alergen_teridentifikasi": [],
+    "jenis_usulan": false,
+    "catatan": "Jadwal sumber usia 12–24 bulan; dibatasi sampai 23 bulan untuk batch ini. Belum ditranskripsi resep.",
+    "konteks": "Program Dapur Cinta: tinjau kesesuaian penggunaan umum"
+  },
+  {
+    "ref": "T-40-47",
+    "nama": "Puding Jelita",
+    "usia_min_bulan": 12,
+    "usia_max_bulan": 23,
+    "jenis_menu": "selingan",
+    "tekstur": "keluarga",
+    "sumber": "Dinkes/PPKB Trenggalek - Dapur Cinta",
+    "halaman": 19,
+    "url": "https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=40",
+    "tipe_data": "indeks menu",
+    "porsi_resep": null,
+    "gizi_per_porsi": {},
+    "bahan": [],
+    "cara_membuat": null,
+    "alergen_teridentifikasi": [],
+    "jenis_usulan": false,
+    "catatan": "Jadwal sumber usia 12–24 bulan; dibatasi sampai 23 bulan untuk batch ini. Belum ditranskripsi resep.",
+    "konteks": "Program Dapur Cinta: tinjau kesesuaian penggunaan umum"
+  },
+  {
+    "ref": "T-40-48",
+    "nama": "Pancake Pisang",
+    "usia_min_bulan": 12,
+    "usia_max_bulan": 23,
+    "jenis_menu": "selingan",
+    "tekstur": "keluarga",
+    "sumber": "Dinkes/PPKB Trenggalek - Dapur Cinta",
+    "halaman": 19,
+    "url": "https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=40",
+    "tipe_data": "indeks menu",
+    "porsi_resep": null,
+    "gizi_per_porsi": {},
+    "bahan": [],
+    "cara_membuat": null,
+    "alergen_teridentifikasi": [],
+    "jenis_usulan": false,
+    "catatan": "Jadwal sumber usia 12–24 bulan; dibatasi sampai 23 bulan untuk batch ini. Belum ditranskripsi resep.",
+    "konteks": "Program Dapur Cinta: tinjau kesesuaian penggunaan umum"
+  },
+  {
+    "ref": "T-40-49",
+    "nama": "Kolak Ubi Jalar",
+    "usia_min_bulan": 12,
+    "usia_max_bulan": 23,
+    "jenis_menu": "selingan",
+    "tekstur": "keluarga",
+    "sumber": "Dinkes/PPKB Trenggalek - Dapur Cinta",
+    "halaman": 19,
+    "url": "https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=40",
+    "tipe_data": "indeks menu",
+    "porsi_resep": null,
+    "gizi_per_porsi": {},
+    "bahan": [],
+    "cara_membuat": null,
+    "alergen_teridentifikasi": [],
+    "jenis_usulan": false,
+    "catatan": "Jadwal sumber usia 12–24 bulan; dibatasi sampai 23 bulan untuk batch ini. Belum ditranskripsi resep.",
+    "konteks": "Program Dapur Cinta: tinjau kesesuaian penggunaan umum"
+  },
+  {
+    "ref": "T-40-50",
+    "nama": "Tahu Bantal",
+    "usia_min_bulan": 12,
+    "usia_max_bulan": 23,
+    "jenis_menu": "selingan",
+    "tekstur": "keluarga",
+    "sumber": "Dinkes/PPKB Trenggalek - Dapur Cinta",
+    "halaman": 19,
+    "url": "https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=40",
+    "tipe_data": "indeks menu",
+    "porsi_resep": null,
+    "gizi_per_porsi": {},
+    "bahan": [],
+    "cara_membuat": null,
+    "alergen_teridentifikasi": [],
+    "jenis_usulan": false,
+    "catatan": "Jadwal sumber usia 12–24 bulan; dibatasi sampai 23 bulan untuk batch ini. Belum ditranskripsi resep.",
+    "konteks": "Program Dapur Cinta: tinjau kesesuaian penggunaan umum"
+  },
+  {
+    "ref": "K25-98-51",
+    "nama": "Barongko Telur dan Santan",
+    "usia_min_bulan": 13,
+    "usia_max_bulan": 59,
+    "jenis_menu": "selingan",
+    "tekstur": "keluarga",
+    "sumber": "Kemenkes 2025 - Juknis PMT Lokal",
+    "halaman": 98,
+    "url": "https://kesprimkom.kemkes.go.id/assets/uploads/contents/others/2025Kepdirjenkesprimkom576.pdf#page=98",
+    "tipe_data": "indeks menu",
+    "porsi_resep": null,
+    "gizi_per_porsi": {},
+    "bahan": [],
+    "cara_membuat": null,
+    "alergen_teridentifikasi": [],
+    "jenis_usulan": true,
+    "catatan": "Contoh siklus PMT untuk balita lebih dari 12 bulan; resep lengkap tidak tercantum di tabel. Jenis selingan usulan.",
+    "konteks": "PMT/makanan lokal: tinjau kesesuaian penggunaan umum"
+  },
+  {
+    "ref": "K25-98-52",
+    "nama": "Puding Roti dengan Telur",
+    "usia_min_bulan": 13,
+    "usia_max_bulan": 59,
+    "jenis_menu": "selingan",
+    "tekstur": "keluarga",
+    "sumber": "Kemenkes 2025 - Juknis PMT Lokal",
+    "halaman": 98,
+    "url": "https://kesprimkom.kemkes.go.id/assets/uploads/contents/others/2025Kepdirjenkesprimkom576.pdf#page=98",
+    "tipe_data": "indeks menu",
+    "porsi_resep": null,
+    "gizi_per_porsi": {},
+    "bahan": [],
+    "cara_membuat": null,
+    "alergen_teridentifikasi": [],
+    "jenis_usulan": true,
+    "catatan": "Contoh siklus PMT untuk balita lebih dari 12 bulan; resep lengkap tidak tercantum di tabel. Jenis selingan usulan.",
+    "konteks": "PMT/makanan lokal: tinjau kesesuaian penggunaan umum"
+  },
+  {
+    "ref": "K25-98-53",
+    "nama": "Tekwan Ikan",
+    "usia_min_bulan": 13,
+    "usia_max_bulan": 59,
+    "jenis_menu": "selingan",
+    "tekstur": "keluarga",
+    "sumber": "Kemenkes 2025 - Juknis PMT Lokal",
+    "halaman": 98,
+    "url": "https://kesprimkom.kemkes.go.id/assets/uploads/contents/others/2025Kepdirjenkesprimkom576.pdf#page=98",
+    "tipe_data": "indeks menu",
+    "porsi_resep": null,
+    "gizi_per_porsi": {},
+    "bahan": [],
+    "cara_membuat": null,
+    "alergen_teridentifikasi": [],
+    "jenis_usulan": true,
+    "catatan": "Contoh siklus PMT untuk balita lebih dari 12 bulan; resep lengkap tidak tercantum di tabel. Jenis selingan usulan.",
+    "konteks": "PMT/makanan lokal: tinjau kesesuaian penggunaan umum"
+  },
+  {
+    "ref": "K25-98-54",
+    "nama": "Martabak Tahu Telur",
+    "usia_min_bulan": 13,
+    "usia_max_bulan": 59,
+    "jenis_menu": "selingan",
+    "tekstur": "keluarga",
+    "sumber": "Kemenkes 2025 - Juknis PMT Lokal",
+    "halaman": 98,
+    "url": "https://kesprimkom.kemkes.go.id/assets/uploads/contents/others/2025Kepdirjenkesprimkom576.pdf#page=98",
+    "tipe_data": "indeks menu",
+    "porsi_resep": null,
+    "gizi_per_porsi": {},
+    "bahan": [],
+    "cara_membuat": null,
+    "alergen_teridentifikasi": [],
+    "jenis_usulan": true,
+    "catatan": "Contoh siklus PMT untuk balita lebih dari 12 bulan; resep lengkap tidak tercantum di tabel. Jenis selingan usulan.",
+    "konteks": "PMT/makanan lokal: tinjau kesesuaian penggunaan umum"
+  },
+  {
+    "ref": "K25-98-55",
+    "nama": "Makaroni Kukus Cincang Daging",
+    "usia_min_bulan": 13,
+    "usia_max_bulan": 59,
+    "jenis_menu": "selingan",
+    "tekstur": "keluarga",
+    "sumber": "Kemenkes 2025 - Juknis PMT Lokal",
+    "halaman": 98,
+    "url": "https://kesprimkom.kemkes.go.id/assets/uploads/contents/others/2025Kepdirjenkesprimkom576.pdf#page=98",
+    "tipe_data": "indeks menu",
+    "porsi_resep": null,
+    "gizi_per_porsi": {},
+    "bahan": [],
+    "cara_membuat": null,
+    "alergen_teridentifikasi": [],
+    "jenis_usulan": true,
+    "catatan": "Contoh siklus PMT untuk balita lebih dari 12 bulan; resep lengkap tidak tercantum di tabel. Jenis selingan usulan.",
+    "konteks": "PMT/makanan lokal: tinjau kesesuaian penggunaan umum"
+  },
+  {
+    "ref": "K25-98-56",
+    "nama": "Siomay Ikan",
+    "usia_min_bulan": 13,
+    "usia_max_bulan": 59,
+    "jenis_menu": "selingan",
+    "tekstur": "keluarga",
+    "sumber": "Kemenkes 2025 - Juknis PMT Lokal",
+    "halaman": 98,
+    "url": "https://kesprimkom.kemkes.go.id/assets/uploads/contents/others/2025Kepdirjenkesprimkom576.pdf#page=98",
+    "tipe_data": "indeks menu",
+    "porsi_resep": null,
+    "gizi_per_porsi": {},
+    "bahan": [],
+    "cara_membuat": null,
+    "alergen_teridentifikasi": [],
+    "jenis_usulan": true,
+    "catatan": "Contoh siklus PMT untuk balita lebih dari 12 bulan; resep lengkap tidak tercantum di tabel. Jenis selingan usulan.",
+    "konteks": "PMT/makanan lokal: tinjau kesesuaian penggunaan umum"
+  },
+  {
+    "ref": "K25-98-57",
+    "nama": "Panekuk Buah Naga dengan Telur",
+    "usia_min_bulan": 13,
+    "usia_max_bulan": 59,
+    "jenis_menu": "selingan",
+    "tekstur": "keluarga",
+    "sumber": "Kemenkes 2025 - Juknis PMT Lokal",
+    "halaman": 98,
+    "url": "https://kesprimkom.kemkes.go.id/assets/uploads/contents/others/2025Kepdirjenkesprimkom576.pdf#page=98",
+    "tipe_data": "indeks menu",
+    "porsi_resep": null,
+    "gizi_per_porsi": {},
+    "bahan": [],
+    "cara_membuat": null,
+    "alergen_teridentifikasi": [],
+    "jenis_usulan": true,
+    "catatan": "Contoh siklus PMT untuk balita lebih dari 12 bulan; resep lengkap tidak tercantum di tabel. Jenis selingan usulan.",
+    "konteks": "PMT/makanan lokal: tinjau kesesuaian penggunaan umum"
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "ref": "USDA-ARROZ-25",
+    "nama": "Nasi Beras Merah dengan Ayam dan Sayuran [USDA]",
+    "recipe_url": "https://theicn.org/cnrb/recipes-for-centers/recipes-for-centers-main-dishes/arroz-con-pollo-usda-recipe-for-cacfp/",
+    "photo_page": "https://commons.wikimedia.org/wiki/File:Child_Care_Recipes_(Team_Nutiriton)_(20211103-FNS-UNC-0010).jpg",
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Child_Care_Recipes_%28Team_Nutiriton%29_%2820211103-FNS-UNC-0010%29.jpg/1280px-Child_Care_Recipes_%28Team_Nutiriton%29_%2820211103-FNS-UNC-0010%29.jpg",
+    "credit": "USDA Food and Nutrition Service / Team Nutrition; 20211103-FNS-UNC-0010",
+    "license": "Public Domain Mark",
+    "local_filename": "usda_arroz.jpg"
+  },
+  {
+    "ref": "USDA-SANDWICH-25",
+    "nama": "Roti Mini Isi Salad Telur [USDA]",
+    "recipe_url": "https://theicn.org/cnrb/ages-3-5/age-3-5-25-50-servings/mini-egg-salad-sandwiches-usda-recipe-for-child-care-centers/",
+    "photo_page": "https://www.flickr.com/photos/usdagov/51917047577/in/album-72157720123421098",
+    "photo_url": "https://live.staticflickr.com/65535/51917047577_314380455d.jpg",
+    "credit": "USDA Food and Nutrition Service / Team Nutrition; 20211231-FNS-UNC-0021 (half sandwich, ages 3-5)",
+    "license": "Public domain",
+    "local_filename": "usda_sandwich.jpg"
+  }
+]

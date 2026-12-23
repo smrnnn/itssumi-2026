@@ -1,0 +1,1202 @@
+[
+  {
+    "ref": "K23-22-09",
+    "kategori": "6_11_BULAN",
+    "before": {
+      "nama": "Nasi Tim Ikan Telur Sayuran",
+      "jenis_menu": "utama",
+      "usia_min_bulan": 9,
+      "usia_max_bulan": 11,
+      "tekstur": "cincang",
+      "deskripsi": "DRAFT Rujukan K23-22-09. PMT/makanan lokal: tinjau kesesuaian penggunaan umum. Alergen belum lengkap. Takaran bahan = satu resep (3 porsi sumber); bahan belum lengkap; gizi yang tersedia per porsi sumber. Nasi tercantum dua kali di ekstraksi; takaran nasi dan gizi ditahan sampai PDF diperiksa.",
+      "cara_membuat": "Buat nasi tim bersama ikan dan minyak, lanjutkan dengan sayur serta telur hingga matang.",
+      "sumber_gizi": "Kemenkes 2023 - Buku Resep MPASI hlm. 22 | https://ayosehat.kemkes.go.id/download/dp/d8a32723535961f3f2a6e44f0f8ba915.pdf#page=22",
+      "aktif": 0,
+      "terverifikasi": 0,
+      "foto_path": null,
+      "durasi_menit": null,
+      "waktu_makan": null,
+      "porsi_gram": null,
+      "karbohidrat_g": null,
+      "serat_g": null,
+      "diverifikasi_pada": null,
+      "diverifikasi_oleh": null,
+      "catatan_verifikasi": null,
+      "energi_kkal": null,
+      "protein_g": null,
+      "lemak_g": null
+    },
+    "bahan_awal": [
+      {
+        "nama_bahan": "Telur puyuh",
+        "jumlah": 30.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Ikan kembung",
+        "jumlah": 30.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Sawi hijau",
+        "jumlah": 10.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Tomat",
+        "jumlah": 20.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Kaldu ayam",
+        "jumlah": 300.0,
+        "satuan": "ml"
+      },
+      {
+        "nama_bahan": "Minyak kelapa",
+        "jumlah": 7.5,
+        "satuan": "ml"
+      },
+      {
+        "nama_bahan": "Semangka",
+        "jumlah": 180.0,
+        "satuan": "gram"
+      }
+    ],
+    "alergen_awal": [
+      "Ikan",
+      "Telur"
+    ],
+    "changes": {
+      "energi_kkal": 117,
+      "protein_g": 4.8,
+      "lemak_g": 4.5,
+      "deskripsi": "DRAFT Rujukan K23-22-09. PMT/makanan lokal: tinjau kesesuaian penggunaan umum. Alergen belum lengkap. Takaran bahan = satu resep (3 porsi sumber); bahan belum lengkap; gizi yang tersedia per porsi sumber.  | PELENGKAPAN 19.21: Versi HTML Kemenkes mengonfirmasi nasi satu kali dan gizi per porsi untuk resep 3 porsi. Catatan ganda pada transkripsi lama telah ditinjau. Rujukan tambahan: https://ayosehat.kemkes.go.id/1000-hari-pertama-kehidupan/bayi"
+    },
+    "tambah_bahan": [
+      {
+        "nama_bahan": "Nasi",
+        "jumlah": 100,
+        "satuan": "gram"
+      }
+    ],
+    "tambah_alergen": []
+  },
+  {
+    "ref": "K23-37-17",
+    "kategori": "1_3_TAHUN",
+    "before": {
+      "nama": "Nasi Sup Tabas Udang Sayur (24-47 bulan)",
+      "jenis_menu": "utama",
+      "usia_min_bulan": 24,
+      "usia_max_bulan": 47,
+      "tekstur": "keluarga",
+      "deskripsi": "DRAFT Rujukan K23-37-17. PMT/makanan lokal: tinjau kesesuaian penggunaan umum. Alergen belum lengkap. Takaran bahan = satu resep (3 porsi sumber); bahan belum lengkap; gizi yang tersedia per porsi sumber. Lihat halaman 38; cek saus tiram/wijen dan seluruh bumbu; gizi belum disalin.",
+      "cara_membuat": "Siapkan tahu berisi adonan ikan yang dikukus, lalu sajikan dengan sup udang dan sayuran bersama nasi.",
+      "sumber_gizi": "Kemenkes 2023 - Buku Resep MPASI hlm. 37 | https://ayosehat.kemkes.go.id/download/dp/d8a32723535961f3f2a6e44f0f8ba915.pdf#page=37",
+      "aktif": 0,
+      "terverifikasi": 0,
+      "foto_path": null,
+      "durasi_menit": null,
+      "waktu_makan": null,
+      "porsi_gram": null,
+      "karbohidrat_g": null,
+      "serat_g": null,
+      "diverifikasi_pada": null,
+      "diverifikasi_oleh": null,
+      "catatan_verifikasi": null,
+      "energi_kkal": null,
+      "protein_g": null,
+      "lemak_g": null
+    },
+    "bahan_awal": [
+      {
+        "nama_bahan": "Nasi",
+        "jumlah": 300.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Ikan tenggiri",
+        "jumlah": 150.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Putih telur",
+        "jumlah": 1.0,
+        "satuan": "butir"
+      },
+      {
+        "nama_bahan": "Tapioka",
+        "jumlah": 20.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Tahu",
+        "jumlah": 90.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Daun bawang",
+        "jumlah": 10.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Bawang merah goreng",
+        "jumlah": 5.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Bawang putih goreng",
+        "jumlah": 5.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Saus tiram",
+        "jumlah": 5.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Minyak wijen",
+        "jumlah": 10.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Udang",
+        "jumlah": 90.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Kaldu udang",
+        "jumlah": 500.0,
+        "satuan": "ml"
+      },
+      {
+        "nama_bahan": "Pakcoy",
+        "jumlah": 60.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Soun",
+        "jumlah": 60.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Wortel",
+        "jumlah": 60.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Kecap ikan",
+        "jumlah": 5.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Semangka",
+        "jumlah": 540.0,
+        "satuan": "gram"
+      }
+    ],
+    "alergen_awal": [
+      "Ikan",
+      "Udang / kerang",
+      "Telur",
+      "Kedelai"
+    ],
+    "changes": {
+      "energi_kkal": 537,
+      "protein_g": 23.4,
+      "lemak_g": 18.9,
+      "deskripsi": "DRAFT Rujukan K23-37-17. PMT/makanan lokal: tinjau kesesuaian penggunaan umum. Alergen belum lengkap. Takaran bahan = satu resep (3 porsi sumber); bahan belum lengkap; gizi yang tersedia per porsi sumber. Lihat halaman 38; cek saus tiram/wijen dan seluruh bumbu; gizi per porsi telah disalin dari versi HTML. | PELENGKAPAN 19.21: Gizi per porsi sumber (3 porsi resep termasuk buah). Bumbu tanpa ukuran pasti dan seledri dengan satuan ambigu belum dimasukkan. Periksa label saus, wijen dan alergen lain. Rujukan tambahan: https://ayosehat.kemkes.go.id/1000-hari-pertama-kehidupan/bayi"
+    },
+    "tambah_bahan": [
+      {
+        "nama_bahan": "Garam adonan",
+        "jumlah": 5,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Merica adonan",
+        "jumlah": 2.5,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Saus tiram kuah",
+        "jumlah": 5,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Daun bawang kuah",
+        "jumlah": 10,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Bawang goreng kuah",
+        "jumlah": 1,
+        "satuan": "sdm"
+      },
+      {
+        "nama_bahan": "Jahe",
+        "jumlah": 1,
+        "satuan": "cm"
+      },
+      {
+        "nama_bahan": "Bawang merah",
+        "jumlah": 2,
+        "satuan": "siung"
+      },
+      {
+        "nama_bahan": "Bawang putih",
+        "jumlah": 1,
+        "satuan": "siung"
+      },
+      {
+        "nama_bahan": "Minyak untuk menumis",
+        "jumlah": 10,
+        "satuan": "gram"
+      }
+    ],
+    "tambah_alergen": []
+  },
+  {
+    "ref": "K23-37-17",
+    "kategori": "4_6_TAHUN",
+    "before": {
+      "nama": "Nasi Sup Tabas Udang Sayur (48-59 bulan)",
+      "jenis_menu": "utama",
+      "usia_min_bulan": 48,
+      "usia_max_bulan": 59,
+      "tekstur": "keluarga",
+      "deskripsi": "DRAFT Rujukan K23-37-17. PMT/makanan lokal: tinjau kesesuaian penggunaan umum. Alergen belum lengkap. Takaran bahan = satu resep (3 porsi sumber); bahan belum lengkap; gizi yang tersedia per porsi sumber. Lihat halaman 38; cek saus tiram/wijen dan seluruh bumbu; gizi belum disalin.",
+      "cara_membuat": "Siapkan tahu berisi adonan ikan yang dikukus, lalu sajikan dengan sup udang dan sayuran bersama nasi.",
+      "sumber_gizi": "Kemenkes 2023 - Buku Resep MPASI hlm. 37 | https://ayosehat.kemkes.go.id/download/dp/d8a32723535961f3f2a6e44f0f8ba915.pdf#page=37",
+      "aktif": 0,
+      "terverifikasi": 0,
+      "foto_path": null,
+      "durasi_menit": null,
+      "waktu_makan": null,
+      "porsi_gram": null,
+      "karbohidrat_g": null,
+      "serat_g": null,
+      "diverifikasi_pada": null,
+      "diverifikasi_oleh": null,
+      "catatan_verifikasi": null,
+      "energi_kkal": null,
+      "protein_g": null,
+      "lemak_g": null
+    },
+    "bahan_awal": [
+      {
+        "nama_bahan": "Nasi",
+        "jumlah": 300.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Ikan tenggiri",
+        "jumlah": 150.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Putih telur",
+        "jumlah": 1.0,
+        "satuan": "butir"
+      },
+      {
+        "nama_bahan": "Tapioka",
+        "jumlah": 20.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Tahu",
+        "jumlah": 90.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Daun bawang",
+        "jumlah": 10.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Bawang merah goreng",
+        "jumlah": 5.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Bawang putih goreng",
+        "jumlah": 5.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Saus tiram",
+        "jumlah": 5.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Minyak wijen",
+        "jumlah": 10.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Udang",
+        "jumlah": 90.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Kaldu udang",
+        "jumlah": 500.0,
+        "satuan": "ml"
+      },
+      {
+        "nama_bahan": "Pakcoy",
+        "jumlah": 60.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Soun",
+        "jumlah": 60.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Wortel",
+        "jumlah": 60.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Kecap ikan",
+        "jumlah": 5.0,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Semangka",
+        "jumlah": 540.0,
+        "satuan": "gram"
+      }
+    ],
+    "alergen_awal": [
+      "Ikan",
+      "Udang / kerang",
+      "Telur",
+      "Kedelai"
+    ],
+    "changes": {
+      "energi_kkal": 537,
+      "protein_g": 23.4,
+      "lemak_g": 18.9,
+      "deskripsi": "DRAFT Rujukan K23-37-17. PMT/makanan lokal: tinjau kesesuaian penggunaan umum. Alergen belum lengkap. Takaran bahan = satu resep (3 porsi sumber); bahan belum lengkap; gizi yang tersedia per porsi sumber. Lihat halaman 38; cek saus tiram/wijen dan seluruh bumbu; gizi per porsi telah disalin dari versi HTML. | PELENGKAPAN 19.21: Gizi per porsi sumber (3 porsi resep termasuk buah). Bumbu tanpa ukuran pasti dan seledri dengan satuan ambigu belum dimasukkan. Periksa label saus, wijen dan alergen lain. Rujukan tambahan: https://ayosehat.kemkes.go.id/1000-hari-pertama-kehidupan/bayi"
+    },
+    "tambah_bahan": [
+      {
+        "nama_bahan": "Garam adonan",
+        "jumlah": 5,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Merica adonan",
+        "jumlah": 2.5,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Saus tiram kuah",
+        "jumlah": 5,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Daun bawang kuah",
+        "jumlah": 10,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Bawang goreng kuah",
+        "jumlah": 1,
+        "satuan": "sdm"
+      },
+      {
+        "nama_bahan": "Jahe",
+        "jumlah": 1,
+        "satuan": "cm"
+      },
+      {
+        "nama_bahan": "Bawang merah",
+        "jumlah": 2,
+        "satuan": "siung"
+      },
+      {
+        "nama_bahan": "Bawang putih",
+        "jumlah": 1,
+        "satuan": "siung"
+      },
+      {
+        "nama_bahan": "Minyak untuk menumis",
+        "jumlah": 10,
+        "satuan": "gram"
+      }
+    ],
+    "tambah_alergen": []
+  },
+  {
+    "ref": "T-24-31",
+    "kategori": "6_11_BULAN",
+    "before": {
+      "nama": "Bubur Salju",
+      "jenis_menu": "selingan",
+      "usia_min_bulan": 6,
+      "usia_max_bulan": 8,
+      "tekstur": "lumat",
+      "deskripsi": "DRAFT Rujukan T-24-31. Program Dapur Cinta: tinjau kesesuaian penggunaan umum. Alergen belum lengkap. Hanya indeks menu; resep belum tersedia. Contoh pada jadwal selingan, belum ditranskripsi resep. Jangan publikasikan sebelum tinjauan.",
+      "cara_membuat": null,
+      "sumber_gizi": "Dinkes/PPKB Trenggalek - Dapur Cinta hlm. 3 | https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=24",
+      "aktif": 0,
+      "terverifikasi": 0,
+      "foto_path": null,
+      "durasi_menit": null,
+      "waktu_makan": null,
+      "porsi_gram": null,
+      "karbohidrat_g": null,
+      "serat_g": null,
+      "diverifikasi_pada": null,
+      "diverifikasi_oleh": null,
+      "catatan_verifikasi": null,
+      "energi_kkal": null,
+      "protein_g": null,
+      "lemak_g": null
+    },
+    "bahan_awal": [],
+    "alergen_awal": [],
+    "changes": {
+      "waktu_makan": "Selingan pagi",
+      "deskripsi": "DRAFT Rujukan T-24-31. Program Dapur Cinta: tinjau kesesuaian penggunaan umum. Alergen belum lengkap. Hanya indeks menu; resep belum tersedia. Contoh pada jadwal selingan, belum ditranskripsi resep. Jangan publikasikan sebelum tinjauan. | PELENGKAPAN 19.21: Waktu makan diambil dari jadwal program pada sumber, bukan aturan wajib. Rujukan tambahan: https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=24"
+    },
+    "tambah_bahan": [],
+    "tambah_alergen": []
+  },
+  {
+    "ref": "T-24-32",
+    "kategori": "6_11_BULAN",
+    "before": {
+      "nama": "Alpukat Lumat",
+      "jenis_menu": "selingan",
+      "usia_min_bulan": 6,
+      "usia_max_bulan": 8,
+      "tekstur": "lumat",
+      "deskripsi": "DRAFT Rujukan T-24-32. Program Dapur Cinta: tinjau kesesuaian penggunaan umum. Alergen belum lengkap. Hanya indeks menu; resep belum tersedia. Contoh pada jadwal selingan, belum ditranskripsi resep. Jangan publikasikan sebelum tinjauan.",
+      "cara_membuat": null,
+      "sumber_gizi": "Dinkes/PPKB Trenggalek - Dapur Cinta hlm. 3 | https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=24",
+      "aktif": 0,
+      "terverifikasi": 0,
+      "foto_path": null,
+      "durasi_menit": null,
+      "waktu_makan": null,
+      "porsi_gram": null,
+      "karbohidrat_g": null,
+      "serat_g": null,
+      "diverifikasi_pada": null,
+      "diverifikasi_oleh": null,
+      "catatan_verifikasi": null,
+      "energi_kkal": null,
+      "protein_g": null,
+      "lemak_g": null
+    },
+    "bahan_awal": [],
+    "alergen_awal": [],
+    "changes": {
+      "waktu_makan": "Selingan pagi",
+      "deskripsi": "DRAFT Rujukan T-24-32. Program Dapur Cinta: tinjau kesesuaian penggunaan umum. Alergen belum lengkap. Hanya indeks menu; resep belum tersedia. Contoh pada jadwal selingan, belum ditranskripsi resep. Jangan publikasikan sebelum tinjauan. | PELENGKAPAN 19.21: Waktu makan diambil dari jadwal program pada sumber, bukan aturan wajib. Rujukan tambahan: https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=24"
+    },
+    "tambah_bahan": [],
+    "tambah_alergen": []
+  },
+  {
+    "ref": "T-24-33",
+    "kategori": "6_11_BULAN",
+    "before": {
+      "nama": "Bubur Violet",
+      "jenis_menu": "selingan",
+      "usia_min_bulan": 6,
+      "usia_max_bulan": 8,
+      "tekstur": "lumat",
+      "deskripsi": "DRAFT Rujukan T-24-33. Program Dapur Cinta: tinjau kesesuaian penggunaan umum. Alergen belum lengkap. Hanya indeks menu; resep belum tersedia. Contoh pada jadwal selingan, belum ditranskripsi resep. Jangan publikasikan sebelum tinjauan.",
+      "cara_membuat": null,
+      "sumber_gizi": "Dinkes/PPKB Trenggalek - Dapur Cinta hlm. 3 | https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=24",
+      "aktif": 0,
+      "terverifikasi": 0,
+      "foto_path": null,
+      "durasi_menit": null,
+      "waktu_makan": null,
+      "porsi_gram": null,
+      "karbohidrat_g": null,
+      "serat_g": null,
+      "diverifikasi_pada": null,
+      "diverifikasi_oleh": null,
+      "catatan_verifikasi": null,
+      "energi_kkal": null,
+      "protein_g": null,
+      "lemak_g": null
+    },
+    "bahan_awal": [],
+    "alergen_awal": [],
+    "changes": {
+      "waktu_makan": "Selingan pagi",
+      "deskripsi": "DRAFT Rujukan T-24-33. Program Dapur Cinta: tinjau kesesuaian penggunaan umum. Alergen belum lengkap. Hanya indeks menu; resep belum tersedia. Contoh pada jadwal selingan, belum ditranskripsi resep. Jangan publikasikan sebelum tinjauan. | PELENGKAPAN 19.21: Waktu makan diambil dari jadwal program pada sumber, bukan aturan wajib. Rujukan tambahan: https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=24"
+    },
+    "tambah_bahan": [],
+    "tambah_alergen": []
+  },
+  {
+    "ref": "T-24-34",
+    "kategori": "6_11_BULAN",
+    "before": {
+      "nama": "Labu Jeruk Lumat",
+      "jenis_menu": "selingan",
+      "usia_min_bulan": 6,
+      "usia_max_bulan": 8,
+      "tekstur": "lumat",
+      "deskripsi": "DRAFT Rujukan T-24-34. Program Dapur Cinta: tinjau kesesuaian penggunaan umum. Alergen belum lengkap. Hanya indeks menu; resep belum tersedia. Contoh pada jadwal selingan, belum ditranskripsi resep. Jangan publikasikan sebelum tinjauan.",
+      "cara_membuat": null,
+      "sumber_gizi": "Dinkes/PPKB Trenggalek - Dapur Cinta hlm. 3 | https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=24",
+      "aktif": 0,
+      "terverifikasi": 0,
+      "foto_path": null,
+      "durasi_menit": null,
+      "waktu_makan": null,
+      "porsi_gram": null,
+      "karbohidrat_g": null,
+      "serat_g": null,
+      "diverifikasi_pada": null,
+      "diverifikasi_oleh": null,
+      "catatan_verifikasi": null,
+      "energi_kkal": null,
+      "protein_g": null,
+      "lemak_g": null
+    },
+    "bahan_awal": [],
+    "alergen_awal": [],
+    "changes": {
+      "waktu_makan": "Selingan pagi",
+      "cara_membuat": "Ringkasan sumber: masak daging labu hingga lunak dan haluskan. Masak santan, gabungkan labu dan sari jeruk, lalu haluskan campuran.",
+      "deskripsi": "DRAFT Rujukan T-24-34. Program Dapur Cinta: tinjau kesesuaian penggunaan umum. Alergen belum lengkap. Ringkasan resep dan bahan dari sumber telah ditambahkan; perlu pemeriksaan. Jangan publikasikan sebelum tinjauan. | PELENGKAPAN 19.21: Waktu makan diambil dari jadwal program pada sumber, bukan aturan wajib. Hlm. 7: tabel bahan dan pengolahan tersedia, tetapi basis nilai gizi dan berat porsi matang tidak jelas. Jadwal bukan penetapan klinis. Rujukan tambahan: https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=24 ; https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=28"
+    },
+    "tambah_bahan": [
+      {
+        "nama_bahan": "Labu kuning",
+        "jumlah": 50,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Jeruk manis",
+        "jumlah": 10,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Santan",
+        "jumlah": 5,
+        "satuan": "gram"
+      }
+    ],
+    "tambah_alergen": []
+  },
+  {
+    "ref": "T-24-35",
+    "kategori": "6_11_BULAN",
+    "before": {
+      "nama": "Pisang Lumat",
+      "jenis_menu": "selingan",
+      "usia_min_bulan": 6,
+      "usia_max_bulan": 8,
+      "tekstur": "lumat",
+      "deskripsi": "DRAFT Rujukan T-24-35. Program Dapur Cinta: tinjau kesesuaian penggunaan umum. Alergen belum lengkap. Hanya indeks menu; resep belum tersedia. Contoh pada jadwal selingan, belum ditranskripsi resep. Jangan publikasikan sebelum tinjauan.",
+      "cara_membuat": null,
+      "sumber_gizi": "Dinkes/PPKB Trenggalek - Dapur Cinta hlm. 3 | https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=24",
+      "aktif": 0,
+      "terverifikasi": 0,
+      "foto_path": null,
+      "durasi_menit": null,
+      "waktu_makan": null,
+      "porsi_gram": null,
+      "karbohidrat_g": null,
+      "serat_g": null,
+      "diverifikasi_pada": null,
+      "diverifikasi_oleh": null,
+      "catatan_verifikasi": null,
+      "energi_kkal": null,
+      "protein_g": null,
+      "lemak_g": null
+    },
+    "bahan_awal": [],
+    "alergen_awal": [],
+    "changes": {
+      "waktu_makan": "Selingan pagi",
+      "deskripsi": "DRAFT Rujukan T-24-35. Program Dapur Cinta: tinjau kesesuaian penggunaan umum. Alergen belum lengkap. Hanya indeks menu; resep belum tersedia. Contoh pada jadwal selingan, belum ditranskripsi resep. Jangan publikasikan sebelum tinjauan. | PELENGKAPAN 19.21: Waktu makan diambil dari jadwal program pada sumber, bukan aturan wajib. Rujukan tambahan: https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=24"
+    },
+    "tambah_bahan": [],
+    "tambah_alergen": []
+  },
+  {
+    "ref": "T-24-36",
+    "kategori": "6_11_BULAN",
+    "before": {
+      "nama": "Melon Lumat",
+      "jenis_menu": "selingan",
+      "usia_min_bulan": 6,
+      "usia_max_bulan": 8,
+      "tekstur": "lumat",
+      "deskripsi": "DRAFT Rujukan T-24-36. Program Dapur Cinta: tinjau kesesuaian penggunaan umum. Alergen belum lengkap. Hanya indeks menu; resep belum tersedia. Contoh pada jadwal selingan, belum ditranskripsi resep. Jangan publikasikan sebelum tinjauan.",
+      "cara_membuat": null,
+      "sumber_gizi": "Dinkes/PPKB Trenggalek - Dapur Cinta hlm. 3 | https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=24",
+      "aktif": 0,
+      "terverifikasi": 0,
+      "foto_path": null,
+      "durasi_menit": null,
+      "waktu_makan": null,
+      "porsi_gram": null,
+      "karbohidrat_g": null,
+      "serat_g": null,
+      "diverifikasi_pada": null,
+      "diverifikasi_oleh": null,
+      "catatan_verifikasi": null,
+      "energi_kkal": null,
+      "protein_g": null,
+      "lemak_g": null
+    },
+    "bahan_awal": [],
+    "alergen_awal": [],
+    "changes": {
+      "waktu_makan": "Selingan pagi",
+      "deskripsi": "DRAFT Rujukan T-24-36. Program Dapur Cinta: tinjau kesesuaian penggunaan umum. Alergen belum lengkap. Hanya indeks menu; resep belum tersedia. Contoh pada jadwal selingan, belum ditranskripsi resep. Jangan publikasikan sebelum tinjauan. | PELENGKAPAN 19.21: Waktu makan diambil dari jadwal program pada sumber, bukan aturan wajib. Rujukan tambahan: https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=24"
+    },
+    "tambah_bahan": [],
+    "tambah_alergen": []
+  },
+  {
+    "ref": "T-24-37",
+    "kategori": "6_11_BULAN",
+    "before": {
+      "nama": "Bubur Tosca",
+      "jenis_menu": "selingan",
+      "usia_min_bulan": 6,
+      "usia_max_bulan": 8,
+      "tekstur": "lumat",
+      "deskripsi": "DRAFT Rujukan T-24-37. Program Dapur Cinta: tinjau kesesuaian penggunaan umum. Alergen belum lengkap. Hanya indeks menu; resep belum tersedia. Contoh pada jadwal selingan, belum ditranskripsi resep. Jangan publikasikan sebelum tinjauan.",
+      "cara_membuat": null,
+      "sumber_gizi": "Dinkes/PPKB Trenggalek - Dapur Cinta hlm. 3 | https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=24",
+      "aktif": 0,
+      "terverifikasi": 0,
+      "foto_path": null,
+      "durasi_menit": null,
+      "waktu_makan": null,
+      "porsi_gram": null,
+      "karbohidrat_g": null,
+      "serat_g": null,
+      "diverifikasi_pada": null,
+      "diverifikasi_oleh": null,
+      "catatan_verifikasi": null,
+      "energi_kkal": null,
+      "protein_g": null,
+      "lemak_g": null
+    },
+    "bahan_awal": [],
+    "alergen_awal": [],
+    "changes": {
+      "waktu_makan": "Selingan pagi",
+      "deskripsi": "DRAFT Rujukan T-24-37. Program Dapur Cinta: tinjau kesesuaian penggunaan umum. Alergen belum lengkap. Hanya indeks menu; resep belum tersedia. Contoh pada jadwal selingan, belum ditranskripsi resep. Jangan publikasikan sebelum tinjauan. | PELENGKAPAN 19.21: Waktu makan diambil dari jadwal program pada sumber, bukan aturan wajib. Rujukan tambahan: https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=24"
+    },
+    "tambah_bahan": [],
+    "tambah_alergen": []
+  },
+  {
+    "ref": "T-32-38",
+    "kategori": "6_11_BULAN",
+    "before": {
+      "nama": "Schotel Tahu",
+      "jenis_menu": "selingan",
+      "usia_min_bulan": 9,
+      "usia_max_bulan": 11,
+      "tekstur": "cincang",
+      "deskripsi": "DRAFT Rujukan T-32-38. Program Dapur Cinta: tinjau kesesuaian penggunaan umum. Alergen belum lengkap. Hanya indeks menu; resep belum tersedia. Contoh pada jadwal selingan, belum ditranskripsi resep. Jangan publikasikan sebelum tinjauan.",
+      "cara_membuat": null,
+      "sumber_gizi": "Dinkes/PPKB Trenggalek - Dapur Cinta hlm. 11 | https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=32",
+      "aktif": 0,
+      "terverifikasi": 0,
+      "foto_path": null,
+      "durasi_menit": null,
+      "waktu_makan": null,
+      "porsi_gram": null,
+      "karbohidrat_g": null,
+      "serat_g": null,
+      "diverifikasi_pada": null,
+      "diverifikasi_oleh": null,
+      "catatan_verifikasi": null,
+      "energi_kkal": null,
+      "protein_g": null,
+      "lemak_g": null
+    },
+    "bahan_awal": [],
+    "alergen_awal": [],
+    "changes": {
+      "waktu_makan": "Selingan pagi",
+      "deskripsi": "DRAFT Rujukan T-32-38. Program Dapur Cinta: tinjau kesesuaian penggunaan umum. Alergen belum lengkap. Hanya indeks menu; resep belum tersedia. Contoh pada jadwal selingan, belum ditranskripsi resep. Jangan publikasikan sebelum tinjauan. | PELENGKAPAN 19.21: Waktu makan diambil dari jadwal program pada sumber, bukan aturan wajib. Rujukan tambahan: https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=32"
+    },
+    "tambah_bahan": [],
+    "tambah_alergen": []
+  },
+  {
+    "ref": "T-32-39",
+    "kategori": "6_11_BULAN",
+    "before": {
+      "nama": "Puding Roti Tawar",
+      "jenis_menu": "selingan",
+      "usia_min_bulan": 9,
+      "usia_max_bulan": 11,
+      "tekstur": "cincang",
+      "deskripsi": "DRAFT Rujukan T-32-39. Program Dapur Cinta: tinjau kesesuaian penggunaan umum. Alergen belum lengkap. Hanya indeks menu; resep belum tersedia. Contoh pada jadwal selingan, belum ditranskripsi resep. Jangan publikasikan sebelum tinjauan.",
+      "cara_membuat": null,
+      "sumber_gizi": "Dinkes/PPKB Trenggalek - Dapur Cinta hlm. 11 | https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=32",
+      "aktif": 0,
+      "terverifikasi": 0,
+      "foto_path": null,
+      "durasi_menit": null,
+      "waktu_makan": null,
+      "porsi_gram": null,
+      "karbohidrat_g": null,
+      "serat_g": null,
+      "diverifikasi_pada": null,
+      "diverifikasi_oleh": null,
+      "catatan_verifikasi": null,
+      "energi_kkal": null,
+      "protein_g": null,
+      "lemak_g": null
+    },
+    "bahan_awal": [],
+    "alergen_awal": [],
+    "changes": {
+      "waktu_makan": "Selingan siang",
+      "cara_membuat": "Ringkasan sumber: campur potongan roti, telur, agar-agar, gula dan santan; masukkan ke cetakan dan kukus hingga matang.",
+      "deskripsi": "DRAFT Rujukan T-32-39. Program Dapur Cinta: tinjau kesesuaian penggunaan umum. Alergen belum lengkap. Ringkasan resep dan bahan dari sumber telah ditambahkan; perlu pemeriksaan. Jangan publikasikan sebelum tinjauan. | PELENGKAPAN 19.21: Waktu makan diambil dari jadwal program pada sumber, bukan aturan wajib. Hlm. 12: kuantitas santan berdasarkan kolom gram; ukuran rumah tangga tidak konsisten. Gandum ditandai dugaan sampai label roti diperiksa. Tinjau gula tambahan dan usia; basis gizi belum jelas. Rujukan tambahan: https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=32 ; https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=33"
+    },
+    "tambah_bahan": [
+      {
+        "nama_bahan": "Roti tawar kupas",
+        "jumlah": 5,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Telur ayam",
+        "jumlah": 5,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Santan",
+        "jumlah": 2.5,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Agar-agar plain",
+        "jumlah": 2,
+        "satuan": "gram"
+      },
+      {
+        "nama_bahan": "Gula pasir",
+        "jumlah": 3,
+        "satuan": "gram"
+      }
+    ],
+    "tambah_alergen": [
+      "Telur",
+      "Gandum"
+    ]
+  },
+  {
+    "ref": "T-32-40",
+    "kategori": "6_11_BULAN",
+    "before": {
+      "nama": "Talam Pisang",
+      "jenis_menu": "selingan",
+      "usia_min_bulan": 9,
+      "usia_max_bulan": 11,
+      "tekstur": "cincang",
+      "deskripsi": "DRAFT Rujukan T-32-40. Program Dapur Cinta: tinjau kesesuaian penggunaan umum. Alergen belum lengkap. Hanya indeks menu; resep belum tersedia. Contoh pada jadwal selingan, belum ditranskripsi resep. Jangan publikasikan sebelum tinjauan.",
+      "cara_membuat": null,
+      "sumber_gizi": "Dinkes/PPKB Trenggalek - Dapur Cinta hlm. 11 | https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=32",
+      "aktif": 0,
+      "terverifikasi": 0,
+      "foto_path": null,
+      "durasi_menit": null,
+      "waktu_makan": null,
+      "porsi_gram": null,
+      "karbohidrat_g": null,
+      "serat_g": null,
+      "diverifikasi_pada": null,
+      "diverifikasi_oleh": null,
+      "catatan_verifikasi": null,
+      "energi_kkal": null,
+      "protein_g": null,
+      "lemak_g": null
+    },
+    "bahan_awal": [],
+    "alergen_awal": [],
+    "changes": {
+      "waktu_makan": "Selingan pagi",
+      "deskripsi": "DRAFT Rujukan T-32-40. Program Dapur Cinta: tinjau kesesuaian penggunaan umum. Alergen belum lengkap. Hanya indeks menu; resep belum tersedia. Contoh pada jadwal selingan, belum ditranskripsi resep. Jangan publikasikan sebelum tinjauan. | PELENGKAPAN 19.21: Waktu makan diambil dari jadwal program pada sumber, bukan aturan wajib. Rujukan tambahan: https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=32"
+    },
+    "tambah_bahan": [],
+    "tambah_alergen": []
+  },
+  {
+    "ref": "T-32-41",
+    "kategori": "6_11_BULAN",
+    "before": {
+      "nama": "Puding Labu Kuning",
+      "jenis_menu": "selingan",
+      "usia_min_bulan": 9,
+      "usia_max_bulan": 11,
+      "tekstur": "cincang",
+      "deskripsi": "DRAFT Rujukan T-32-41. Program Dapur Cinta: tinjau kesesuaian penggunaan umum. Alergen belum lengkap. Hanya indeks menu; resep belum tersedia. Contoh pada jadwal selingan, belum ditranskripsi resep. Jangan publikasikan sebelum tinjauan.",
+      "cara_membuat": null,
+      "sumber_gizi": "Dinkes/PPKB Trenggalek - Dapur Cinta hlm. 11 | https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=32",
+      "aktif": 0,
+      "terverifikasi": 0,
+      "foto_path": null,
+      "durasi_menit": null,
+      "waktu_makan": null,
+      "porsi_gram": null,
+      "karbohidrat_g": null,
+      "serat_g": null,
+      "diverifikasi_pada": null,
+      "diverifikasi_oleh": null,
+      "catatan_verifikasi": null,
+      "energi_kkal": null,
+      "protein_g": null,
+      "lemak_g": null
+    },
+    "bahan_awal": [],
+    "alergen_awal": [],
+    "changes": {
+      "waktu_makan": "Selingan pagi",
+      "deskripsi": "DRAFT Rujukan T-32-41. Program Dapur Cinta: tinjau kesesuaian penggunaan umum. Alergen belum lengkap. Hanya indeks menu; resep belum tersedia. Contoh pada jadwal selingan, belum ditranskripsi resep. Jangan publikasikan sebelum tinjauan. | PELENGKAPAN 19.21: Waktu makan diambil dari jadwal program pada sumber, bukan aturan wajib. Rujukan tambahan: https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=32"
+    },
+    "tambah_bahan": [],
+    "tambah_alergen": []
+  },
+  {
+    "ref": "T-32-42",
+    "kategori": "6_11_BULAN",
+    "before": {
+      "nama": "Roti Kukus Pisang",
+      "jenis_menu": "selingan",
+      "usia_min_bulan": 9,
+      "usia_max_bulan": 11,
+      "tekstur": "cincang",
+      "deskripsi": "DRAFT Rujukan T-32-42. Program Dapur Cinta: tinjau kesesuaian penggunaan umum. Alergen belum lengkap. Hanya indeks menu; resep belum tersedia. Contoh pada jadwal selingan, belum ditranskripsi resep. Jangan publikasikan sebelum tinjauan.",
+      "cara_membuat": null,
+      "sumber_gizi": "Dinkes/PPKB Trenggalek - Dapur Cinta hlm. 11 | https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=32",
+      "aktif": 0,
+      "terverifikasi": 0,
+      "foto_path": null,
+      "durasi_menit": null,
+      "waktu_makan": null,
+      "porsi_gram": null,
+      "karbohidrat_g": null,
+      "serat_g": null,
+      "diverifikasi_pada": null,
+      "diverifikasi_oleh": null,
+      "catatan_verifikasi": null,
+      "energi_kkal": null,
+      "protein_g": null,
+      "lemak_g": null
+    },
+    "bahan_awal": [],
+    "alergen_awal": [],
+    "changes": {
+      "waktu_makan": "Selingan siang",
+      "deskripsi": "DRAFT Rujukan T-32-42. Program Dapur Cinta: tinjau kesesuaian penggunaan umum. Alergen belum lengkap. Hanya indeks menu; resep belum tersedia. Contoh pada jadwal selingan, belum ditranskripsi resep. Jangan publikasikan sebelum tinjauan. | PELENGKAPAN 19.21: Waktu makan diambil dari jadwal program pada sumber, bukan aturan wajib. Rujukan tambahan: https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=32"
+    },
+    "tambah_bahan": [],
+    "tambah_alergen": []
+  },
+  {
+    "ref": "T-32-43",
+    "kategori": "6_11_BULAN",
+    "before": {
+      "nama": "Bubur Singkong Gurih",
+      "jenis_menu": "selingan",
+      "usia_min_bulan": 9,
+      "usia_max_bulan": 11,
+      "tekstur": "cincang",
+      "deskripsi": "DRAFT Rujukan T-32-43. Program Dapur Cinta: tinjau kesesuaian penggunaan umum. Alergen belum lengkap. Hanya indeks menu; resep belum tersedia. Contoh pada jadwal selingan, belum ditranskripsi resep. Jangan publikasikan sebelum tinjauan.",
+      "cara_membuat": null,
+      "sumber_gizi": "Dinkes/PPKB Trenggalek - Dapur Cinta hlm. 11 | https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=32",
+      "aktif": 0,
+      "terverifikasi": 0,
+      "foto_path": null,
+      "durasi_menit": null,
+      "waktu_makan": null,
+      "porsi_gram": null,
+      "karbohidrat_g": null,
+      "serat_g": null,
+      "diverifikasi_pada": null,
+      "diverifikasi_oleh": null,
+      "catatan_verifikasi": null,
+      "energi_kkal": null,
+      "protein_g": null,
+      "lemak_g": null
+    },
+    "bahan_awal": [],
+    "alergen_awal": [],
+    "changes": {
+      "waktu_makan": "Selingan siang",
+      "deskripsi": "DRAFT Rujukan T-32-43. Program Dapur Cinta: tinjau kesesuaian penggunaan umum. Alergen belum lengkap. Hanya indeks menu; resep belum tersedia. Contoh pada jadwal selingan, belum ditranskripsi resep. Jangan publikasikan sebelum tinjauan. | PELENGKAPAN 19.21: Waktu makan diambil dari jadwal program pada sumber, bukan aturan wajib. Rujukan tambahan: https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=32"
+    },
+    "tambah_bahan": [],
+    "tambah_alergen": []
+  },
+  {
+    "ref": "T-32-44",
+    "kategori": "6_11_BULAN",
+    "before": {
+      "nama": "Puding Pepaya",
+      "jenis_menu": "selingan",
+      "usia_min_bulan": 9,
+      "usia_max_bulan": 11,
+      "tekstur": "cincang",
+      "deskripsi": "DRAFT Rujukan T-32-44. Program Dapur Cinta: tinjau kesesuaian penggunaan umum. Alergen belum lengkap. Hanya indeks menu; resep belum tersedia. Contoh pada jadwal selingan, belum ditranskripsi resep. Jangan publikasikan sebelum tinjauan.",
+      "cara_membuat": null,
+      "sumber_gizi": "Dinkes/PPKB Trenggalek - Dapur Cinta hlm. 11 | https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=32",
+      "aktif": 0,
+      "terverifikasi": 0,
+      "foto_path": null,
+      "durasi_menit": null,
+      "waktu_makan": null,
+      "porsi_gram": null,
+      "karbohidrat_g": null,
+      "serat_g": null,
+      "diverifikasi_pada": null,
+      "diverifikasi_oleh": null,
+      "catatan_verifikasi": null,
+      "energi_kkal": null,
+      "protein_g": null,
+      "lemak_g": null
+    },
+    "bahan_awal": [],
+    "alergen_awal": [],
+    "changes": {
+      "waktu_makan": "Selingan pagi",
+      "deskripsi": "DRAFT Rujukan T-32-44. Program Dapur Cinta: tinjau kesesuaian penggunaan umum. Alergen belum lengkap. Hanya indeks menu; resep belum tersedia. Contoh pada jadwal selingan, belum ditranskripsi resep. Jangan publikasikan sebelum tinjauan. | PELENGKAPAN 19.21: Waktu makan diambil dari jadwal program pada sumber, bukan aturan wajib. Rujukan tambahan: https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=32"
+    },
+    "tambah_bahan": [],
+    "tambah_alergen": []
+  },
+  {
+    "ref": "T-40-45",
+    "kategori": "1_3_TAHUN",
+    "before": {
+      "nama": "Tahu Sakura",
+      "jenis_menu": "selingan",
+      "usia_min_bulan": 12,
+      "usia_max_bulan": 23,
+      "tekstur": "keluarga",
+      "deskripsi": "DRAFT Rujukan T-40-45. Program Dapur Cinta: tinjau kesesuaian penggunaan umum. Alergen belum lengkap. Hanya indeks menu; resep belum tersedia. Jadwal sumber usia 12–24 bulan; dibatasi sampai 23 bulan untuk batch ini. Belum ditranskripsi resep.",
+      "cara_membuat": null,
+      "sumber_gizi": "Dinkes/PPKB Trenggalek - Dapur Cinta hlm. 19 | https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=40",
+      "aktif": 0,
+      "terverifikasi": 0,
+      "foto_path": null,
+      "durasi_menit": null,
+      "waktu_makan": null,
+      "porsi_gram": null,
+      "karbohidrat_g": null,
+      "serat_g": null,
+      "diverifikasi_pada": null,
+      "diverifikasi_oleh": null,
+      "catatan_verifikasi": null,
+      "energi_kkal": null,
+      "protein_g": null,
+      "lemak_g": null
+    },
+    "bahan_awal": [],
+    "alergen_awal": [],
+    "changes": {
+      "waktu_makan": "Selingan pagi",
+      "deskripsi": "DRAFT Rujukan T-40-45. Program Dapur Cinta: tinjau kesesuaian penggunaan umum. Alergen belum lengkap. Hanya indeks menu; resep belum tersedia. Jadwal sumber usia 12–24 bulan; dibatasi sampai 23 bulan untuk batch ini. Belum ditranskripsi resep. | PELENGKAPAN 19.21: Waktu makan diambil dari jadwal program pada sumber, bukan aturan wajib. Rujukan tambahan: https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=40"
+    },
+    "tambah_bahan": [],
+    "tambah_alergen": []
+  },
+  {
+    "ref": "T-40-46",
+    "kategori": "1_3_TAHUN",
+    "before": {
+      "nama": "Bakwan Jagung",
+      "jenis_menu": "selingan",
+      "usia_min_bulan": 12,
+      "usia_max_bulan": 23,
+      "tekstur": "keluarga",
+      "deskripsi": "DRAFT Rujukan T-40-46. Program Dapur Cinta: tinjau kesesuaian penggunaan umum. Alergen belum lengkap. Hanya indeks menu; resep belum tersedia. Jadwal sumber usia 12–24 bulan; dibatasi sampai 23 bulan untuk batch ini. Belum ditranskripsi resep.",
+      "cara_membuat": null,
+      "sumber_gizi": "Dinkes/PPKB Trenggalek - Dapur Cinta hlm. 19 | https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=40",
+      "aktif": 0,
+      "terverifikasi": 0,
+      "foto_path": null,
+      "durasi_menit": null,
+      "waktu_makan": null,
+      "porsi_gram": null,
+      "karbohidrat_g": null,
+      "serat_g": null,
+      "diverifikasi_pada": null,
+      "diverifikasi_oleh": null,
+      "catatan_verifikasi": null,
+      "energi_kkal": null,
+      "protein_g": null,
+      "lemak_g": null
+    },
+    "bahan_awal": [],
+    "alergen_awal": [],
+    "changes": {
+      "waktu_makan": "Selingan pagi",
+      "deskripsi": "DRAFT Rujukan T-40-46. Program Dapur Cinta: tinjau kesesuaian penggunaan umum. Alergen belum lengkap. Hanya indeks menu; resep belum tersedia. Jadwal sumber usia 12–24 bulan; dibatasi sampai 23 bulan untuk batch ini. Belum ditranskripsi resep. | PELENGKAPAN 19.21: Waktu makan diambil dari jadwal program pada sumber, bukan aturan wajib. Rujukan tambahan: https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=40"
+    },
+    "tambah_bahan": [],
+    "tambah_alergen": []
+  },
+  {
+    "ref": "T-40-47",
+    "kategori": "1_3_TAHUN",
+    "before": {
+      "nama": "Puding Jelita",
+      "jenis_menu": "selingan",
+      "usia_min_bulan": 12,
+      "usia_max_bulan": 23,
+      "tekstur": "keluarga",
+      "deskripsi": "DRAFT Rujukan T-40-47. Program Dapur Cinta: tinjau kesesuaian penggunaan umum. Alergen belum lengkap. Hanya indeks menu; resep belum tersedia. Jadwal sumber usia 12–24 bulan; dibatasi sampai 23 bulan untuk batch ini. Belum ditranskripsi resep.",
+      "cara_membuat": null,
+      "sumber_gizi": "Dinkes/PPKB Trenggalek - Dapur Cinta hlm. 19 | https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=40",
+      "aktif": 0,
+      "terverifikasi": 0,
+      "foto_path": null,
+      "durasi_menit": null,
+      "waktu_makan": null,
+      "porsi_gram": null,
+      "karbohidrat_g": null,
+      "serat_g": null,
+      "diverifikasi_pada": null,
+      "diverifikasi_oleh": null,
+      "catatan_verifikasi": null,
+      "energi_kkal": null,
+      "protein_g": null,
+      "lemak_g": null
+    },
+    "bahan_awal": [],
+    "alergen_awal": [],
+    "changes": {
+      "waktu_makan": "Selingan pagi",
+      "deskripsi": "DRAFT Rujukan T-40-47. Program Dapur Cinta: tinjau kesesuaian penggunaan umum. Alergen belum lengkap. Hanya indeks menu; resep belum tersedia. Jadwal sumber usia 12–24 bulan; dibatasi sampai 23 bulan untuk batch ini. Belum ditranskripsi resep. | PELENGKAPAN 19.21: Waktu makan diambil dari jadwal program pada sumber, bukan aturan wajib. Rujukan tambahan: https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=40"
+    },
+    "tambah_bahan": [],
+    "tambah_alergen": []
+  },
+  {
+    "ref": "T-40-48",
+    "kategori": "1_3_TAHUN",
+    "before": {
+      "nama": "Pancake Pisang",
+      "jenis_menu": "selingan",
+      "usia_min_bulan": 12,
+      "usia_max_bulan": 23,
+      "tekstur": "keluarga",
+      "deskripsi": "DRAFT Rujukan T-40-48. Program Dapur Cinta: tinjau kesesuaian penggunaan umum. Alergen belum lengkap. Hanya indeks menu; resep belum tersedia. Jadwal sumber usia 12–24 bulan; dibatasi sampai 23 bulan untuk batch ini. Belum ditranskripsi resep.",
+      "cara_membuat": null,
+      "sumber_gizi": "Dinkes/PPKB Trenggalek - Dapur Cinta hlm. 19 | https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=40",
+      "aktif": 0,
+      "terverifikasi": 0,
+      "foto_path": null,
+      "durasi_menit": null,
+      "waktu_makan": null,
+      "porsi_gram": null,
+      "karbohidrat_g": null,
+      "serat_g": null,
+      "diverifikasi_pada": null,
+      "diverifikasi_oleh": null,
+      "catatan_verifikasi": null,
+      "energi_kkal": null,
+      "protein_g": null,
+      "lemak_g": null
+    },
+    "bahan_awal": [],
+    "alergen_awal": [],
+    "changes": {
+      "waktu_makan": "Selingan siang",
+      "deskripsi": "DRAFT Rujukan T-40-48. Program Dapur Cinta: tinjau kesesuaian penggunaan umum. Alergen belum lengkap. Hanya indeks menu; resep belum tersedia. Jadwal sumber usia 12–24 bulan; dibatasi sampai 23 bulan untuk batch ini. Belum ditranskripsi resep. | PELENGKAPAN 19.21: Waktu makan diambil dari jadwal program pada sumber, bukan aturan wajib. Rujukan tambahan: https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=40"
+    },
+    "tambah_bahan": [],
+    "tambah_alergen": []
+  },
+  {
+    "ref": "T-40-49",
+    "kategori": "1_3_TAHUN",
+    "before": {
+      "nama": "Kolak Ubi Jalar",
+      "jenis_menu": "selingan",
+      "usia_min_bulan": 12,
+      "usia_max_bulan": 23,
+      "tekstur": "keluarga",
+      "deskripsi": "DRAFT Rujukan T-40-49. Program Dapur Cinta: tinjau kesesuaian penggunaan umum. Alergen belum lengkap. Hanya indeks menu; resep belum tersedia. Jadwal sumber usia 12–24 bulan; dibatasi sampai 23 bulan untuk batch ini. Belum ditranskripsi resep.",
+      "cara_membuat": null,
+      "sumber_gizi": "Dinkes/PPKB Trenggalek - Dapur Cinta hlm. 19 | https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=40",
+      "aktif": 0,
+      "terverifikasi": 0,
+      "foto_path": null,
+      "durasi_menit": null,
+      "waktu_makan": null,
+      "porsi_gram": null,
+      "karbohidrat_g": null,
+      "serat_g": null,
+      "diverifikasi_pada": null,
+      "diverifikasi_oleh": null,
+      "catatan_verifikasi": null,
+      "energi_kkal": null,
+      "protein_g": null,
+      "lemak_g": null
+    },
+    "bahan_awal": [],
+    "alergen_awal": [],
+    "changes": {
+      "waktu_makan": "Selingan siang",
+      "deskripsi": "DRAFT Rujukan T-40-49. Program Dapur Cinta: tinjau kesesuaian penggunaan umum. Alergen belum lengkap. Hanya indeks menu; resep belum tersedia. Jadwal sumber usia 12–24 bulan; dibatasi sampai 23 bulan untuk batch ini. Belum ditranskripsi resep. | PELENGKAPAN 19.21: Waktu makan diambil dari jadwal program pada sumber, bukan aturan wajib. Rujukan tambahan: https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=40"
+    },
+    "tambah_bahan": [],
+    "tambah_alergen": []
+  },
+  {
+    "ref": "T-40-50",
+    "kategori": "1_3_TAHUN",
+    "before": {
+      "nama": "Tahu Bantal",
+      "jenis_menu": "selingan",
+      "usia_min_bulan": 12,
+      "usia_max_bulan": 23,
+      "tekstur": "keluarga",
+      "deskripsi": "DRAFT Rujukan T-40-50. Program Dapur Cinta: tinjau kesesuaian penggunaan umum. Alergen belum lengkap. Hanya indeks menu; resep belum tersedia. Jadwal sumber usia 12–24 bulan; dibatasi sampai 23 bulan untuk batch ini. Belum ditranskripsi resep.",
+      "cara_membuat": null,
+      "sumber_gizi": "Dinkes/PPKB Trenggalek - Dapur Cinta hlm. 19 | https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=40",
+      "aktif": 0,
+      "terverifikasi": 0,
+      "foto_path": null,
+      "durasi_menit": null,
+      "waktu_makan": null,
+      "porsi_gram": null,
+      "karbohidrat_g": null,
+      "serat_g": null,
+      "diverifikasi_pada": null,
+      "diverifikasi_oleh": null,
+      "catatan_verifikasi": null,
+      "energi_kkal": null,
+      "protein_g": null,
+      "lemak_g": null
+    },
+    "bahan_awal": [],
+    "alergen_awal": [],
+    "changes": {
+      "waktu_makan": "Selingan pagi",
+      "deskripsi": "DRAFT Rujukan T-40-50. Program Dapur Cinta: tinjau kesesuaian penggunaan umum. Alergen belum lengkap. Hanya indeks menu; resep belum tersedia. Jadwal sumber usia 12–24 bulan; dibatasi sampai 23 bulan untuk batch ini. Belum ditranskripsi resep. | PELENGKAPAN 19.21: Waktu makan diambil dari jadwal program pada sumber, bukan aturan wajib. Rujukan tambahan: https://dinkes-ppkb.trenggalekkab.go.id/unduh/unduhan/Q0uESwVrrStvUbTsZSnwv6k3LRH7bToyWRqNjRAp.pdf#page=40"
+    },
+    "tambah_bahan": [],
+    "tambah_alergen": []
+  }
+]
