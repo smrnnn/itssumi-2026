@@ -1,5 +1,4 @@
-import json
-from datetime import datetime, timezone, timedelta
+from datetime import date, datetime, timezone, timedelta
 
 from fastapi import (
     APIRouter,
@@ -11,14 +10,10 @@ from fastapi import (
 from sqlalchemy import text
 
 from app.database import engine
-
-from app.routers.auth import (
-    AuthContext,
-    get_current_user,
-)
-
+from app.routers.auth import AuthContext, get_current_user
 from app.routers.profile import lock_current_account
 from app.routers.children import find_child
+from app.services.nutrition import calculate_age
 
 from app.schemas.growth import (
     GrowthCreate,
@@ -36,8 +31,7 @@ router = APIRouter(
 COLUMNS = """
     id, child_id, tanggal_pengukuran,
     berat_badan, tinggi_badan,
-    posisi_pengukuran, kondisi_anak,
-    catatan_bunda, tempat_pengukuran
+    posisi_pengukuran, tempat_pengukuran
 """
 
 WRITABLE_FIELDS = (
@@ -45,18 +39,11 @@ WRITABLE_FIELDS = (
     "berat_badan",
     "tinggi_badan",
     "posisi_pengukuran",
-    "kondisi_anak",
-    "catatan_bunda",
     "tempat_pengukuran",
 )
 
 
-# ==========================================
-# VALIDASI TANGGAL PENGUKURAN
-# ==========================================
-
 def validate_measurement_date(measured, birth):
-
     today = datetime.now(
         timezone(timedelta(hours=7))
     ).date()
@@ -86,29 +73,21 @@ def validate_measurement_date(measured, birth):
         )
 
 
-def serialize_record(row):
+def default_position_for_age(age_months: int) -> str:
+    return "terlentang" if age_months < 24 else "berdiri"
 
-    values = dict(row)
 
-    raw_conditions = values["kondisi_anak"]
-
-    values["kondisi_anak"] = (
-        json.loads(raw_conditions) or []
-        if raw_conditions else []
-    )
-
-    return GrowthResponse(**values)
+def serialize_record(row) -> GrowthResponse:
+    return GrowthResponse(**dict(row))
 
 
 def find_record(connection, child_id, record_id, lock=False):
-
     query = f"""
         SELECT {COLUMNS}
         FROM riwayat_pertumbuhan
         WHERE id = :record_id
           AND child_id = :child_id
     """
-
     if lock:
         query += " FOR UPDATE"
 
@@ -129,79 +108,67 @@ def find_record(connection, child_id, record_id, lock=False):
     return serialize_record(row)
 
 
-def prepare_values(data):
-
-    values = data.model_dump(exclude_unset=True)
-
-    if "kondisi_anak" in values:
-        values["kondisi_anak"] = json.dumps(
-            values["kondisi_anak"] or [],
-            ensure_ascii=False,
-        )
-
-    return values
-
-
-# ==========================================
-# DAFTAR RIWAYAT PERTUMBUHAN
-# ==========================================
-
 @router.get("", response_model=list[GrowthResponse])
 def list_growth(
     child_id: int,
+    month: int | None = Query(default=None, ge=1, le=12),
+    year: int | None = Query(default=None, ge=2000, le=2100),
+    from_date: date | None = Query(default=None, alias="from"),
+    to_date: date | None = Query(default=None, alias="to"),
     limit: int = Query(default=100, ge=1, le=200),
     offset: int = Query(default=0, ge=0),
     context: AuthContext = Depends(get_current_user),
 ):
-
     with engine.connect() as connection:
+        find_child(connection, child_id, context.user.id)
 
-        find_child(
-            connection, child_id, context.user.id
-        )
+        query = f"""
+            SELECT {COLUMNS}
+            FROM riwayat_pertumbuhan
+            WHERE child_id = :child_id
+        """
+        params = {
+            "child_id": child_id,
+            "limit": limit,
+            "offset": offset,
+        }
 
-        rows = connection.execute(
-            text(f"""
-                SELECT {COLUMNS}
-                FROM riwayat_pertumbuhan
-                WHERE child_id = :child_id
-                ORDER BY tanggal_pengukuran DESC, id DESC
-                LIMIT :limit OFFSET :offset
-            """),
-            {
-                "child_id": child_id,
-                "limit": limit,
-                "offset": offset,
-            },
-        ).mappings().all()
+        if month is not None:
+            query += " AND MONTH(tanggal_pengukuran) = :month"
+            params["month"] = month
 
+        if year is not None:
+            query += " AND YEAR(tanggal_pengukuran) = :year"
+            params["year"] = year
+
+        if from_date is not None:
+            query += " AND tanggal_pengukuran >= :from_date"
+            params["from_date"] = from_date
+
+        if to_date is not None:
+            query += " AND tanggal_pengukuran <= :to_date"
+            params["to_date"] = to_date
+
+        query += """
+            ORDER BY tanggal_pengukuran DESC, id DESC
+            LIMIT :limit OFFSET :offset
+        """
+
+        rows = connection.execute(text(query), params).mappings().all()
         return [serialize_record(row) for row in rows]
 
 
-# ==========================================
-# TAMBAH PENGUKURAN
-# ==========================================
-
-@router.post(
-    "",
-    response_model=GrowthResponse,
-    status_code=201,
-)
+@router.post("", response_model=GrowthResponse, status_code=201)
 def create_growth(
     child_id: int,
     data: GrowthCreate,
     context: AuthContext = Depends(get_current_user),
 ):
-
     with engine.begin() as connection:
-
         lock_current_account(connection, context)
 
         child = find_child(
-            connection,
-            child_id,
-            context.user.id,
-            lock=True,
+            connection, child_id, context.user.id, lock=True
         )
 
         validate_measurement_date(
@@ -209,11 +176,13 @@ def create_growth(
             child.tanggal_lahir,
         )
 
-        values = data.model_dump()
-
-        values["kondisi_anak"] = json.dumps(
-            data.kondisi_anak,
-            ensure_ascii=False,
+        _, age_months = calculate_age(
+            child.tanggal_lahir,
+            data.tanggal_pengukuran,
+        )
+        position = (
+            data.posisi_pengukuran
+            or default_position_for_age(age_months)
         )
 
         result = connection.execute(
@@ -221,34 +190,30 @@ def create_growth(
                 INSERT INTO riwayat_pertumbuhan (
                     child_id, tanggal_pengukuran,
                     berat_badan, tinggi_badan,
-                    posisi_pengukuran, kondisi_anak,
-                    catatan_bunda, tempat_pengukuran,
+                    posisi_pengukuran, tempat_pengukuran,
                     created_at, updated_at
                 )
                 VALUES (
                     :child_id, :tanggal_pengukuran,
                     :berat_badan, :tinggi_badan,
-                    :posisi_pengukuran, :kondisi_anak,
-                    :catatan_bunda, :tempat_pengukuran,
+                    :posisi_pengukuran, :tempat_pengukuran,
                     NOW(), NOW()
                 )
             """),
             {
                 "child_id": child_id,
-                **values,
+                "tanggal_pengukuran": data.tanggal_pengukuran,
+                "berat_badan": data.berat_badan,
+                "tinggi_badan": data.tinggi_badan,
+                "posisi_pengukuran": position,
+                "tempat_pengukuran": data.tempat_pengukuran,
             },
         )
 
         return find_record(
-            connection,
-            child_id,
-            int(result.lastrowid),
+            connection, child_id, int(result.lastrowid)
         )
 
-
-# ==========================================
-# DETAIL PENGUKURAN
-# ==========================================
 
 @router.get("/{record_id}", response_model=GrowthResponse)
 def get_growth(
@@ -256,21 +221,10 @@ def get_growth(
     record_id: int,
     context: AuthContext = Depends(get_current_user),
 ):
-
     with engine.connect() as connection:
+        find_child(connection, child_id, context.user.id)
+        return find_record(connection, child_id, record_id)
 
-        find_child(
-            connection, child_id, context.user.id
-        )
-
-        return find_record(
-            connection, child_id, record_id
-        )
-
-
-# ==========================================
-# KOREKSI PENGUKURAN
-# ==========================================
 
 @router.patch("/{record_id}", response_model=GrowthResponse)
 def update_growth(
@@ -279,39 +233,29 @@ def update_growth(
     data: GrowthUpdate,
     context: AuthContext = Depends(get_current_user),
 ):
-
     with engine.begin() as connection:
-
         lock_current_account(connection, context)
 
         child = find_child(
-            connection,
-            child_id,
-            context.user.id,
-            lock=True,
+            connection, child_id, context.user.id, lock=True
         )
 
         record = find_record(
-            connection,
-            child_id,
-            record_id,
-            lock=True,
+            connection, child_id, record_id, lock=True
         )
 
         validate_measurement_date(
-            data.tanggal_pengukuran
-            or record.tanggal_pengukuran,
+            data.tanggal_pengukuran or record.tanggal_pengukuran,
             child.tanggal_lahir,
         )
 
-        values = prepare_values(data)
+        values = data.model_dump(exclude_unset=True)
 
         fields = [
             f"{key} = :{key}"
             for key in WRITABLE_FIELDS
             if key in values
         ]
-
         fields.append("updated_at = NOW()")
 
         connection.execute(
@@ -328,6 +272,4 @@ def update_growth(
             },
         )
 
-        return find_record(
-            connection, child_id, record_id
-        )
+        return find_record(connection, child_id, record_id)

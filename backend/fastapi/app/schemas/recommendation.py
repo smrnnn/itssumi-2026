@@ -4,13 +4,10 @@ from pydantic import BaseModel, Field, StrictBool, ConfigDict
 
 
 class RecommendationRequest(BaseModel):
-
     model_config = ConfigDict(extra="forbid")
 
     allergy_confirmed: StrictBool
     other_known_allergy: StrictBool
-    clinical_concern: StrictBool
-    feeding_ready: StrictBool
 
     alergen_ids: list[
         Annotated[int, Field(strict=True, gt=0)]
@@ -18,7 +15,6 @@ class RecommendationRequest(BaseModel):
 
 
 class RecommendationItem(BaseModel):
-
     id: int
     nama: str
     jenis_menu: Literal["utama", "selingan"]
@@ -40,7 +36,6 @@ class RecommendationItem(BaseModel):
 
 
 class RecommendationResponse(BaseModel):
-
     child_id: int
     usia_bulan: int
     status: str
