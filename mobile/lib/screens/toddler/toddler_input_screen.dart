@@ -63,10 +63,6 @@ class _ToddlerInputScreenState extends State<ToddlerInputScreen> {
     _loadData();
   }
 
-  // ==========================================
-  // MEMUAT DATA DARI FASTAPI
-  // ==========================================
-
   Future<void> _loadData() async {
     setState(() {
       _loading = true;
@@ -91,7 +87,7 @@ class _ToddlerInputScreenState extends State<ToddlerInputScreen> {
 
       if (allergens.isEmpty ||
           allergens.any(
-            (item) => item['id'] is! int || item['nama'] is! String,
+                (item) => item['id'] is! int || item['nama'] is! String,
           )) {
         throw const ApiException('Referensi alergen belum tersedia.');
       }
@@ -158,10 +154,6 @@ class _ToddlerInputScreenState extends State<ToddlerInputScreen> {
     super.dispose();
   }
 
-  // ==========================================
-  // TANGGAL LAHIR
-  // ==========================================
-
   Future<void> _pickBirthDate() async {
     final today = DateUtils.dateOnly(DateTime.now());
 
@@ -186,10 +178,6 @@ class _ToddlerInputScreenState extends State<ToddlerInputScreen> {
     });
   }
 
-  // ==========================================
-  // TANGGAL PENGUKURAN
-  // ==========================================
-
   Future<void> _pickMeasurementDate() async {
     final today = DateUtils.dateOnly(DateTime.now());
 
@@ -205,14 +193,9 @@ class _ToddlerInputScreenState extends State<ToddlerInputScreen> {
 
     setState(() {
       _measurementDate = selected;
-
       _measurementController.text = formatGrowthDate(selected);
     });
   }
-
-  // ==========================================
-  // PILIH ALERGEN
-  // ==========================================
 
   void _toggleAllergen(int id, bool selected) {
     setState(() {
@@ -248,10 +231,6 @@ class _ToddlerInputScreenState extends State<ToddlerInputScreen> {
         child['jenis_kelamin'] == gender;
   }
 
-  // ==========================================
-  // SIMPAN DATA KE DATABASE
-  // ==========================================
-
   Future<void> _handleSave() async {
     if (_saving || _loading || _alreadyCompleted) {
       return;
@@ -262,11 +241,8 @@ class _ToddlerInputScreenState extends State<ToddlerInputScreen> {
     }
 
     final birthDate = _birthDate;
-
     final weight = parseGrowthNumber(_weightController.text);
-
     final height = parseGrowthNumber(_heightController.text);
-
     final position = _selectedPosition;
 
     if (birthDate == null || weight == null || height == null) {
@@ -274,7 +250,6 @@ class _ToddlerInputScreenState extends State<ToddlerInputScreen> {
     }
 
     final today = DateUtils.dateOnly(DateTime.now());
-
     final age = _ageMonths(birthDate, today);
 
     if (age < 0 || age > 59) {
@@ -289,11 +264,6 @@ class _ToddlerInputScreenState extends State<ToddlerInputScreen> {
         measurementAge < 0 ||
         measurementAge > 59) {
       _message('Tanggal pengukuran tidak valid.');
-      return;
-    }
-
-    if (position == null) {
-      _message('Pilih posisi pengukuran terlebih dahulu.');
       return;
     }
 
@@ -319,7 +289,6 @@ class _ToddlerInputScreenState extends State<ToddlerInputScreen> {
     try {
       await _checkSession();
 
-      // Periksa profil sebelum membuat data baru.
       var child = await childApi.getChild();
 
       if (!mounted) return;
@@ -337,8 +306,6 @@ class _ToddlerInputScreenState extends State<ToddlerInputScreen> {
           gender: _selectedGender,
         );
       } else {
-        // Hanya melanjutkan profil yang sudah dimuat
-        // atau kemungkinan hasil penyimpanan sebelumnya.
         if (_childId == null && !_creationAttempted) {
           throw const ApiException(
             'Profil anak sudah tersedia. Kembali dan muat ulang.',
@@ -363,21 +330,17 @@ class _ToddlerInputScreenState extends State<ToddlerInputScreen> {
 
       await _checkSession();
 
-      // Jangan membuat pengukuran awal kedua.
       final records = await growthApi.getRecords(childId);
 
       if (!mounted) return;
 
       if (records.isNotEmpty) {
         _message('Profil sudah memiliki catatan pengukuran.');
-
         setState(() => _saving = false);
-
         Navigator.pop(context, true);
         return;
       }
 
-      // Simpan alergen yang tercatat pada referensi.
       await childApi.saveChildAllergies(
         childId: childId,
         allergenIds: _selectedAllergens.toList(),
@@ -387,21 +350,17 @@ class _ToddlerInputScreenState extends State<ToddlerInputScreen> {
 
       if (!mounted) return;
 
-      // Periksa kembali jika ada pengukuran yang baru masuk.
       final latestRecords = await growthApi.getRecords(childId);
 
       if (!mounted) return;
 
       if (latestRecords.isNotEmpty) {
         _message('Catatan pertumbuhan sudah tersedia.');
-
         setState(() => _saving = false);
-
         Navigator.pop(context, true);
         return;
       }
 
-      // Simpan pengukuran awal.
       await growthApi.createRecord(
         childId: childId,
         measurementDate: _measurementDate,
@@ -424,7 +383,7 @@ class _ToddlerInputScreenState extends State<ToddlerInputScreen> {
     } catch (_) {
       _message(
         'Data belum berhasil disimpan sepenuhnya. '
-        'Silakan coba kembali.',
+            'Silakan coba kembali.',
       );
     } finally {
       if (mounted) {
@@ -432,10 +391,6 @@ class _ToddlerInputScreenState extends State<ToddlerInputScreen> {
       }
     }
   }
-
-  // ==========================================
-  // FORM IDENTITAS ANAK
-  // ==========================================
 
   Widget _buildIdentity() {
     return GrowthFormCard(
@@ -471,7 +426,8 @@ class _ToddlerInputScreenState extends State<ToddlerInputScreen> {
           readOnly: true,
           icon: Icons.calendar_month_outlined,
           onTap: _childId == null ? _pickBirthDate : null,
-          validator: (_) => _birthDate == null ? 'Pilih tanggal lahir' : null,
+          validator: (_) =>
+          _birthDate == null ? 'Pilih tanggal lahir' : null,
         ),
 
         const SizedBox(height: 8),
@@ -495,32 +451,28 @@ class _ToddlerInputScreenState extends State<ToddlerInputScreen> {
           children: ['Laki-laki', 'Perempuan']
               .map(
                 (gender) => ChoiceChip(
-                  label: Text(gender),
-                  avatar: Icon(
-                    gender == 'Laki-laki' ? Icons.male : Icons.female,
-                    size: 19,
-                  ),
-                  selected: _selectedGender == gender,
-                  selectedColor: AppTheme.primaryFixed,
-                  backgroundColor: Colors.white,
-                  onSelected: _childId != null
-                      ? null
-                      : (_) {
-                          setState(() {
-                            _selectedGender = gender;
-                          });
-                        },
-                ),
-              )
+              label: Text(gender),
+              avatar: Icon(
+                gender == 'Laki-laki' ? Icons.male : Icons.female,
+                size: 19,
+              ),
+              selected: _selectedGender == gender,
+              selectedColor: AppTheme.primaryFixed,
+              backgroundColor: Colors.white,
+              onSelected: _childId != null
+                  ? null
+                  : (_) {
+                setState(() {
+                  _selectedGender = gender;
+                });
+              },
+            ),
+          )
               .toList(),
         ),
       ],
     );
   }
-
-  // ==========================================
-  // FORM PENGUKURAN
-  // ==========================================
 
   Widget _buildMeasurement() {
     return GrowthFormCard(
@@ -559,7 +511,7 @@ class _ToddlerInputScreenState extends State<ToddlerInputScreen> {
 
         const SizedBox(height: 16),
 
-        Text('Posisi pengukuran *', style: AppTheme.labelLg),
+        Text('Posisi pengukuran (opsional)', style: AppTheme.labelLg),
 
         const SizedBox(height: 8),
 
@@ -571,41 +523,39 @@ class _ToddlerInputScreenState extends State<ToddlerInputScreen> {
               label: const Text('Terlentang'),
               selected: _selectedPosition == 'terlentang',
               selectedColor: AppTheme.primaryFixed,
-              onSelected: (_) =>
-                  setState(() => _selectedPosition = 'terlentang'),
+              backgroundColor: Colors.white,
+              onSelected: (selected) => setState(
+                    () => _selectedPosition =
+                selected ? 'terlentang' : null,
+              ),
             ),
             ChoiceChip(
               label: const Text('Berdiri'),
               selected: _selectedPosition == 'berdiri',
               selectedColor: AppTheme.primaryFixed,
-              onSelected: (_) => setState(() => _selectedPosition = 'berdiri'),
+              backgroundColor: Colors.white,
+              onSelected: (selected) => setState(
+                    () => _selectedPosition = selected ? 'berdiri' : null,
+              ),
             ),
           ],
         ),
 
-        const SizedBox(height: 10),
+        const SizedBox(height: 8),
 
         Text(
-          'Pilih posisi saat pengukuran benar-benar dilakukan.',
+          'Otomatis mengikuti usia jika tidak dipilih.',
           style: AppTheme.bodySm,
         ),
       ],
     );
   }
 
-  // ==========================================
-  // FORM ALERGI DARI DATABASE
-  // ==========================================
-
   Widget _buildAllergies() {
     return GrowthFormCard(
       title: 'Riwayat alergi makanan',
       icon: Icons.health_and_safety_outlined,
       children: [
-        Text('Pilih alergi anak yang diketahui.', style: AppTheme.bodySm),
-
-        const SizedBox(height: 12),
-
         Wrap(
           spacing: 8,
           runSpacing: 6,
@@ -629,6 +579,7 @@ class _ToddlerInputScreenState extends State<ToddlerInputScreen> {
               label: const Text('Tidak ada alergi yang diketahui'),
               selected: _noKnownAllergies,
               selectedColor: AppTheme.primaryFixed,
+              backgroundColor: Colors.white,
               onSelected: (selected) {
                 setState(() {
                   _noKnownAllergies = selected;
@@ -645,6 +596,7 @@ class _ToddlerInputScreenState extends State<ToddlerInputScreen> {
               label: const Text('Alergi lain / belum diketahui'),
               selected: _uncertainAllergies,
               selectedColor: AppTheme.primaryFixed,
+              backgroundColor: Colors.white,
               onSelected: (selected) {
                 setState(() {
                   _uncertainAllergies = selected;
@@ -663,8 +615,8 @@ class _ToddlerInputScreenState extends State<ToddlerInputScreen> {
         if (_uncertainAllergies)
           Text(
             'Alergi di luar daftar belum dapat disimpan. '
-            'Jangan menganggap rekomendasi makanan aman '
-            'sebelum seluruh alergi diperiksa.',
+                'Jangan menganggap rekomendasi makanan aman '
+                'sebelum seluruh alergi diperiksa.',
             style: AppTheme.bodySm.copyWith(color: AppTheme.error),
           ),
 
@@ -672,16 +624,12 @@ class _ToddlerInputScreenState extends State<ToddlerInputScreen> {
 
         Text(
           'Daftar kosong berarti belum ada alergen tercatat, '
-          'bukan jaminan anak bebas alergi.',
+              'bukan jaminan anak bebas alergi.',
           style: AppTheme.bodySm,
         ),
       ],
     );
   }
-
-  // ==========================================
-  // TAMPILAN FORM
-  // ==========================================
 
   Widget _buildForm() {
     return Form(
@@ -698,8 +646,7 @@ class _ToddlerInputScreenState extends State<ToddlerInputScreen> {
               const SizedBox(height: 6),
 
               Text(
-                'Data ini membantu mencatat pertumbuhan '
-                'dan menyesuaikan pilihan menu anak.',
+                'Dipakai untuk mencatat pertumbuhan dan memilih menu.',
                 style: AppTheme.bodySm,
               ),
 
@@ -824,11 +771,11 @@ class _ToddlerInputScreenState extends State<ToddlerInputScreen> {
         bottomNavigationBar: _loading || _loadFailed || _alreadyCompleted
             ? null
             : GrowthFormActions(
-                saving: _saving,
-                label: 'Simpan & lanjutkan',
-                onSave: _handleSave,
-                onCancel: () => Navigator.pop(context),
-              ),
+          saving: _saving,
+          label: 'Simpan & lanjutkan',
+          onSave: _handleSave,
+          onCancel: () => Navigator.pop(context),
+        ),
       ),
     );
   }

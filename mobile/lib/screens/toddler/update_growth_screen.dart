@@ -22,16 +22,17 @@ class _UpdateGrowthScreenState extends State<UpdateGrowthScreen> {
   final _dateController = TextEditingController();
   final _weightController = TextEditingController();
   final _heightController = TextEditingController();
-  final _notesController = TextEditingController();
-  final _selectedConditions = <String>{};
+
   String? _selectedFacility;
   DateTime? _measurementDate;
   ChildProfile? _existingProfile;
+
   bool _loading = true;
   bool _saving = false;
   bool _loadFailed = false;
   bool _uncertainSave = false;
   bool _sessionExpired = false;
+
   int? _userId;
   String? _userEmail;
   String? _selectedPosition;
@@ -62,10 +63,12 @@ class _UpdateGrowthScreenState extends State<UpdateGrowthScreen> {
           statusCode: 401,
         );
       }
+
       final growthApi = await GrowthApiService.open();
       if (await _auth.getToken() != token) {
         throw const ApiException('Sesi pengguna berubah.');
       }
+
       final profile = await ChildService().getRemoteChildData();
       if (await _auth.getToken() != token) {
         throw const ApiException('Sesi pengguna berubah.');
@@ -100,7 +103,6 @@ class _UpdateGrowthScreenState extends State<UpdateGrowthScreen> {
     _dateController.dispose();
     _weightController.dispose();
     _heightController.dispose();
-    _notesController.dispose();
     super.dispose();
   }
 
@@ -110,6 +112,7 @@ class _UpdateGrowthScreenState extends State<UpdateGrowthScreen> {
     final firstDate = birthDate != null && !birthDate.isAfter(today)
         ? birthDate
         : DateTime(2020);
+
     final picked = await showDatePicker(
       context: context,
       initialDate: _measurementDate ?? today,
@@ -147,6 +150,7 @@ class _UpdateGrowthScreenState extends State<UpdateGrowthScreen> {
         _message('Sesi akun berubah. Buka ulang halaman.');
         return;
       }
+
       final token = await showDialog<String>(
         context: context,
         barrierDismissible: false,
@@ -191,6 +195,7 @@ class _UpdateGrowthScreenState extends State<UpdateGrowthScreen> {
       await _renewSession();
       return;
     }
+
     final profile = _existingProfile;
     final childId = profile?.id;
     final growthApi = _growthApi;
@@ -199,17 +204,6 @@ class _UpdateGrowthScreenState extends State<UpdateGrowthScreen> {
       return;
     }
     if (!(_formKey.currentState?.validate() ?? false)) return;
-
-    final facility = _selectedFacility;
-    final position = _selectedPosition;
-    if (facility == null) {
-      _message('Pilih tempat pengukuran terlebih dahulu.');
-      return;
-    }
-    if (position == null) {
-      _message('Pilih posisi pengukuran terlebih dahulu.');
-      return;
-    }
 
     final date = _measurementDate;
     final weight = parseGrowthNumber(_weightController.text);
@@ -224,16 +218,11 @@ class _UpdateGrowthScreenState extends State<UpdateGrowthScreen> {
     }
     final months =
         (date.year - birthDate.year) * 12 +
-        date.month -
-        birthDate.month -
-        (date.day < birthDate.day ? 1 : 0);
+            date.month -
+            birthDate.month -
+            (date.day < birthDate.day ? 1 : 0);
     if (months < 0 || months > 59) {
       _message('Usia saat pengukuran harus 0–59 bulan.');
-      return;
-    }
-    final note = _notesController.text.trim();
-    if (note.length > 2000) {
-      _message('Catatan maksimal 2000 karakter.');
       return;
     }
 
@@ -260,10 +249,8 @@ class _UpdateGrowthScreenState extends State<UpdateGrowthScreen> {
         measurementDate: date,
         weight: weight,
         height: height,
-        position: position,
-        conditions: _selectedConditions.toList(),
-        note: note,
-        facility: facility,
+        position: _selectedPosition,
+        facility: _selectedFacility,
       );
 
       if (!mounted) return;
@@ -272,11 +259,8 @@ class _UpdateGrowthScreenState extends State<UpdateGrowthScreen> {
       Navigator.pop(context, true);
     } on ApiException catch (error) {
       if (!mounted) return;
-      // Jika hasil POST tidak pasti, jangan kirim ulang secara buta.
       final code = error.statusCode;
       if (requestStarted && code == 401 && error.fromServer) {
-        // FastAPI menolak autentikasi sebelum menyimpan catatan.
-        // Jangan hapus isian atau kirim ulang secara otomatis.
         setState(() => _sessionExpired = true);
         _message('Sesi berakhir. Masuk kembali untuk menyimpan isian.');
       } else if (requestStarted &&
@@ -337,23 +321,6 @@ class _UpdateGrowthScreenState extends State<UpdateGrowthScreen> {
                   'Pengukuran terakhir: ${child.lastUpdated}',
                   style: AppTheme.bodySm,
                 ),
-                const SizedBox(height: 8),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 9,
-                    vertical: 5,
-                  ),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFFFF9DB),
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: Text(
-                    'Status gizi belum dinilai',
-                    style: AppTheme.labelMd.copyWith(
-                      color: const Color(0xFF745A15),
-                    ),
-                  ),
-                ),
               ],
             ),
           ),
@@ -373,11 +340,6 @@ class _UpdateGrowthScreenState extends State<UpdateGrowthScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text('Catat tumbuh kembang', style: AppTheme.headlineLgMobile),
-              const SizedBox(height: 5),
-              Text(
-                'Pemeriksaan rutin Posyandu & klinik',
-                style: AppTheme.bodySm,
-              ),
               const SizedBox(height: 16),
               _buildProfile(child),
               const SizedBox(height: 16),
@@ -387,7 +349,7 @@ class _UpdateGrowthScreenState extends State<UpdateGrowthScreen> {
                     padding: EdgeInsets.all(12),
                     child: Text(
                       'Sesi tidak berlaku. Isian belum dikirim ulang. '
-                      'Masuk kembali menggunakan akun yang sama.',
+                          'Masuk kembali menggunakan akun yang sama.',
                     ),
                   ),
                 ),
@@ -410,7 +372,7 @@ class _UpdateGrowthScreenState extends State<UpdateGrowthScreen> {
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    'Tempat pengukuran / fasilitas *',
+                    'Tempat pengukuran (opsional)',
                     style: AppTheme.labelLg,
                   ),
                   const SizedBox(height: 8),
@@ -418,32 +380,28 @@ class _UpdateGrowthScreenState extends State<UpdateGrowthScreen> {
                     spacing: 8,
                     runSpacing: 6,
                     children:
-                        ['Posyandu Melati', 'Puskesmas', 'Rumah', 'Dokter Anak']
-                            .map(
-                              (facility) => ChoiceChip(
-                                label: Text(facility),
-                                selected: _selectedFacility == facility,
-                                selectedColor: AppTheme.primaryFixed,
-                                backgroundColor: Colors.white,
-                                onSelected: (_) => setState(
-                                  () => _selectedFacility = facility,
-                                ),
-                              ),
-                            )
-                            .toList(),
+                    ['Posyandu', 'Puskesmas', 'Rumah', 'Dokter Anak']
+                        .map(
+                          (facility) => ChoiceChip(
+                        label: Text(facility),
+                        selected: _selectedFacility == facility,
+                        selectedColor: AppTheme.primaryFixed,
+                        backgroundColor: Colors.white,
+                        onSelected: (selected) => setState(
+                              () => _selectedFacility =
+                          selected ? facility : null,
+                        ),
+                      ),
+                    )
+                        .toList(),
                   ),
                 ],
               ),
               const SizedBox(height: 16),
               GrowthFormCard(
-                title: 'Antropometri balita',
+                title: 'Hasil pengukuran',
                 icon: Icons.straighten,
                 children: [
-                  Text(
-                    'Isi hasil pengukuran fisik pada tanggal yang dipilih.',
-                    style: AppTheme.bodySm,
-                  ),
-                  const SizedBox(height: 12),
                   GrowthFormPair(
                     first: GrowthFormField(
                       label: 'Berat badan *',
@@ -463,7 +421,8 @@ class _UpdateGrowthScreenState extends State<UpdateGrowthScreen> {
                     ),
                   ),
                   const SizedBox(height: 16),
-                  Text('Posisi pengukuran *', style: AppTheme.labelLg),
+                  Text('Posisi pengukuran (opsional)',
+                      style: AppTheme.labelLg),
                   const SizedBox(height: 8),
                   Wrap(
                     spacing: 8,
@@ -473,70 +432,28 @@ class _UpdateGrowthScreenState extends State<UpdateGrowthScreen> {
                         label: const Text('Terlentang'),
                         selected: _selectedPosition == 'terlentang',
                         selectedColor: AppTheme.primaryFixed,
-                        onSelected: (_) =>
-                            setState(() => _selectedPosition = 'terlentang'),
+                        backgroundColor: Colors.white,
+                        onSelected: (selected) => setState(
+                              () => _selectedPosition =
+                          selected ? 'terlentang' : null,
+                        ),
                       ),
                       ChoiceChip(
                         label: const Text('Berdiri'),
                         selected: _selectedPosition == 'berdiri',
                         selectedColor: AppTheme.primaryFixed,
-                        onSelected: (_) =>
-                            setState(() => _selectedPosition = 'berdiri'),
+                        backgroundColor: Colors.white,
+                        onSelected: (selected) => setState(
+                              () => _selectedPosition =
+                          selected ? 'berdiri' : null,
+                        ),
                       ),
                     ],
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Pilih posisi saat pengukuran dilakukan.',
+                    'Otomatis mengikuti usia jika tidak dipilih.',
                     style: AppTheme.bodySm,
-                  ),
-                ],
-              ),
-              const SizedBox(height: 16),
-              GrowthFormCard(
-                title: 'Kondisi & catatan khusus',
-                icon: Icons.edit_note_rounded,
-                children: [
-                  Text(
-                    'Kondisi si kecil saat ini (opsional)',
-                    style: AppTheme.labelLg,
-                  ),
-                  const SizedBox(height: 8),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 6,
-                    children:
-                        [
-                              'Sehat Ceria',
-                              'Sedang Batuk/Flu',
-                              'Nafsu Makan Turun',
-                              'Tumbuh Gigi',
-                            ]
-                            .map(
-                              (condition) => FilterChip(
-                                label: Text(condition),
-                                selected: _selectedConditions.contains(
-                                  condition,
-                                ),
-                                selectedColor: AppTheme.primaryFixed,
-                                backgroundColor: Colors.white,
-                                onSelected: (selected) => setState(() {
-                                  if (selected) {
-                                    _selectedConditions.add(condition);
-                                  } else {
-                                    _selectedConditions.remove(condition);
-                                  }
-                                }),
-                              ),
-                            )
-                            .toList(),
-                  ),
-                  const SizedBox(height: 16),
-                  GrowthFormField(
-                    label: 'Catatan tambahan orang tua',
-                    hint: 'Misal: makan lahap, tidur teratur...',
-                    controller: _notesController,
-                    maxLines: 4,
                   ),
                 ],
               ),
@@ -563,7 +480,10 @@ class _UpdateGrowthScreenState extends State<UpdateGrowthScreen> {
             onPressed: _saving
                 ? null
                 : () => Navigator.pop(context, _uncertainSave),
-            icon: const Icon(Icons.arrow_back_rounded, color: AppTheme.primary),
+            icon: const Icon(
+              Icons.arrow_back_rounded,
+              color: AppTheme.primary,
+            ),
           ),
           title: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -582,76 +502,76 @@ class _UpdateGrowthScreenState extends State<UpdateGrowthScreen> {
         ),
         body: _uncertainSave
             ? Center(
-                child: Padding(
-                  padding: const EdgeInsets.all(24),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        'Penyimpanan belum dapat dikonfirmasi.',
-                        style: AppTheme.headlineMd,
-                        textAlign: TextAlign.center,
-                      ),
-                      const SizedBox(height: 12),
-                      Text(
-                        'Periksa riwayat sebelum membuat catatan baru '
-                        'agar pengukuran tidak tercatat dua kali.',
-                        textAlign: TextAlign.center,
-                        style: AppTheme.bodyMd,
-                      ),
-                      const SizedBox(height: 16),
-                      FilledButton(
-                        onPressed: () => Navigator.pop(context, true),
-                        child: const Text('Kembali dan muat ulang'),
-                      ),
-                    ],
-                  ),
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  'Penyimpanan belum dapat dikonfirmasi.',
+                  style: AppTheme.headlineMd,
+                  textAlign: TextAlign.center,
                 ),
-              )
+                const SizedBox(height: 12),
+                Text(
+                  'Periksa riwayat sebelum membuat catatan baru '
+                      'agar pengukuran tidak tercatat dua kali.',
+                  textAlign: TextAlign.center,
+                  style: AppTheme.bodyMd,
+                ),
+                const SizedBox(height: 16),
+                FilledButton(
+                  onPressed: () => Navigator.pop(context, true),
+                  child: const Text('Kembali dan muat ulang'),
+                ),
+              ],
+            ),
+          ),
+        )
             : _loading
             ? const Center(
-                child: CircularProgressIndicator(color: AppTheme.primary),
-              )
+          child: CircularProgressIndicator(color: AppTheme.primary),
+        )
             : child == null
             ? Center(
-                child: Padding(
-                  padding: const EdgeInsets.all(24),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        _loadFailed
-                            ? 'Gagal memuat profil balita.'
-                            : 'Belum ada profil balita.',
-                        style: AppTheme.headlineMd,
-                        textAlign: TextAlign.center,
-                      ),
-                      const SizedBox(height: 14),
-                      if (_loadFailed)
-                        FilledButton(
-                          onPressed: () {
-                            setState(() => _loading = true);
-                            _loadExistingData();
-                          },
-                          child: const Text('Coba lagi'),
-                        ),
-                      TextButton(
-                        onPressed: () => Navigator.pop(context),
-                        child: const Text('Kembali'),
-                      ),
-                    ],
-                  ),
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  _loadFailed
+                      ? 'Gagal memuat profil balita.'
+                      : 'Belum ada profil balita.',
+                  style: AppTheme.headlineMd,
+                  textAlign: TextAlign.center,
                 ),
-              )
+                const SizedBox(height: 14),
+                if (_loadFailed)
+                  FilledButton(
+                    onPressed: () {
+                      setState(() => _loading = true);
+                      _loadExistingData();
+                    },
+                    child: const Text('Coba lagi'),
+                  ),
+                TextButton(
+                  onPressed: () => Navigator.pop(context),
+                  child: const Text('Kembali'),
+                ),
+              ],
+            ),
+          ),
+        )
             : _buildForm(child),
         bottomNavigationBar: _uncertainSave || _loading || child == null
             ? null
             : GrowthFormActions(
-                saving: _saving,
-                label: _sessionExpired ? 'Masuk kembali' : 'Simpan catatan',
-                onSave: _handleSave,
-                onCancel: () => Navigator.pop(context),
-              ),
+          saving: _saving,
+          label: _sessionExpired ? 'Masuk kembali' : 'Simpan catatan',
+          onSave: _handleSave,
+          onCancel: () => Navigator.pop(context),
+        ),
       ),
     );
   }

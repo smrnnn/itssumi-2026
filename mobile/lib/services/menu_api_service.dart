@@ -63,15 +63,15 @@ class MenuApiService {
       }
       return result
           .map((item) {
-            if (item is! Map<String, dynamic>) {
-              throw const FormatException('Data menu tidak valid.');
-            }
-            final menu = MenuItem.fromJson(item);
-            if (menu.type != type) {
-              throw const FormatException('Kategori menu tidak sesuai.');
-            }
-            return menu;
-          })
+        if (item is! Map<String, dynamic>) {
+          throw const FormatException('Data menu tidak valid.');
+        }
+        final menu = MenuItem.fromJson(item);
+        if (menu.type != type) {
+          throw const FormatException('Kategori menu tidak sesuai.');
+        }
+        return menu;
+      })
           .toList(growable: false);
     } on FormatException {
       throw const ApiException('Respons daftar menu tidak valid.');
@@ -137,11 +137,11 @@ class MenuApiService {
       }
       final allergens = result
           .map((item) {
-            if (item is! Map<String, dynamic>) {
-              throw const FormatException('Data alergi tidak valid.');
-            }
-            return MenuAllergen.fromJson(item);
-          })
+        if (item is! Map<String, dynamic>) {
+          throw const FormatException('Data alergi tidak valid.');
+        }
+        return MenuAllergen.fromJson(item);
+      })
           .toList(growable: false);
       final ids = allergens.map((item) => item.id).toSet();
       if (ids.length != allergens.length || ids.any((id) => id <= 0)) {
@@ -176,10 +176,8 @@ class MenuApiService {
       if (recommendation.hasCandidates) {
         if (!answers.allergyConfirmed ||
             answers.otherKnownAllergy ||
-            answers.clinicalConcern ||
-            !answers.feedingReady ||
             recommendation.menus.any(
-              (menu) => menu.allergenIds.any(answers.allergenIds.contains),
+                  (menu) => menu.allergenIds.any(answers.allergenIds.contains),
             )) {
           throw const FormatException('Kandidat tidak sesuai konfirmasi.');
         }

@@ -28,8 +28,6 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
   List<MenuAllergen>? _allergens;
   bool _confirmed = false;
   bool? _otherAllergy;
-  bool? _concern;
-  bool? _ready;
   bool _loading = true;
   bool _submitting = false;
   int _generation = 0;
@@ -40,12 +38,10 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
   bool get _busy => _loading || _submitting;
   bool get _canSubmit =>
       !_busy &&
-      _status != 401 &&
-      _allergens != null &&
-      _confirmed &&
-      _otherAllergy != null &&
-      _concern != null &&
-      _ready != null;
+          _status != 401 &&
+          _allergens != null &&
+          _confirmed &&
+          _otherAllergy != null;
 
   @override
   void initState() {
@@ -61,8 +57,6 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
       _allergens = null;
       _confirmed = false;
       _otherAllergy = null;
-      _concern = null;
-      _ready = null;
       _error = null;
       _status = null;
       _result = null;
@@ -98,10 +92,7 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
       change();
       _result = null;
       _error = null;
-      // Status sesi tidak dihapus oleh perubahan jawaban.
-      if (_status != 401) {
-        _status = null;
-      }
+      if (_status != 401) _status = null;
     });
   }
 
@@ -110,8 +101,6 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
     final answers = RecommendationAnswers(
       allergyConfirmed: _confirmed,
       otherKnownAllergy: _otherAllergy!,
-      clinicalConcern: _concern!,
-      feedingReady: _ready!,
       allergenIds: _allergens!.map((item) => item.id).toList(),
     );
 
@@ -147,7 +136,7 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
     } catch (_) {
       if (!mounted) return;
       setState(() {
-        _error = 'Gagal memuat hasil rekomendasi. Coba kembali.';
+        _error = 'Gagal memuat rekomendasi. Coba kembali.';
         _submitting = false;
       });
     }
@@ -177,12 +166,12 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
   );
 
   Widget _question(
-    String title,
-    bool? value,
-    ValueChanged<bool> change, {
-    String yes = 'Ya',
-    String no = 'Tidak',
-  }) => Padding(
+      String title,
+      bool? value,
+      ValueChanged<bool> change, {
+        String yes = 'Ya',
+        String no = 'Tidak',
+      }) => Padding(
     padding: const EdgeInsets.only(top: 16),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -222,10 +211,7 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
         Row(
           children: [
             Expanded(
-              child: Text(
-                'Konfirmasi kondisi anak',
-                style: AppTheme.headlineMd,
-              ),
+              child: Text('Konfirmasi alergi', style: AppTheme.headlineMd),
             ),
             IconButton(
               tooltip: 'Muat ulang daftar alergi',
@@ -235,11 +221,11 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
           ],
         ),
         const SizedBox(height: 8),
-        Text('Alergi tercatat di server', style: AppTheme.labelLg),
+        Text('Alergi tercatat', style: AppTheme.labelLg),
         const SizedBox(height: 8),
         if (allergens.isEmpty)
           Text(
-            'Tidak ada alergi yang tercatat. Ini tidak berarti anak pasti tidak memiliki alergi.',
+            'Tidak ada alergi tercatat.',
             style: AppTheme.bodySm,
           )
         else
@@ -256,33 +242,19 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
           controlAffinity: ListTileControlAffinity.leading,
           activeColor: AppTheme.primary,
           value: _confirmed,
-          title: const Text(
-            'Saya sudah memeriksa dan mengonfirmasi daftar alergi tersebut.',
-          ),
+          title: const Text('Saya sudah memeriksa daftar alergi.'),
           onChanged: _busy || _status == 401
               ? null
               : (value) => _changeAnswer(() => _confirmed = value == true),
         ),
         Text(
-          'Jika daftar belum benar atau Anda belum yakin, jangan konfirmasi. Perbarui data alergi atau konsultasikan terlebih dahulu.',
+          'Jika belum yakin, perbarui data alergi dulu.',
           style: AppTheme.bodySm,
         ),
         _question(
-          'Apakah ada alergi lain yang diketahui tetapi belum tercatat?',
+          'Ada alergi lain yang belum tercatat?',
           _otherAllergy,
-          (value) => _otherAllergy = value,
-        ),
-        _question(
-          'Apakah ada keluhan kesehatan atau kesulitan makan yang perlu ditinjau?',
-          _concern,
-          (value) => _concern = value,
-          yes: 'Ya / belum yakin',
-        ),
-        _question(
-          'Apakah anak sudah siap menerima makanan sesuai usia?',
-          _ready,
-          (value) => _ready = value,
-          no: 'Belum / tidak yakin',
+              (value) => _otherAllergy = value,
         ),
         const SizedBox(height: 18),
         SizedBox(
@@ -295,7 +267,7 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
         if (!_canSubmit && !_busy && _status != 401) ...[
           const SizedBox(height: 8),
           Text(
-            'Konfirmasi alergi dan jawab semua pertanyaan untuk melanjutkan.',
+            'Konfirmasi alergi untuk melanjutkan.',
             style: AppTheme.bodySm,
           ),
         ],
@@ -316,9 +288,7 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
     final contributions = <String, double?>{};
     for (final entry in menu.contributions.entries) {
       final label = _contributionLabel(entry.key);
-      if (label != null) {
-        contributions[label] = entry.value;
-      }
+      if (label != null) contributions[label] = entry.value;
     }
 
     return _card(
@@ -332,21 +302,19 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
           ),
           const SizedBox(height: 12),
           Text(menu.name, style: AppTheme.headlineMd),
-          const SizedBox(height: 6),
+          const SizedBox(height: 4),
           Text(
             menu.type == 'utama' ? 'Menu utama' : 'Menu selingan',
             style: AppTheme.labelMd,
           ),
-          const SizedBox(height: 6),
-          Text('Tekstur: ${menu.texture}', style: AppTheme.bodyMd),
-          const SizedBox(height: 6),
+          const SizedBox(height: 4),
           Text(
-            'Porsi tercatat: ${formatMenuNumber(menu.portionGrams)} g · Energi: ${formatMenuNumber(menu.energy)} kkal',
+            'Porsi ${formatMenuNumber(menu.portionGrams)} g · Energi ${formatMenuNumber(menu.energy)} kkal',
             style: AppTheme.bodySm,
           ),
           if (contributions.isNotEmpty) ...[
-            const SizedBox(height: 12),
-            Text('Kontribusi terhadap acuan AKG', style: AppTheme.labelLg),
+            const SizedBox(height: 10),
+            Text('Kontribusi AKG', style: AppTheme.labelLg),
             const SizedBox(height: 6),
             Wrap(
               spacing: 8,
@@ -360,10 +328,6 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
                   ),
               ],
             ),
-            Text(
-              'Angka berasal dari perhitungan server, bukan target porsi individual.',
-              style: AppTheme.bodySm,
-            ),
           ],
           const SizedBox(height: 12),
           SizedBox(
@@ -372,13 +336,13 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
               onPressed: _busy
                   ? null
                   : () => Navigator.push<void>(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) =>
-                            MenuDetailScreen(menuId: menu.id, api: widget.api),
-                      ),
-                    ),
-              child: const Text('Periksa detail bahan dan resep'),
+                context,
+                MaterialPageRoute(
+                  builder: (_) =>
+                      MenuDetailScreen(menuId: menu.id, api: widget.api),
+                ),
+              ),
+              child: const Text('Lihat resep'),
             ),
           ),
         ],
@@ -392,15 +356,8 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            result.hasCandidates
-                ? 'Kandidat menu'
-                : 'Rekomendasi belum tersedia',
+            result.hasCandidates ? 'Rekomendasi menu' : 'Belum ada rekomendasi',
             style: AppTheme.headlineMd,
-          ),
-          const SizedBox(height: 8),
-          Text(
-            'Usia menurut server: ${result.ageMonths} bulan',
-            style: AppTheme.bodySm,
           ),
           const SizedBox(height: 8),
           Text(result.reason, style: AppTheme.bodyMd),
@@ -409,15 +366,6 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
             OutlinedButton(
               onPressed: _loadAllergies,
               child: const Text('Muat ulang daftar alergi'),
-            ),
-          ],
-          const SizedBox(height: 10),
-          Text(result.note, style: AppTheme.bodySm),
-          if (result.hasCandidates) ...[
-            const SizedBox(height: 8),
-            Text(
-              'Hasil sesuai kondisi pada saat pemeriksaan; lakukan pengecekan ulang jika data berubah.',
-              style: AppTheme.bodySm,
             ),
           ],
         ],
@@ -461,7 +409,7 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
                       Text(widget.childName, style: AppTheme.headlineMd),
                       const SizedBox(height: 4),
                       Text(
-                        'Penyaringan menu berdasarkan profil anak.',
+                        'Pilih menu sesuai usia dan alergi.',
                         style: AppTheme.bodySm,
                       ),
                     ],
@@ -478,20 +426,20 @@ class _RecommendationScreenState extends State<RecommendationScreen> {
           else if (allergens != null)
             _form(allergens)
           else if (error != null)
-            _card(
-              Column(
-                children: [
-                  Text(error, textAlign: TextAlign.center),
-                  const SizedBox(height: 12),
-                  FilledButton(
-                    onPressed: _status == 401
-                        ? () => Navigator.pop(context)
-                        : _loadAllergies,
-                    child: Text(_status == 401 ? 'Kembali' : 'Coba lagi'),
-                  ),
-                ],
+              _card(
+                Column(
+                  children: [
+                    Text(error, textAlign: TextAlign.center),
+                    const SizedBox(height: 12),
+                    FilledButton(
+                      onPressed: _status == 401
+                          ? () => Navigator.pop(context)
+                          : _loadAllergies,
+                      child: Text(_status == 401 ? 'Kembali' : 'Coba lagi'),
+                    ),
+                  ],
+                ),
               ),
-            ),
           if (allergens != null && error != null) ...[
             const SizedBox(height: 12),
             _notice(error),

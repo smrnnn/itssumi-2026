@@ -31,11 +31,11 @@ class GrowthApiService {
   }
 
   Future<dynamic> _request(
-    String method,
-    String path, {
-    Map<String, dynamic>? body,
-    Map<String, String>? query,
-  }) async {
+      String method,
+      String path, {
+        Map<String, dynamic>? body,
+        Map<String, String>? query,
+      }) async {
     await _checkSession();
 
     final response = await _api.request(
@@ -75,9 +75,7 @@ class GrowthApiService {
     required DateTime measurementDate,
     required double weight,
     required double height,
-    required String position,
-    required List<String> conditions,
-    String? note,
+    String? position,
     String? facility,
   }) {
     if (!weight.isFinite || !height.isFinite || weight <= 0 || height <= 0) {
@@ -86,26 +84,41 @@ class GrowthApiService {
       );
     }
 
-    if (position != 'terlentang' && position != 'berdiri') {
+    if (position != null &&
+        position != 'terlentang' &&
+        position != 'berdiri') {
       throw const ApiException('Pilih posisi pengukuran yang valid.');
     }
 
-    return {
+    final body = <String, dynamic>{
       'tanggal_pengukuran': ChildApiService.formatDate(measurementDate),
       'berat_badan': weight,
       'tinggi_badan': height,
-      'posisi_pengukuran': position,
-      'kondisi_anak': conditions,
-      'catatan_bunda': note?.trim(),
-      'tempat_pengukuran': facility?.trim(),
     };
+
+    if (position != null) {
+      body['posisi_pengukuran'] = position;
+    }
+
+    final trimmedFacility = facility?.trim();
+    if (trimmedFacility != null && trimmedFacility.isNotEmpty) {
+      body['tempat_pengukuran'] = trimmedFacility;
+    }
+
+    return body;
   }
 
   // ==========================================
-  // RIWAYAT PERTUMBUHAN DENGAN PAGINATION
+  // RIWAYAT PERTUMBUHAN + FILTER
   // ==========================================
 
-  Future<List<Map<String, dynamic>>> getRecords(int childId) async {
+  Future<List<Map<String, dynamic>>> getRecords(
+      int childId, {
+        int? month,
+        int? year,
+        DateTime? from,
+        DateTime? to,
+      }) async {
     const limit = 200;
     var offset = 0;
 
@@ -113,10 +126,20 @@ class GrowthApiService {
     final existingIds = <int>{};
 
     while (true) {
+      final query = <String, String>{
+        'limit': limit.toString(),
+        'offset': offset.toString(),
+      };
+
+      if (month != null) query['month'] = month.toString();
+      if (year != null) query['year'] = year.toString();
+      if (from != null) query['from'] = ChildApiService.formatDate(from);
+      if (to != null) query['to'] = ChildApiService.formatDate(to);
+
       final response = await _request(
         'GET',
         _growthPath(childId),
-        query: {'limit': limit.toString(), 'offset': offset.toString()},
+        query: query,
       );
 
       final page = _asList(response);
@@ -163,7 +186,8 @@ class GrowthApiService {
     required int childId,
     required int recordId,
   }) async {
-    final response = await _request('GET', '${_growthPath(childId)}/$recordId');
+    final response =
+    await _request('GET', '${_growthPath(childId)}/$recordId');
 
     return _asMap(response);
   }
@@ -177,9 +201,7 @@ class GrowthApiService {
     required DateTime measurementDate,
     required double weight,
     required double height,
-    required String position,
-    List<String> conditions = const [],
-    String? note,
+    String? position,
     String? facility,
   }) async {
     final response = await _request(
@@ -190,8 +212,6 @@ class GrowthApiService {
         weight: weight,
         height: height,
         position: position,
-        conditions: conditions,
-        note: note,
         facility: facility,
       ),
     );
@@ -209,10 +229,8 @@ class GrowthApiService {
     required DateTime measurementDate,
     required double weight,
     required double height,
-    required String position,
-    required List<String> conditions,
-    required String? note,
-    required String? facility,
+    String? position,
+    String? facility,
   }) async {
     final response = await _request(
       'PATCH',
@@ -222,8 +240,6 @@ class GrowthApiService {
         weight: weight,
         height: height,
         position: position,
-        conditions: conditions,
-        note: note,
         facility: facility,
       ),
     );

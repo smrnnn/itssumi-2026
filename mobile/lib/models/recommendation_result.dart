@@ -1,23 +1,17 @@
 class RecommendationAnswers {
   final bool allergyConfirmed;
   final bool otherKnownAllergy;
-  final bool clinicalConcern;
-  final bool feedingReady;
   final List<int> allergenIds;
 
   RecommendationAnswers({
     required this.allergyConfirmed,
     required this.otherKnownAllergy,
-    required this.clinicalConcern,
-    required this.feedingReady,
     required List<int> allergenIds,
   }) : allergenIds = List.unmodifiable(allergenIds);
 
   Map<String, dynamic> toJson() => {
     'allergy_confirmed': allergyConfirmed,
     'other_known_allergy': otherKnownAllergy,
-    'clinical_concern': clinicalConcern,
-    'feeding_ready': feedingReady,
     'alergen_ids': allergenIds,
   };
 }
@@ -157,11 +151,11 @@ class RecommendationResult {
     }
     final menus = rawMenus
         .map((item) {
-          if (item is! Map<String, dynamic>) {
-            throw const FormatException('Isi rekomendasi tidak valid.');
-          }
-          return RecommendedMenu.fromJson(item);
-        })
+      if (item is! Map<String, dynamic>) {
+        throw const FormatException('Isi rekomendasi tidak valid.');
+      }
+      return RecommendedMenu.fromJson(item);
+    })
         .toList(growable: false);
     if ((status == 'berhasil' && (menus.isEmpty || age < 6)) ||
         (status != 'berhasil' && menus.isNotEmpty)) {
