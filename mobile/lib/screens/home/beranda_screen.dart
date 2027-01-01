@@ -1,3 +1,8 @@
+import '../../services/api_client.dart';
+import '../../services/menu_api_service.dart';
+import '../menu/recommendation_screen.dart';
+import '../../widgets/akg_reference_card.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_theme.dart';
@@ -25,299 +30,222 @@ class BerandaScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final child = childData;
     return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(18, 22, 18, 28),
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('Halo, Bunda/Ayah!', style: AppTheme.headlineLgMobile),
-          const SizedBox(height: 6),
-          Text(
-            hasData && child != null
-                ? 'Pantau pertumbuhan dan pilih menu anak.'
-                : 'Lengkapi data balita untuk memulai.',
-            style: AppTheme.bodySm,
-          ),
-          const SizedBox(height: 18),
-          if (hasData && child != null)
-            ..._withData(context, child)
-          else
-            ..._emptyContent(),
-        ],
-      ),
-    );
-  }
-
-  List<Widget> _emptyContent() {
-    return [
-      _HomeCard(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('Data balita belum tersedia', style: AppTheme.headlineMd),
-            const SizedBox(height: 8),
+          if (!hasData || child == null) ...[
+            Text('Halo, Bunda/Ayah!', style: AppTheme.headlineLgMobile),
+            const SizedBox(height: 10),
             Text(
-              'Isi usia, berat, tinggi, dan alergi untuk mendapatkan rekomendasi menu.',
-              style: AppTheme.bodyMd.copyWith(color: AppTheme.onSurfaceVariant),
+              'Tambahkan data anak untuk melihat acuan gizi dan pilihan menu.',
+              style: AppTheme.bodyMd,
             ),
             const SizedBox(height: 16),
-            SizedBox(
-              width: double.infinity,
-              child: FilledButton.icon(
-                onPressed: onAddData,
-                icon: const Icon(Icons.add_rounded),
-                label: const Text('Tambah data balita'),
-              ),
+            FilledButton.icon(
+              onPressed: onAddData,
+              icon: const Icon(Icons.add_rounded),
+              label: const Text('Tambah data balita'),
             ),
-          ],
-        ),
-      ),
-    ];
-  }
-
-  List<Widget> _withData(BuildContext context, ChildProfile child) {
-    return [
-      _HomeCard(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Container(
-                  width: 64,
-                  height: 64,
-                  decoration: BoxDecoration(
-                    color: AppTheme.primaryFixed,
-                    borderRadius: BorderRadius.circular(18),
-                  ),
-                  child: const Icon(
-                    Icons.child_care_rounded,
-                    size: 36,
-                    color: AppTheme.primary,
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(child.name, style: AppTheme.headlineMd),
-                      const SizedBox(height: 4),
-                      Text(
-                        '${CalculationHelper.calculateAge(child.birthDate)} · ${child.gender}',
-                        style: AppTheme.bodySm,
-                      ),
-                    ],
-                  ),
-                ),
-              ],
+          ] else ...[
+            _profile(child),
+            const SizedBox(height: 14),
+            _RecommendationButton(
+              child: child,
+              onCatalog: () => onSwitchTab(1),
             ),
-            const SizedBox(height: 16),
-            Row(
-              children: [
-                Expanded(
-                  child: _metric(
-                    'Berat badan',
-                    '${child.weight} kg',
-                    Icons.monitor_weight_outlined,
-                    AppTheme.primaryFixed,
-                  ),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: _metric(
-                    'Tinggi badan',
-                    '${child.height} cm',
-                    Icons.straighten_rounded,
-                    AppTheme.cyanSoft,
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 12),
-            Container(
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: AppTheme.surfaceContainer,
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Row(
-                children: [
-                  const Icon(
-                    Icons.calendar_today_outlined,
-                    color: AppTheme.primary,
-                    size: 18,
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Text(
-                      'Pengukuran terakhir: ${child.lastUpdated}',
-                      style: AppTheme.bodySm,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-      const SizedBox(height: 18),
-      Text('Aksi cepat', style: AppTheme.headlineMd),
-      const SizedBox(height: 12),
-      Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Expanded(
-            child: _action(
-              icon: Icons.straighten_rounded,
-              label: 'Catat pengukuran',
-              onTap: () async {
+            TextButton.icon(
+              onPressed: () async {
                 final result = await Navigator.push<bool>(
                   context,
-                  MaterialPageRoute(builder: (_) => const UpdateGrowthScreen()),
+                  MaterialPageRoute(
+                    builder: (_) =>
+                        UpdateGrowthScreen(expectedChildId: child.id),
+                  ),
                 );
                 if (result == true && context.mounted) {
                   onDataUpdated();
                 }
               },
+              icon: const Icon(Icons.add_circle_outline_rounded, size: 20),
+              label: const Text('Catat pengukuran'),
             ),
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: _action(
-              icon: Icons.restaurant_menu_rounded,
-              label: 'Rekomendasi menu',
-              onTap: () => onSwitchTab(1),
-            ),
-          ),
+            const SizedBox(height: 4),
+            AkgReferenceCard(child: child),
+          ],
         ],
       ),
-      const SizedBox(height: 18),
-      _HomeCard(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Container(
-                  width: 54,
-                  height: 54,
-                  decoration: BoxDecoration(
-                    color: AppTheme.surfaceContainer,
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                  child: const Icon(
-                    Icons.restaurant_menu,
-                    color: AppTheme.primary,
-                    size: 28,
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text('Rekomendasi menu', style: AppTheme.headlineMd),
-                      const SizedBox(height: 4),
-                      Text(
-                        'Pilih menu sesuai usia dan alergi anak.',
-                        style: AppTheme.bodySm,
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 12),
-            SizedBox(
-              width: double.infinity,
-              child: OutlinedButton(
-                onPressed: () => onSwitchTab(1),
-                child: const Text('Lihat rekomendasi'),
-              ),
-            ),
-          ],
-        ),
-      ),
-    ];
+    );
   }
 
-  Widget _metric(String label, String value, IconData icon, Color background) {
+  Widget _profile(ChildProfile child) {
+    final record = child.latestRecord;
+    String measure(num value) => value
+        .toString()
+        .replaceFirst(RegExp(r'\.0+$'), '')
+        .replaceAll('.', ',');
     return Container(
-      padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: background,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(22),
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xff3048ac), Color(0xff4965d5)],
+        ),
       ),
+      padding: const EdgeInsets.all(18),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, color: AppTheme.primary, size: 20),
-          const SizedBox(height: 6),
-          Text(label, style: AppTheme.bodySm),
-          const SizedBox(height: 3),
-          Text(
-            value,
-            style: AppTheme.headlineMd.copyWith(
-              color: AppTheme.onPrimaryFixedVariant,
-              fontWeight: FontWeight.w700,
+          Row(
+            children: [
+              const CircleAvatar(
+                radius: 23,
+                backgroundColor: Colors.white,
+                child: Icon(
+                  Icons.child_care_rounded,
+                  size: 28,
+                  color: AppTheme.primary,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      child.name,
+                      style: AppTheme.headlineLgMobile.copyWith(
+                        color: Colors.white,
+                      ),
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      '${CalculationHelper.calculateAge(child.birthDate)} · ${child.gender}',
+                      style: AppTheme.bodySm.copyWith(color: Colors.white),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const Divider(height: 28, color: Color(0x44ffffff)),
+          if (record != null) ...[
+            LayoutBuilder(
+              builder: (context, box) {
+                final width =
+                    box.maxWidth >= MediaQuery.textScalerOf(context).scale(206)
+                    ? (box.maxWidth - 12) / 2
+                    : box.maxWidth;
+                return Wrap(
+                  spacing: 12,
+                  runSpacing: 10,
+                  children: [
+                    SizedBox(
+                      width: width,
+                      child: _metric(
+                        'Berat badan',
+                        '${measure(record.weight)} kg',
+                      ),
+                    ),
+                    SizedBox(
+                      width: width,
+                      child: _metric(
+                        'Tinggi badan',
+                        '${measure(record.height)} cm',
+                      ),
+                    ),
+                  ],
+                );
+              },
             ),
+            const SizedBox(height: 12),
+          ],
+          Row(
+            children: [
+              const Icon(
+                Icons.calendar_today_outlined,
+                color: Colors.white,
+                size: 15,
+              ),
+              const SizedBox(width: 7),
+              Expanded(
+                child: Text(
+                  record == null
+                      ? 'Belum ada pengukuran'
+                      : 'Terakhir diukur ${child.lastUpdated}',
+                  style: AppTheme.bodySm.copyWith(color: Colors.white),
+                ),
+              ),
+            ],
           ),
         ],
       ),
     );
   }
 
-  Widget _action({
-    required IconData icon,
-    required String label,
-    required VoidCallback onTap,
-  }) {
-    return OutlinedButton(
-      onPressed: onTap,
-      style: OutlinedButton.styleFrom(
-        minimumSize: const Size(0, 110),
-        padding: const EdgeInsets.all(12),
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, color: AppTheme.primary, size: 25),
-          const SizedBox(height: 8),
-          Text(
-            label,
-            textAlign: TextAlign.center,
-            style: AppTheme.labelLg.copyWith(color: AppTheme.primary),
-          ),
-        ],
-      ),
-    );
-  }
+  Widget _metric(String label, String value) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text(label, style: AppTheme.bodySm.copyWith(color: Colors.white)),
+      const SizedBox(height: 3),
+      Text(value, style: AppTheme.headlineMd.copyWith(color: Colors.white)),
+    ],
+  );
 }
 
-class _HomeCard extends StatelessWidget {
-  final Widget child;
-  final Color background;
+class _RecommendationButton extends StatefulWidget {
+  final ChildProfile child;
+  final VoidCallback onCatalog;
 
-  const _HomeCard({required this.child, this.background = Colors.white});
+  const _RecommendationButton({required this.child, required this.onCatalog});
+
+  @override
+  State<_RecommendationButton> createState() => _RecommendationButtonState();
+}
+
+class _RecommendationButtonState extends State<_RecommendationButton> {
+  bool _busy = false;
+
+  Future<void> _open() async {
+    final id = widget.child.id;
+    if (_busy || id == null) return;
+    setState(() => _busy = true);
+    try {
+      final api = await MenuApiService.open();
+      if (!mounted || widget.child.id != id) return;
+      await Navigator.of(context).push<void>(
+        MaterialPageRoute(
+          builder: (_) => RecommendationScreen(
+            childId: id,
+            childName: widget.child.name,
+            api: api,
+          ),
+        ),
+      );
+    } catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            error is ApiException
+                ? error.message
+                : 'Rekomendasi belum bisa dibuka. Coba lagi.',
+          ),
+        ),
+      );
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
-        color: background,
-        border: Border.all(color: AppTheme.outlineVariant),
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: [
-          BoxShadow(
-            color: AppTheme.onSurface.withValues(alpha: 0.04),
-            blurRadius: 12,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: child,
+    final catalog = widget.child.id == null;
+    return FilledButton.icon(
+      onPressed: _busy ? null : (catalog ? widget.onCatalog : _open),
+      icon: const Icon(Icons.restaurant_menu_rounded, size: 20),
+      label: Text(catalog ? 'Lihat katalog' : 'Rekomendasi menu'),
     );
   }
 }

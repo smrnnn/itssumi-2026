@@ -36,15 +36,11 @@ void main() {
     final answers = RecommendationAnswers(
       allergyConfirmed: true,
       otherKnownAllergy: false,
-      clinicalConcern: true,
-      feedingReady: false,
       allergenIds: [1, 2],
     );
     expect(answers.toJson(), {
       'allergy_confirmed': true,
       'other_known_allergy': false,
-      'clinical_concern': true,
-      'feeding_ready': false,
       'alergen_ids': [1, 2],
     });
   });

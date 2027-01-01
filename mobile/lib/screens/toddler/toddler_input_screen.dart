@@ -8,6 +8,7 @@ import '../../services/child_service.dart';
 import '../../services/growth_api_service.dart';
 import '../../utils/calculation_helper.dart';
 import '../../widgets/growth_form_widgets.dart';
+import '../../widgets/compact_form_widgets.dart';
 
 class ToddlerInputScreen extends StatefulWidget {
   const ToddlerInputScreen({super.key});
@@ -87,7 +88,7 @@ class _ToddlerInputScreenState extends State<ToddlerInputScreen> {
 
       if (allergens.isEmpty ||
           allergens.any(
-                (item) => item['id'] is! int || item['nama'] is! String,
+            (item) => item['id'] is! int || item['nama'] is! String,
           )) {
         throw const ApiException('Referensi alergen belum tersedia.');
       }
@@ -244,6 +245,10 @@ class _ToddlerInputScreenState extends State<ToddlerInputScreen> {
     final weight = parseGrowthNumber(_weightController.text);
     final height = parseGrowthNumber(_heightController.text);
     final position = _selectedPosition;
+    if (position == null) {
+      _message('Pilih posisi saat anak diukur.');
+      return;
+    }
 
     if (birthDate == null || weight == null || height == null) {
       return;
@@ -383,7 +388,7 @@ class _ToddlerInputScreenState extends State<ToddlerInputScreen> {
     } catch (_) {
       _message(
         'Data belum berhasil disimpan sepenuhnya. '
-            'Silakan coba kembali.',
+        'Silakan coba kembali.',
       );
     } finally {
       if (mounted) {
@@ -398,7 +403,7 @@ class _ToddlerInputScreenState extends State<ToddlerInputScreen> {
       icon: Icons.child_care,
       children: [
         GrowthFormField(
-          label: 'Nama lengkap balita *',
+          label: 'Nama anak *',
           hint: 'Nama lengkap',
           controller: _nameController,
           readOnly: _childId != null,
@@ -426,8 +431,7 @@ class _ToddlerInputScreenState extends State<ToddlerInputScreen> {
           readOnly: true,
           icon: Icons.calendar_month_outlined,
           onTap: _childId == null ? _pickBirthDate : null,
-          validator: (_) =>
-          _birthDate == null ? 'Pilih tanggal lahir' : null,
+          validator: (_) => _birthDate == null ? 'Pilih tanggal lahir' : null,
         ),
 
         const SizedBox(height: 8),
@@ -451,23 +455,23 @@ class _ToddlerInputScreenState extends State<ToddlerInputScreen> {
           children: ['Laki-laki', 'Perempuan']
               .map(
                 (gender) => ChoiceChip(
-              label: Text(gender),
-              avatar: Icon(
-                gender == 'Laki-laki' ? Icons.male : Icons.female,
-                size: 19,
-              ),
-              selected: _selectedGender == gender,
-              selectedColor: AppTheme.primaryFixed,
-              backgroundColor: Colors.white,
-              onSelected: _childId != null
-                  ? null
-                  : (_) {
-                setState(() {
-                  _selectedGender = gender;
-                });
-              },
-            ),
-          )
+                  label: Text(gender),
+                  avatar: Icon(
+                    gender == 'Laki-laki' ? Icons.male : Icons.female,
+                    size: 19,
+                  ),
+                  selected: _selectedGender == gender,
+                  selectedColor: AppTheme.primaryFixed,
+                  backgroundColor: Colors.white,
+                  onSelected: _childId != null
+                      ? null
+                      : (_) {
+                          setState(() {
+                            _selectedGender = gender;
+                          });
+                        },
+                ),
+              )
               .toList(),
         ),
       ],
@@ -476,7 +480,7 @@ class _ToddlerInputScreenState extends State<ToddlerInputScreen> {
 
   Widget _buildMeasurement() {
     return GrowthFormCard(
-      title: 'Pengukuran terkini',
+      title: 'Pengukuran pertama',
       icon: Icons.straighten,
       children: [
         GrowthFormField(
@@ -511,7 +515,7 @@ class _ToddlerInputScreenState extends State<ToddlerInputScreen> {
 
         const SizedBox(height: 16),
 
-        Text('Posisi pengukuran (opsional)', style: AppTheme.labelLg),
+        Text('Posisi saat diukur *', style: AppTheme.labelLg),
 
         const SizedBox(height: 8),
 
@@ -525,8 +529,7 @@ class _ToddlerInputScreenState extends State<ToddlerInputScreen> {
               selectedColor: AppTheme.primaryFixed,
               backgroundColor: Colors.white,
               onSelected: (selected) => setState(
-                    () => _selectedPosition =
-                selected ? 'terlentang' : null,
+                () => _selectedPosition = selected ? 'terlentang' : null,
               ),
             ),
             ChoiceChip(
@@ -535,7 +538,7 @@ class _ToddlerInputScreenState extends State<ToddlerInputScreen> {
               selectedColor: AppTheme.primaryFixed,
               backgroundColor: Colors.white,
               onSelected: (selected) => setState(
-                    () => _selectedPosition = selected ? 'berdiri' : null,
+                () => _selectedPosition = selected ? 'berdiri' : null,
               ),
             ),
           ],
@@ -543,17 +546,14 @@ class _ToddlerInputScreenState extends State<ToddlerInputScreen> {
 
         const SizedBox(height: 8),
 
-        Text(
-          'Otomatis mengikuti usia jika tidak dipilih.',
-          style: AppTheme.bodySm,
-        ),
+        Text('Pilih sesuai posisi anak saat diukur.', style: AppTheme.bodySm),
       ],
     );
   }
 
   Widget _buildAllergies() {
     return GrowthFormCard(
-      title: 'Riwayat alergi makanan',
+      title: 'Alergi makanan',
       icon: Icons.health_and_safety_outlined,
       children: [
         Wrap(
@@ -615,8 +615,8 @@ class _ToddlerInputScreenState extends State<ToddlerInputScreen> {
         if (_uncertainAllergies)
           Text(
             'Alergi di luar daftar belum dapat disimpan. '
-                'Jangan menganggap rekomendasi makanan aman '
-                'sebelum seluruh alergi diperiksa.',
+            'Jangan menganggap rekomendasi makanan aman '
+            'sebelum seluruh alergi diperiksa.',
             style: AppTheme.bodySm.copyWith(color: AppTheme.error),
           ),
 
@@ -624,7 +624,7 @@ class _ToddlerInputScreenState extends State<ToddlerInputScreen> {
 
         Text(
           'Daftar kosong berarti belum ada alergen tercatat, '
-              'bukan jaminan anak bebas alergi.',
+          'bukan jaminan anak bebas alergi.',
           style: AppTheme.bodySm,
         ),
       ],
@@ -637,21 +637,10 @@ class _ToddlerInputScreenState extends State<ToddlerInputScreen> {
       child: AbsorbPointer(
         absorbing: _saving,
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(18, 22, 18, 24),
+          padding: const EdgeInsets.fromLTRB(14, 14, 14, 24),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Lengkapi data si kecil', style: AppTheme.headlineLgMobile),
-
-              const SizedBox(height: 6),
-
-              Text(
-                'Dipakai untuk mencatat pertumbuhan dan memilih menu.',
-                style: AppTheme.bodySm,
-              ),
-
-              const SizedBox(height: 18),
-
               _buildIdentity(),
 
               const SizedBox(height: 16),
@@ -755,7 +744,7 @@ class _ToddlerInputScreenState extends State<ToddlerInputScreen> {
             children: [
               Text('ItsSumi', style: AppTheme.bodySm),
               Text(
-                'Tambah data balita',
+                'Tambah profil anak',
                 style: AppTheme.headlineMd.copyWith(fontSize: 18),
               ),
             ],
@@ -770,12 +759,11 @@ class _ToddlerInputScreenState extends State<ToddlerInputScreen> {
 
         bottomNavigationBar: _loading || _loadFailed || _alreadyCompleted
             ? null
-            : GrowthFormActions(
-          saving: _saving,
-          label: 'Simpan & lanjutkan',
-          onSave: _handleSave,
-          onCancel: () => Navigator.pop(context),
-        ),
+            : CompactFormFooter(
+                saving: _saving,
+                label: 'Simpan & lanjutkan',
+                onSave: _handleSave,
+              ),
       ),
     );
   }

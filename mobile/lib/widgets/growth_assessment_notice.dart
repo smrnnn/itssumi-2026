@@ -66,7 +66,7 @@ class _GrowthAssessmentNoticeState extends State<GrowthAssessmentNotice> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Penilaian antropometri', style: AppTheme.headlineMd),
+          Text('Ringkasan pengukuran', style: AppTheme.headlineMd),
           const SizedBox(height: 10),
           ...children,
         ],
@@ -80,43 +80,11 @@ class _GrowthAssessmentNoticeState extends State<GrowthAssessmentNotice> {
         return 'Data pengukuran perlu diperiksa kembali.';
       }
       if (error.statusCode == 503) {
-        return 'Referensi antropometri belum tersedia di server.';
+        return 'Acuan pengukuran belum tersedia.';
       }
       return error.message;
     }
     return 'Hasil penilaian belum dapat dibaca.';
-  }
-
-  Widget _indexCard(ZScoreIndex item) {
-    final review = item.needsVerification || item.incomplete;
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: review ? AppTheme.tertiaryFixed : AppTheme.surfaceContainer,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(item.label, style: AppTheme.labelLg),
-          const SizedBox(height: 4),
-          Text(
-            'Z-score: ${item.zScore == null ? 'Tidak tersedia' : displayNutritionNumber(item.zScore!)}',
-            style: AppTheme.bodyMd,
-          ),
-          const SizedBox(height: 4),
-          Text(
-            review ? 'Perlu verifikasi' : item.status!,
-            style: AppTheme.labelLg,
-          ),
-          if (item.note != null && item.note!.trim().isNotEmpty) ...[
-            const SizedBox(height: 5),
-            Text(item.note!, style: AppTheme.bodySm),
-          ],
-        ],
-      ),
-    );
   }
 
   @override
@@ -137,7 +105,7 @@ class _GrowthAssessmentNoticeState extends State<GrowthAssessmentNotice> {
           return _panel([
             const LinearProgressIndicator(),
             const SizedBox(height: 8),
-            Text('Memuat hasil dari FastAPI...', style: AppTheme.bodySm),
+            Text('Memuat ringkasan…', style: AppTheme.bodySm),
           ]);
         }
         final assessment = snapshot.data;
@@ -152,42 +120,11 @@ class _GrowthAssessmentNoticeState extends State<GrowthAssessmentNotice> {
         }
 
         return _panel([
-          Text(
-            'Pengukuran ${assessment.measurementDate} • '
-            'usia saat diukur ${assessment.ageMonths} bulan',
-            style: AppTheme.bodySm,
-          ),
-          const SizedBox(height: 10),
-          if (assessment.showVerification) ...[
-            Text(
-              'Hasil belum lengkap atau membutuhkan verifikasi.',
-              style: AppTheme.labelLg,
-            ),
-            const SizedBox(height: 10),
-          ],
-          if (assessment.indices.isEmpty)
-            Text(
-              'Belum ada indeks yang dapat ditampilkan.',
-              style: AppTheme.bodySm,
-            ),
-          ...assessment.indices.map(
-            (item) => Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: _indexCard(item),
-            ),
-          ),
-          Text('Metode: ${assessment.method}', style: AppTheme.bodySm),
-          if (assessment.note.trim().isNotEmpty) ...[
-            const SizedBox(height: 6),
-            Text(assessment.note, style: AppTheme.bodySm),
-          ],
-          const SizedBox(height: 8),
-          Text(
-            'Hasil aplikasi merupakan estimasi edukatif per indeks, '
-            'bukan diagnosis. Data pengukuran dan hasil perlu ditinjau '
-            'oleh tenaga kesehatan bila ada kekhawatiran.',
-            style: AppTheme.bodySm,
-          ),
+          Text(assessment.label, style: AppTheme.labelLg),
+          const SizedBox(height: 4),
+          Text(assessment.summary, style: AppTheme.bodyMd),
+          if (assessment.note != null)
+            Text(assessment.note!, style: AppTheme.bodySm),
         ]);
       },
     );

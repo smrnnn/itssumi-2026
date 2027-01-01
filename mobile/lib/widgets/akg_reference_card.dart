@@ -43,172 +43,169 @@ class _AkgReferenceCardState extends State<AkgReferenceCard> {
     return AkgResult.fromApi(data, expectedChildId: childId);
   }
 
-  Widget _card(List<Widget> children) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppTheme.outlineVariant),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text('Acuan gizi harian (AKG)', style: AppTheme.headlineMd),
-          const SizedBox(height: 12),
-          ...children,
+  void _info(AkgResult result) {
+    showDialog<void>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        scrollable: true,
+        title: const Text('Angka Kecukupan Gizi'),
+        content: Text(
+          'Acuan untuk kelompok usia ${result.category}. '
+          'Angka ini tidak menunjukkan jumlah makanan yang sudah dikonsumsi anak.'
+          '\n\nUsia anak ${result.ageMonths} bulan pada ${result.referenceDate}.'
+          '\n\n${result.source}',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialog),
+            child: const Text('Tutup'),
+          ),
         ],
       ),
     );
   }
 
-  Widget _metric(
-    String label,
-    num value,
-    String unit,
-    Color color,
-    IconData icon,
-  ) {
-    return Container(
-      constraints: const BoxConstraints(minHeight: 105),
-      padding: const EdgeInsets.all(13),
-      decoration: BoxDecoration(
-        color: color,
-        borderRadius: BorderRadius.circular(14),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(icon, color: AppTheme.primary, size: 21),
-          const SizedBox(height: 8),
-          Text(label, style: AppTheme.labelMd),
-          const SizedBox(height: 4),
-          Text(displayNutritionNumber(value), style: AppTheme.headlineMd),
-          Text(unit, style: AppTheme.bodySm),
-        ],
-      ),
-    );
-  }
-
-  Widget _metrics(AkgResult result) {
-    final items = [
-      _metric(
+  Widget _content(AkgResult result) {
+    final rows = [
+      (
         'Energi',
         result.energy,
         'kkal',
-        const Color(0xFFFFF9DB),
-        Icons.bolt_outlined,
+        Icons.bolt_rounded,
+        const Color(0xff9b640e),
       ),
-      _metric(
-        'Protein',
-        result.protein,
-        'gram',
-        const Color(0xFFEDF2FE),
-        Icons.egg_outlined,
-      ),
-      _metric(
-        'Lemak',
-        result.fat,
-        'gram',
-        const Color(0xFFFFF0E4),
-        Icons.opacity,
-      ),
-      _metric(
+      ('Protein', result.protein, 'g', Icons.egg_outlined, AppTheme.primary),
+      ('Lemak', result.fat, 'g', Icons.opacity, const Color(0xffba5621)),
+      (
         'Karbohidrat',
         result.carbohydrate,
-        'gram',
-        const Color(0xFFEDF2FE),
+        'g',
         Icons.rice_bowl_outlined,
+        AppTheme.primary,
       ),
-      _metric(
-        'Serat',
-        result.fiber,
-        'gram',
-        const Color(0xFFE8F6ED),
-        Icons.eco_outlined,
-      ),
-      _metric(
+      ('Serat', result.fiber, 'g', Icons.eco_outlined, AppTheme.success),
+      (
         'Cairan',
         result.water,
         'ml',
-        const Color(0xFFE6FAFF),
         Icons.water_drop_outlined,
+        const Color(0xff027d96),
       ),
     ];
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final columns = constraints.maxWidth < 260 ? 1 : 2;
-        final width = (constraints.maxWidth - (columns - 1) * 10) / columns;
-        return Wrap(
-          spacing: 10,
-          runSpacing: 10,
-          children: items
-              .map((item) => SizedBox(width: width, child: item))
-              .toList(),
-        );
-      },
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('Acuan gizi harian', style: AppTheme.headlineMd),
+                  const SizedBox(height: 3),
+                  Text('AKG usia ${result.category}', style: AppTheme.bodySm),
+                ],
+              ),
+            ),
+            IconButton(
+              onPressed: () => _info(result),
+              tooltip: 'Tentang AKG dan sumber',
+              icon: const Icon(
+                Icons.info_outline_rounded,
+                color: AppTheme.primary,
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        for (final (i, row) in rows.indexed) ...[
+          if (i > 0) const Divider(height: 1, color: AppTheme.surfaceContainer),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 7),
+            child: Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(6),
+                  decoration: BoxDecoration(
+                    color: row.$5.withAlpha(22),
+                    borderRadius: BorderRadius.circular(9),
+                  ),
+                  child: Icon(row.$4, size: 17, color: row.$5),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: LayoutBuilder(
+                    builder: (context, box) {
+                      final label = Text(row.$1, style: AppTheme.bodyMd);
+                      final number = Text(
+                        "${displayNutritionNumber(row.$2).replaceAll('.', ',')} ${row.$3}",
+                        style: AppTheme.labelLg.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
+                      );
+                      if (box.maxWidth <
+                          MediaQuery.textScalerOf(context).scale(182)) {
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [label, number],
+                        );
+                      }
+                      return Row(
+                        children: [
+                          Expanded(child: label),
+                          number,
+                        ],
+                      );
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ],
     );
   }
 
   @override
   Widget build(BuildContext context) {
     final future = _future;
-    if (future == null) {
-      return _card([
-        Text('Profil anak belum tersedia.', style: AppTheme.bodySm),
-      ]);
-    }
-
-    return FutureBuilder<AkgResult>(
-      future: future,
-      builder: (context, snapshot) {
-        if (snapshot.connectionState != ConnectionState.done) {
-          return _card([
-            const LinearProgressIndicator(),
-            const SizedBox(height: 8),
-            Text('Memuat referensi AKG...', style: AppTheme.bodySm),
-          ]);
-        }
-        final result = snapshot.data;
-        if (snapshot.hasError || result == null) {
-          final error = snapshot.error;
-          return _card([
-            Text(
-              error is ApiException
-                  ? error.message
-                  : 'Referensi AKG belum dapat dimuat.',
-              style: AppTheme.bodySm,
+    return Container(
+      padding: const EdgeInsets.fromLTRB(16, 12, 12, 10),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: AppTheme.outlineVariant),
+      ),
+      child: future == null
+          ? Text('Profil anak belum tersedia.', style: AppTheme.bodySm)
+          : FutureBuilder<AkgResult>(
+              future: future,
+              builder: (context, snapshot) {
+                if (snapshot.connectionState != ConnectionState.done) {
+                  return const LinearProgressIndicator();
+                }
+                final result = snapshot.data;
+                if (snapshot.hasError || result == null) {
+                  final error = snapshot.error;
+                  return Column(
+                    children: [
+                      Text(
+                        error is ApiException
+                            ? error.message
+                            : 'Acuan gizi belum dapat dimuat.',
+                        style: AppTheme.bodySm,
+                      ),
+                      TextButton(
+                        onPressed: () => setState(_prepare),
+                        child: const Text('Coba lagi'),
+                      ),
+                    ],
+                  );
+                }
+                return _content(result);
+              },
             ),
-            TextButton(
-              onPressed: () => setState(_prepare),
-              child: const Text('Coba lagi'),
-            ),
-          ]);
-        }
-        return _card([
-          Text('Kelompok: ${result.category}', style: AppTheme.labelLg),
-          const SizedBox(height: 4),
-          Text(
-            'Usia ${result.ageMonths} bulan • acuan ${result.referenceDate}',
-            style: AppTheme.bodySm,
-          ),
-          const SizedBox(height: 12),
-          _metrics(result),
-          const SizedBox(height: 12),
-          Text('Sumber: ${result.source}', style: AppTheme.bodySm),
-          if (result.note.trim().isNotEmpty) ...[
-            const SizedBox(height: 6),
-            Text(result.note, style: AppTheme.bodySm),
-          ],
-          const SizedBox(height: 8),
-          Text(
-            'Angka acuan kelompok usia, bukan resep atau '
-            'target konsumsi individual.',
-            style: AppTheme.bodySm,
-          ),
-        ]);
-      },
     );
   }
 }

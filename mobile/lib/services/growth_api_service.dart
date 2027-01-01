@@ -31,11 +31,11 @@ class GrowthApiService {
   }
 
   Future<dynamic> _request(
-      String method,
-      String path, {
-        Map<String, dynamic>? body,
-        Map<String, String>? query,
-      }) async {
+    String method,
+    String path, {
+    Map<String, dynamic>? body,
+    Map<String, String>? query,
+  }) async {
     await _checkSession();
 
     final response = await _api.request(
@@ -77,6 +77,7 @@ class GrowthApiService {
     required double height,
     String? position,
     String? facility,
+    bool editing = false,
   }) {
     if (!weight.isFinite || !height.isFinite || weight <= 0 || height <= 0) {
       throw const ApiException(
@@ -84,9 +85,7 @@ class GrowthApiService {
       );
     }
 
-    if (position != null &&
-        position != 'terlentang' &&
-        position != 'berdiri') {
+    if (position != null && position != 'terlentang' && position != 'berdiri') {
       throw const ApiException('Pilih posisi pengukuran yang valid.');
     }
 
@@ -103,6 +102,8 @@ class GrowthApiService {
     final trimmedFacility = facility?.trim();
     if (trimmedFacility != null && trimmedFacility.isNotEmpty) {
       body['tempat_pengukuran'] = trimmedFacility;
+    } else if (editing) {
+      body['tempat_pengukuran'] = null;
     }
 
     return body;
@@ -113,12 +114,12 @@ class GrowthApiService {
   // ==========================================
 
   Future<List<Map<String, dynamic>>> getRecords(
-      int childId, {
-        int? month,
-        int? year,
-        DateTime? from,
-        DateTime? to,
-      }) async {
+    int childId, {
+    int? month,
+    int? year,
+    DateTime? from,
+    DateTime? to,
+  }) async {
     const limit = 200;
     var offset = 0;
 
@@ -186,8 +187,7 @@ class GrowthApiService {
     required int childId,
     required int recordId,
   }) async {
-    final response =
-    await _request('GET', '${_growthPath(childId)}/$recordId');
+    final response = await _request('GET', '${_growthPath(childId)}/$recordId');
 
     return _asMap(response);
   }
@@ -241,6 +241,7 @@ class GrowthApiService {
         height: height,
         position: position,
         facility: facility,
+        editing: true,
       ),
     );
 

@@ -79,18 +79,17 @@ class GrowthRecord {
 
   // Format penyimpanan sebelumnya.
   Map<String, dynamic> toJson() => {
-    if (id != null) 'id': id,
-    if (childId != null) 'childId': childId,
+    'id': ?id,
+    'childId': ?childId,
     'date': date,
     'weight': weight,
     'height': height,
-    if (position != null) 'position': position,
+    'position': ?position,
     'note': note,
     'conditions': conditions,
     'facility': facility,
-    if (headCircumference != null) 'headCircumference': headCircumference,
-    if (upperArmCircumference != null)
-      'upperArmCircumference': upperArmCircumference,
+    'headCircumference': ?headCircumference,
+    'upperArmCircumference': ?upperArmCircumference,
   };
 
   // Membaca format penyimpanan lokal sebelumnya.
@@ -126,7 +125,7 @@ class GrowthRecord {
       height: _readMeasurement(json['tinggi_badan']),
       position: position as String?,
       note: json['catatan_bunda'] as String? ?? '',
-      conditions: List<String>.from(json['kondisi_anak'] as List),
+      conditions: List<String>.from(json['kondisi_anak'] as List? ?? const []),
       facility: json['tempat_pengukuran'] as String? ?? '',
     );
   }
@@ -175,7 +174,7 @@ class ChildProfile {
 
   // Format penyimpanan sebelumnya.
   Map<String, dynamic> toJson() => {
-    if (id != null) 'id': id,
+    'id': ?id,
     'name': name,
     'birthDate': birthDate,
     'gender': gender,

@@ -31,16 +31,44 @@ class _CatatanScreenState extends State<CatatanScreen> {
   int _filterYear = 0;
   int _filterMonth = 0;
 
-  Future<void> _openGrowthForm() async {
+  int? _selected;
+  int _visibleCount = 5;
+
+  void _resetSelection() {
+    _selected = null;
+    _visibleCount = 5;
+  }
+
+  @override
+  void didUpdateWidget(covariant CatatanScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.childData != oldWidget.childData) {
+      _resetSelection();
+      _filterYear = 0;
+      _filterMonth = 0;
+    }
+  }
+
+  Future<void> _openGrowthForm([int? recordId]) async {
     if (_openingForm) return;
     setState(() => _openingForm = true);
     try {
       final result = await Navigator.push<bool>(
         context,
-        MaterialPageRoute<bool>(builder: (_) => const UpdateGrowthScreen()),
+        MaterialPageRoute<bool>(
+          builder: (_) => UpdateGrowthScreen(
+            recordId: recordId,
+            expectedChildId: widget.childData?.id,
+          ),
+        ),
       );
       if (!mounted) return;
-      if (result == true) widget.onDataUpdated();
+      if (result == true) {
+        _filterYear = 0;
+        _filterMonth = 0;
+        _resetSelection();
+        widget.onDataUpdated();
+      }
     } finally {
       if (mounted) setState(() => _openingForm = false);
     }
@@ -50,27 +78,16 @@ class _CatatanScreenState extends State<CatatanScreen> {
   Widget build(BuildContext context) {
     final child = widget.childData;
     return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(18, 22, 18, 28),
+      padding: const EdgeInsets.fromLTRB(14, 14, 14, 24),
       child: !widget.hasData || child == null
           ? _emptyState()
           : _withData(child),
     );
   }
 
-  Widget _heading() => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Text('Catatan pertumbuhan', style: AppTheme.headlineLgMobile),
-      const SizedBox(height: 6),
-      Text('Riwayat pengukuran anak.', style: AppTheme.bodySm),
-      const SizedBox(height: 20),
-    ],
-  );
-
   Widget _emptyState() => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      _heading(),
       _card(
         Column(
           children: [
@@ -119,10 +136,10 @@ class _CatatanScreenState extends State<CatatanScreen> {
 
   bool _isValid(GrowthRecord r) =>
       _recordDate(r.date).year != 1900 &&
-          r.weight.isFinite &&
-          r.weight > 0 &&
-          r.height.isFinite &&
-          r.height > 0;
+      r.weight.isFinite &&
+      r.weight > 0 &&
+      r.height.isFinite &&
+      r.height > 0;
 
   List<GrowthRecord> _filtered(List<GrowthRecord> records) {
     return records.where((r) {
@@ -135,287 +152,546 @@ class _CatatanScreenState extends State<CatatanScreen> {
 
   Widget _withData(ChildProfile child) {
     final records = _sortedRecords(child);
-    final validAscending = records.where(_isValid).toList().reversed.toList();
-    final recent = validAscending.length > 6
-        ? validAscending.sublist(validAscending.length - 6)
-        : validAscending;
-    final latest = records.isNotEmpty ? records.first : null;
+    final years =
+        records
+            .map((r) => _recordDate(r.date).year)
+            .where((y) => y != 1900)
+            .toSet()
+            .toList()
+          ..sort((a, b) => b.compareTo(a));
     final filtered = _filtered(records);
-    final years = records
-        .map((r) => _recordDate(r.date).year)
-        .where((y) => y != 1900)
-        .toSet()
-        .toList()
-      ..sort((a, b) => b.compareTo(a));
-
-    final latestWeight = latest != null
-        ? _measurement(latest.weight, 'kg')
-        : _measurement(
-      double.tryParse(child.weight.replaceAll(',', '.')),
-      'kg',
-    );
-    final latestHeight = latest != null
-        ? _measurement(latest.height, 'cm')
-        : _measurement(
-      double.tryParse(child.height.replaceAll(',', '.')),
-      'cm',
-    );
-
+    final points = filtered.where(_isValid).toList().reversed.toList();
+    final shown = filtered.take(_visibleCount).toList();
+    final month = _filterMonth == 0 ? '' : _monthName(_filterMonth);
+    final year = _filterYear == 0 ? '' : _filterYear.toString();
+    final period = '$month $year'.trim();
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _heading(),
+        _profile(child),
+        const SizedBox(height: 14),
         _card(
           Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Row(
+              Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 4,
                 children: [
-                  Container(
-                    width: 64,
-                    height: 64,
-                    decoration: BoxDecoration(
-                      color: AppTheme.surfaceContainer,
-                      borderRadius: BorderRadius.circular(16),
+                  Text('Grafik pertumbuhan', style: AppTheme.headlineMd),
+                  TextButton(
+                    style: TextButton.styleFrom(
+                      backgroundColor: AppTheme.surfaceContainer,
+                      foregroundColor: AppTheme.onPrimaryFixedVariant,
+                      padding: const EdgeInsets.symmetric(horizontal: 9),
+                      minimumSize: const Size(0, 36),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(11),
+                      ),
                     ),
-                    child: const Icon(
-                      Icons.child_care_rounded,
-                      color: AppTheme.primary,
-                      size: 36,
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                    onPressed: () => _pickPeriod(years),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text(child.name, style: AppTheme.headlineMd),
-                        const SizedBox(height: 5),
-                        Text(
-                          '${CalculationHelper.calculateAge(child.birthDate)} • ${child.gender}',
-                          style: AppTheme.bodySm,
+                        const Icon(Icons.calendar_today_rounded, size: 15),
+                        const SizedBox(width: 5),
+                        Flexible(
+                          child: Text(
+                            period.isEmpty ? 'Semua' : period,
+                            style: AppTheme.labelMd,
+                          ),
                         ),
+                        const Icon(Icons.expand_more, size: 16),
                       ],
                     ),
                   ),
                 ],
               ),
-              const SizedBox(height: 16),
-              _metrics([
-                _metric('Berat badan terakhir', latestWeight),
-                _metric('Tinggi badan terakhir', latestHeight, cyan: true),
-              ]),
-              const SizedBox(height: 12),
-              Text(
-                'Pengukuran terakhir: ${child.lastUpdated}',
-                style: AppTheme.bodySm,
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 16),
-        _button(
-          'Catat tumbuh kembang',
-          _openingForm ? null : _openGrowthForm,
-        ),
-        const SizedBox(height: 16),
-        if (validAscending.isNotEmpty) _chart(recent, validAscending.length),
-        const SizedBox(height: 16),
-        _card(
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _sectionTitle(Icons.history, 'Riwayat pengukuran'),
-              const SizedBox(height: 12),
-              _filters(years),
-              const SizedBox(height: 12),
-              if (filtered.isEmpty)
-                Text(
-                  'Tidak ada pengukuran pada filter ini.',
-                  style: AppTheme.bodyMd,
-                )
-              else
-                ...filtered.map(
-                      (record) => Padding(
-                    padding: const EdgeInsets.only(bottom: 10),
-                    child: _historyRow(record),
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  Expanded(
+                    child: _tab(
+                      'Berat badan',
+                      _showWeight,
+                      () => setState(() => _showWeight = true),
+                    ),
                   ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: _tab(
+                      'Tinggi badan',
+                      !_showWeight,
+                      () => setState(() => _showWeight = false),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 14),
+              if (points.isNotEmpty)
+                _chart(points)
+              else
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 18),
+                  child: Text(
+                    records.isEmpty
+                        ? 'Belum ada pengukuran.'
+                        : 'Tidak ada data grafik pada periode ini.',
+                    style: AppTheme.bodyMd,
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+              if (filtered.isEmpty && (_filterMonth != 0 || _filterYear != 0))
+                TextButton(
+                  onPressed: () => setState(() {
+                    _filterMonth = 0;
+                    _filterYear = 0;
+                    _resetSelection();
+                  }),
+                  child: const Text('Tampilkan semua'),
                 ),
             ],
           ),
         ),
+        if (filtered.isNotEmpty) ...[
+          const SizedBox(height: 20),
+          Row(
+            children: [
+              Expanded(
+                child: Text('Riwayat pengukuran', style: AppTheme.headlineMd),
+              ),
+              Text('${filtered.length} catatan', style: AppTheme.bodySm),
+            ],
+          ),
+          const SizedBox(height: 12),
+          for (final (i, record) in shown.indexed)
+            _historyRow(
+              record,
+              identical(record, records.first),
+              i,
+              shown.length,
+            ),
+          if (filtered.length > _visibleCount)
+            TextButton(
+              onPressed: () => setState(() => _visibleCount += 5),
+              child: const Text('Lihat lebih banyak'),
+            ),
+        ],
       ],
     );
   }
 
-  Widget _filters(List<int> years) {
-    return Row(
+  Widget _profile(ChildProfile child) {
+    final name = Row(
       children: [
-        Expanded(
-          child: DropdownButtonFormField<int>(
-            value: _filterYear,
-            isDense: true,
-            decoration: const InputDecoration(
-              labelText: 'Tahun',
-              border: OutlineInputBorder(),
-              contentPadding: EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-            ),
-            items: [
-              const DropdownMenuItem(value: 0, child: Text('Semua')),
-              ...years.map(
-                    (year) => DropdownMenuItem(
-                  value: year,
-                  child: Text(year.toString()),
-                ),
-              ),
-            ],
-            onChanged: (value) => setState(() => _filterYear = value ?? 0),
+        Container(
+          padding: const EdgeInsets.all(9),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(15),
+          ),
+          child: const Icon(
+            Icons.child_care_rounded,
+            size: 26,
+            color: AppTheme.primary,
           ),
         ),
         const SizedBox(width: 10),
         Expanded(
-          child: DropdownButtonFormField<int>(
-            value: _filterMonth,
-            isDense: true,
-            decoration: const InputDecoration(
-              labelText: 'Bulan',
-              border: OutlineInputBorder(),
-              contentPadding: EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-            ),
-            items: [
-              const DropdownMenuItem(value: 0, child: Text('Semua')),
-              ...List.generate(12, (i) => i + 1).map(
-                    (month) => DropdownMenuItem(
-                  value: month,
-                  child: Text(_monthName(month)),
-                ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                child.name,
+                style: AppTheme.headlineMd.copyWith(color: Colors.white),
+              ),
+              const SizedBox(height: 2),
+              Text(
+                CalculationHelper.calculateAge(child.birthDate),
+                style: AppTheme.bodySm.copyWith(color: Colors.white),
               ),
             ],
-            onChanged: (value) => setState(() => _filterMonth = value ?? 0),
           ),
         ),
       ],
     );
-  }
-
-  String _monthName(int month) {
-    const names = [
-      'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun',
-      'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des',
-    ];
-    return names[month - 1];
-  }
-
-  Widget _historyRow(GrowthRecord record) => _innerCard(
-    Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const Icon(
-          Icons.calendar_month_outlined,
-          color: AppTheme.primary,
-          size: 20,
+    final add = FilledButton.icon(
+      style: FilledButton.styleFrom(
+        backgroundColor: Colors.white,
+        foregroundColor: AppTheme.onPrimaryFixedVariant,
+        minimumSize: const Size(0, 42),
+        padding: const EdgeInsets.symmetric(horizontal: 13),
+      ),
+      onPressed: _openingForm ? null : () => _openGrowthForm(),
+      icon: const Icon(Icons.add_rounded, size: 19),
+      label: const Text('Catat'),
+    );
+    return Container(
+      clipBehavior: Clip.antiAlias,
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          colors: [Color(0xff3048ac), Color(0xff4965d5)],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
         ),
-        const SizedBox(width: 8),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(record.date, style: AppTheme.labelLg),
-              const SizedBox(height: 4),
-              Text(
-                'BB ${_measurement(record.weight, 'kg')} · TB ${_measurement(record.height, 'cm')}',
-                style: AppTheme.bodySm,
-              ),
-              if (record.facility.trim().isNotEmpty) ...[
-                const SizedBox(height: 3),
-                Text(record.facility, style: AppTheme.bodySm),
-              ],
-            ],
-          ),
-        ),
-      ],
-    ),
-  );
-
-  Widget _chart(List<GrowthRecord> recent, int total) {
-    final unit = _showWeight ? 'kg' : 'cm';
-    final values = recent
-        .map((r) => _showWeight ? r.weight : r.height)
-        .toList();
-    return _card(
-      Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        borderRadius: BorderRadius.circular(21),
+      ),
+      child: Stack(
         children: [
-          _sectionTitle(Icons.show_chart, 'Grafik pertumbuhan'),
-          const SizedBox(height: 14),
-          Row(
-            children: [
-              Expanded(
-                child: _tab(
-                  'Berat badan',
-                  _showWeight,
-                      () => setState(() => _showWeight = true),
+          for (final radius in [74.0, 98.0])
+            Positioned(
+              right: 13.0 - radius,
+              top: -radius - 6,
+              child: Container(
+                width: radius * 2,
+                height: radius * 2,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: Colors.white.withAlpha(15),
+                    width: 18,
+                  ),
                 ),
               ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: _tab(
-                  'Tinggi badan',
-                  !_showWeight,
-                      () => setState(() => _showWeight = false),
-                ),
-              ),
-            ],
+            ),
+          Padding(
+            padding: const EdgeInsets.all(17),
+            child: LayoutBuilder(
+              builder: (context, box) {
+                if (box.maxWidth <
+                    MediaQuery.textScalerOf(context).scale(226)) {
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [name, const SizedBox(height: 10), add],
+                  );
+                }
+                return Row(
+                  children: [
+                    Expanded(child: name),
+                    const SizedBox(width: 6),
+                    add,
+                  ],
+                );
+              },
+            ),
           ),
-          const SizedBox(height: 14),
-          if (values.isEmpty)
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 26),
-              child: Center(
-                child: Text(
-                  'Belum ada pengukuran bertanggal.',
-                  textAlign: TextAlign.center,
-                  style: AppTheme.bodySm,
-                ),
-              ),
-            )
-          else ...[
-            Text(
-              _measurement(values.last, unit),
-              style: AppTheme.headlineLgMobile,
-            ),
-            const SizedBox(height: 4),
-            Text('Pengukuran terakhir', style: AppTheme.bodySm),
-            const SizedBox(height: 8),
-            SizedBox(
-              height: 230,
-              width: double.infinity,
-              child: CustomPaint(
-                painter: _GrowthLinePainter(
-                  values: values,
-                  dates: recent.map((r) => _shortDate(r.date)).toList(),
-                  unit: unit,
-                ),
-              ),
-            ),
-            Text(
-              'Menampilkan ${recent.length} pengukuran terbaru.',
-              style: AppTheme.bodySm,
-            ),
-          ],
         ],
       ),
     );
   }
 
+  Future<void> _pickPeriod(List<int> years) async {
+    var year = _filterYear;
+    var month = _filterMonth;
+    final chosen = await showModalBottomSheet<(int, int)>(
+      context: context,
+      backgroundColor: Colors.white,
+      showDragHandle: true,
+      useSafeArea: true,
+      builder: (sheet) => SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text('Periode pengukuran', style: AppTheme.headlineMd),
+              const SizedBox(height: 20),
+              DropdownButtonFormField<int>(
+                initialValue: year,
+                isExpanded: true,
+                decoration: const InputDecoration(
+                  labelText: 'Tahun',
+                  border: OutlineInputBorder(),
+                ),
+                items: [
+                  const DropdownMenuItem(value: 0, child: Text('Semua tahun')),
+                  for (final y in years)
+                    DropdownMenuItem(value: y, child: Text('$y')),
+                ],
+                onChanged: (v) => year = v ?? 0,
+              ),
+              const SizedBox(height: 16),
+              DropdownButtonFormField<int>(
+                initialValue: month,
+                isExpanded: true,
+                decoration: const InputDecoration(
+                  labelText: 'Bulan',
+                  border: OutlineInputBorder(),
+                ),
+                items: [
+                  const DropdownMenuItem(value: 0, child: Text('Semua bulan')),
+                  for (var i = 1; i <= 12; i++)
+                    DropdownMenuItem(value: i, child: Text(_monthName(i))),
+                ],
+                onChanged: (v) => month = v ?? 0,
+              ),
+              const SizedBox(height: 16),
+              FilledButton(
+                onPressed: () => Navigator.pop(sheet, (year, month)),
+                child: const Text('Terapkan'),
+              ),
+              TextButton(
+                onPressed: () => Navigator.pop(sheet, (0, 0)),
+                child: const Text('Tampilkan semua'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (!mounted || chosen == null) return;
+    setState(() {
+      _filterYear = chosen.$1;
+      _filterMonth = chosen.$2;
+      _resetSelection();
+    });
+  }
+
+  String _monthName(int month) {
+    const names = [
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'Mei',
+      'Jun',
+      'Jul',
+      'Agu',
+      'Sep',
+      'Okt',
+      'Nov',
+      'Des',
+    ];
+    return names[month - 1];
+  }
+
+  static const _teal = Color(0xff087f78);
+  Color get _accent => _showWeight ? AppTheme.primary : _teal;
+
+  Widget _reading(IconData icon, Color color, String value) => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Icon(icon, color: color, size: 18),
+      const SizedBox(width: 5),
+      Flexible(child: Text(value, style: AppTheme.bodyMd)),
+    ],
+  );
+
+  Widget _historyRow(GrowthRecord record, bool latest, int i, int count) {
+    return Stack(
+      children: [
+        if (count > 1)
+          Positioned(
+            left: 7,
+            top: i == 0 ? 25 : 0,
+            bottom: i == count - 1 ? null : 0,
+            height: i == count - 1 ? 25 : null,
+            child: Container(width: 2, color: const Color(0xffcfdbf7)),
+          ),
+        Positioned(
+          top: 18,
+          left: 1,
+          child: Container(
+            height: 14,
+            width: 14,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: latest ? AppTheme.primary : const Color(0xff91a9e8),
+              border: Border.all(color: Colors.white, width: 3),
+              boxShadow: const [
+                BoxShadow(color: Color(0xffbaccfa), spreadRadius: 1),
+              ],
+            ),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.only(left: 25, bottom: 10),
+          child: _innerCard(
+            Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 4,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          Text(
+                            _prettyDate(record.date),
+                            style: AppTheme.labelLg,
+                          ),
+                          if (latest)
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 7,
+                                vertical: 3,
+                              ),
+                              decoration: BoxDecoration(
+                                color: AppTheme.surfaceContainer,
+                                borderRadius: BorderRadius.circular(7),
+                              ),
+                              child: Text(
+                                'Terbaru',
+                                style: AppTheme.labelMd.copyWith(
+                                  fontSize: 11,
+                                  color: AppTheme.onPrimaryFixedVariant,
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+                      const SizedBox(height: 7),
+                      Wrap(
+                        spacing: 14,
+                        runSpacing: 5,
+                        children: [
+                          _reading(
+                            Icons.monitor_weight_outlined,
+                            AppTheme.primary,
+                            _measurement(record.weight, 'kg'),
+                          ),
+                          _reading(
+                            Icons.straighten_rounded,
+                            _teal,
+                            _measurement(record.height, 'cm'),
+                          ),
+                        ],
+                      ),
+                      if (record.facility.trim().isNotEmpty) ...[
+                        const SizedBox(height: 5),
+                        Text(record.facility, style: AppTheme.bodySm),
+                      ],
+                    ],
+                  ),
+                ),
+                if (record.id != null)
+                  IconButton(
+                    tooltip: 'Koreksi pengukuran',
+                    onPressed: _openingForm
+                        ? null
+                        : () => _openGrowthForm(record.id),
+                    icon: const Icon(
+                      Icons.edit_outlined,
+                      size: 20,
+                      color: AppTheme.primary,
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  String _prettyDate(String input) {
+    final d = _recordDate(input);
+    return d.year == 1900 ? input : '${d.day} ${_monthName(d.month)} ${d.year}';
+  }
+
+  Widget _chart(List<GrowthRecord> points) {
+    final unit = _showWeight ? 'kg' : 'cm';
+    final values = points
+        .map((item) => _showWeight ? item.weight : item.height)
+        .toList();
+    final dates = points.map((item) => _shortDate(item.date)).toList();
+    final index = _selected ?? points.length - 1;
+    final label = _measurement(values[index], unit);
+    final date = _prettyDate(points[index].date);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          spacing: 8,
+          runSpacing: 3,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            Text(
+              label,
+              style: AppTheme.headlineLgMobile.copyWith(
+                color: AppTheme.onPrimaryFixedVariant,
+              ),
+            ),
+            Text(date, style: AppTheme.labelLg),
+          ],
+        ),
+        const SizedBox(height: 6),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final width = math.max(
+              constraints.maxWidth,
+              76.0 + 52.0 * (points.length - 1),
+            );
+            return SingleChildScrollView(
+              key: ValueKey('plot-$_filterYear-$_filterMonth-${points.length}'),
+              scrollDirection: Axis.horizontal,
+              reverse: true,
+              child: Semantics(
+                label: _showWeight ? 'Berat badan' : 'Tinggi badan',
+                value: '$date, $label',
+                onIncrease: index + 1 < points.length
+                    ? () => setState(() => _selected = index + 1)
+                    : null,
+                onDecrease: index > 0
+                    ? () => setState(() => _selected = index - 1)
+                    : null,
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTapUp: (tap) {
+                    final fraction =
+                        ((tap.localPosition.dx - _GrowthLinePainter.left) /
+                                (width -
+                                    _GrowthLinePainter.left -
+                                    _GrowthLinePainter.right))
+                            .clamp(0.0, 1.0);
+                    setState(
+                      () =>
+                          _selected = (fraction * (points.length - 1)).round(),
+                    );
+                  },
+                  child: CustomPaint(
+                    size: Size(width, 180),
+                    painter: _GrowthLinePainter(
+                      values: values,
+                      dates: dates,
+                      unit: unit,
+                      selected: index,
+                      tooltip: _selected == null ? null : '$date · $label',
+                    ),
+                  ),
+                ),
+              ),
+            );
+          },
+        ),
+        if (points.length > 1)
+          Text(
+            points.length > 5
+                ? 'Geser grafik atau ketuk titik pengukuran.'
+                : 'Ketuk titik untuk melihat pengukuran.',
+            textAlign: TextAlign.center,
+            style: AppTheme.bodySm,
+          ),
+      ],
+    );
+  }
+
   String _measurement(double? value, String unit) {
     if (value == null || !value.isFinite || value <= 0) return '—';
-    return '${value.toStringAsFixed(1)} $unit';
+    final number = value
+        .toString()
+        .replaceFirst(RegExp(r'\.0+$'), '')
+        .replaceAll('.', ',');
+    return '$number $unit';
   }
 
   Widget _card(Widget child) => Container(
     width: double.infinity,
-    padding: const EdgeInsets.all(18),
+    padding: const EdgeInsets.all(14),
     decoration: BoxDecoration(
       color: Colors.white,
       borderRadius: BorderRadius.circular(20),
@@ -435,52 +711,6 @@ class _CatatanScreenState extends State<CatatanScreen> {
     child: child,
   );
 
-  Widget _sectionTitle(IconData icon, String title) => Row(
-    children: [
-      Icon(icon, color: AppTheme.primary, size: 22),
-      const SizedBox(width: 8),
-      Expanded(child: Text(title, style: AppTheme.headlineMd)),
-    ],
-  );
-
-  Widget _metrics(List<Widget> items) => LayoutBuilder(
-    builder: (context, constraints) {
-      final columns = constraints.maxWidth < 240 ? 1 : 2;
-      final width = (constraints.maxWidth - (columns - 1) * 10) / columns;
-      return Wrap(
-        spacing: 10,
-        runSpacing: 10,
-        children: items
-            .map((item) => SizedBox(width: width, child: item))
-            .toList(),
-      );
-    },
-  );
-
-  Widget _metric(String label, String value, {bool cyan = false}) => Container(
-    constraints: const BoxConstraints(minHeight: 82),
-    padding: const EdgeInsets.all(12),
-    decoration: BoxDecoration(
-      color: cyan ? const Color(0xFFE6FAFF) : AppTheme.surfaceContainer,
-      borderRadius: BorderRadius.circular(12),
-    ),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(label, style: AppTheme.bodySm),
-        const SizedBox(height: 6),
-        Text(
-          value,
-          style: AppTheme.labelLg.copyWith(
-            fontSize: 18,
-            fontWeight: FontWeight.bold,
-            color: AppTheme.onSurface,
-          ),
-        ),
-      ],
-    ),
-  );
-
   Widget _button(String label, VoidCallback? onPressed) => SizedBox(
     width: double.infinity,
     child: ElevatedButton(
@@ -496,41 +726,73 @@ class _CatatanScreenState extends State<CatatanScreen> {
     ),
   );
 
-  Widget _tab(String label, bool selected, VoidCallback onTap) => InkWell(
-    borderRadius: BorderRadius.circular(12),
-    onTap: onTap,
-    child: Container(
-      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 6),
-      decoration: BoxDecoration(
-        color: selected ? AppTheme.primaryFixed : AppTheme.surfaceContainerLow,
+  Widget _tab(String label, bool selected, VoidCallback onTap) {
+    final color = selected ? Colors.white : AppTheme.onSurfaceVariant;
+    return Semantics(
+      selected: selected,
+      button: true,
+      child: Material(
+        color: selected ? _accent : AppTheme.surfaceContainerLow,
         borderRadius: BorderRadius.circular(12),
-      ),
-      child: Text(
-        label,
-        textAlign: TextAlign.center,
-        style: AppTheme.labelMd.copyWith(
-          color: selected
-              ? AppTheme.onPrimaryFixedVariant
-              : AppTheme.onSurfaceVariant,
-          fontWeight: selected ? FontWeight.bold : FontWeight.normal,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(12),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 4),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(
+                  label == 'Berat badan'
+                      ? Icons.monitor_weight_outlined
+                      : Icons.straighten_rounded,
+                  color: color,
+                  size: 17,
+                ),
+                const SizedBox(width: 4),
+                Flexible(
+                  child: Text(
+                    label,
+                    textAlign: TextAlign.center,
+                    style: AppTheme.labelMd.copyWith(
+                      color: color,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 
   DateTime _recordDate(String value) {
     final months = <String, int>{
-      'januari': 1, 'februari': 2, 'maret': 3, 'april': 4,
-      'mei': 5, 'juni': 6, 'juli': 7, 'agustus': 8,
-      'september': 9, 'oktober': 10, 'november': 11, 'desember': 12,
+      'januari': 1,
+      'februari': 2,
+      'maret': 3,
+      'april': 4,
+      'mei': 5,
+      'juni': 6,
+      'juli': 7,
+      'agustus': 8,
+      'september': 9,
+      'oktober': 10,
+      'november': 11,
+      'desember': 12,
     };
     final parts = value.trim().toLowerCase().split(RegExp(r'\s+'));
     if (parts.length == 3) {
       final day = int.tryParse(parts[0]);
       final month = months[parts[1]];
       final year = int.tryParse(parts[2]);
-      if (day != null && month != null && year != null &&
-          day >= 1 && day <= 31) {
+      if (day != null &&
+          month != null &&
+          year != null &&
+          day >= 1 &&
+          day <= 31) {
         final date = DateTime(year, month, day);
         if (date.year == year && date.month == month && date.day == day) {
           return date;
@@ -566,22 +828,32 @@ class _GrowthLinePainter extends CustomPainter {
   final List<double> values;
   final List<String> dates;
   final String unit;
+  final int selected;
+  final String? tooltip;
+  static const left = 39.0;
+  static const right = 27.0;
 
   _GrowthLinePainter({
     required this.values,
     required this.dates,
     required this.unit,
+    required this.selected,
+    required this.tooltip,
   });
 
   @override
   void paint(Canvas canvas, Size size) {
     if (values.isEmpty || size.width < 100 || size.height < 100) return;
 
-    const left = 46.0;
-    const right = 12.0;
-    const top = 20.0;
+    final accent = unit == 'kg' ? AppTheme.primary : const Color(0xff087f78);
+    const top = 35.0;
     const bottom = 38.0;
-    final plot = Rect.fromLTRB(left, top, size.width - right, size.height - bottom);
+    final plot = Rect.fromLTRB(
+      left,
+      top,
+      size.width - right,
+      size.height - bottom,
+    );
     if (plot.width <= 0 || plot.height <= 0) return;
 
     final smallest = values.reduce(math.min);
@@ -602,17 +874,35 @@ class _GrowthLinePainter extends CustomPainter {
     final axisPaint = Paint()
       ..color = AppTheme.outlineVariant
       ..strokeWidth = 1;
-    const labelStyle = TextStyle(fontSize: 10, color: AppTheme.onSurfaceVariant);
+    const labelStyle = TextStyle(
+      fontSize: 11,
+      color: AppTheme.onSurfaceVariant,
+    );
 
     for (var i = 0; i <= tickCount; i++) {
       final tick = axisMin + step * i;
-      final y = plot.bottom - (tick - axisMin) / (axisMax - axisMin) * plot.height;
+      final y =
+          plot.bottom - (tick - axisMin) / (axisMax - axisMin) * plot.height;
       canvas.drawLine(Offset(plot.left, y), Offset(plot.right, y), gridPaint);
-      _drawLabel(canvas, _formatNumber(tick, step), Offset(plot.left - 7, y),
-          style: labelStyle, alignRight: true, centerY: true);
+      _drawLabel(
+        canvas,
+        _formatNumber(tick, step).replaceAll('.', ','),
+        Offset(plot.left - 7, y),
+        style: labelStyle,
+        alignRight: true,
+        centerY: true,
+      );
     }
-    canvas.drawLine(Offset(plot.left, plot.top), Offset(plot.left, plot.bottom), axisPaint);
-    canvas.drawLine(Offset(plot.left, plot.bottom), Offset(plot.right, plot.bottom), axisPaint);
+    canvas.drawLine(
+      Offset(plot.left, plot.top),
+      Offset(plot.left, plot.bottom),
+      axisPaint,
+    );
+    canvas.drawLine(
+      Offset(plot.left, plot.bottom),
+      Offset(plot.right, plot.bottom),
+      axisPaint,
+    );
     _drawLabel(canvas, unit, const Offset(2, 3), style: labelStyle);
 
     final points = <Offset>[];
@@ -620,7 +910,9 @@ class _GrowthLinePainter extends CustomPainter {
       final x = values.length == 1
           ? plot.center.dx
           : plot.left + (i / (values.length - 1)) * plot.width;
-      final y = plot.bottom - ((values[i] - axisMin) / (axisMax - axisMin)) * plot.height;
+      final y =
+          plot.bottom -
+          ((values[i] - axisMin) / (axisMax - axisMin)) * plot.height;
       points.add(Offset(x, y));
     }
 
@@ -633,12 +925,20 @@ class _GrowthLinePainter extends CustomPainter {
         ..lineTo(points.last.dx, plot.bottom)
         ..lineTo(points.first.dx, plot.bottom)
         ..close();
-      canvas.drawPath(area, Paint()..color = AppTheme.primaryFixed.withValues(alpha: 0.55));
+      canvas.drawPath(
+        area,
+        Paint()
+          ..shader = LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [accent.withAlpha(75), accent.withAlpha(3)],
+          ).createShader(plot),
+      );
       canvas.drawPath(
         path,
         Paint()
-          ..color = AppTheme.primary
-          ..strokeWidth = 2.5
+          ..color = accent
+          ..strokeWidth = 2.8
           ..style = PaintingStyle.stroke
           ..strokeJoin = StrokeJoin.round
           ..strokeCap = StrokeCap.round,
@@ -646,10 +946,49 @@ class _GrowthLinePainter extends CustomPainter {
     }
     for (final point in points) {
       canvas.drawCircle(point, 4.5, Paint()..color = Colors.white);
-      canvas.drawCircle(point, 3.3, Paint()..color = AppTheme.primary);
+      canvas.drawCircle(point, 3.3, Paint()..color = accent);
     }
 
-    final indices = <int>{0, values.length ~/ 2, values.length - 1}.toList()..sort();
+    canvas.drawCircle(
+      points[selected],
+      9,
+      Paint()..color = accent.withAlpha(50),
+    );
+    canvas.drawCircle(points[selected], 6, Paint()..color = accent);
+    canvas.drawCircle(points[selected], 2.7, Paint()..color = Colors.white);
+    if (tooltip != null) {
+      final p = points[selected];
+      final tip = TextPainter(
+        text: TextSpan(
+          text: tooltip,
+          style: const TextStyle(
+            color: Colors.white,
+            fontSize: 12,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        textDirection: TextDirection.ltr,
+        maxLines: 1,
+        ellipsis: '…',
+      )..layout(maxWidth: size.width - 22);
+      final x = (p.dx - tip.width / 2)
+          .clamp(10.0, size.width - tip.width - 10)
+          .toDouble();
+      final y = math.max(6.0, p.dy - tip.height - 18);
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromLTWH(x - 8, y - 5, tip.width + 16, tip.height + 10),
+          const Radius.circular(9),
+        ),
+        Paint()..color = AppTheme.onSurface,
+      );
+      tip.paint(canvas, Offset(x, y));
+    }
+    final indices = <int>{
+      0,
+      if (plot.width >= 190) values.length ~/ 2,
+      values.length - 1,
+    }.toList()..sort();
     for (final index in indices) {
       if (index >= dates.length) continue;
       final painter = TextPainter(
@@ -658,14 +997,18 @@ class _GrowthLinePainter extends CustomPainter {
         maxLines: 1,
       )..layout(maxWidth: 66);
       final centerX = points[index].dx;
-      final x = (centerX - painter.width / 2).clamp(0.0, size.width - painter.width).toDouble();
+      final x = (centerX - painter.width / 2)
+          .clamp(0.0, size.width - painter.width)
+          .toDouble();
       painter.paint(canvas, Offset(x, plot.bottom + 11));
     }
   }
 
   double _niceStep(double raw) {
     if (raw <= 0 || !raw.isFinite) return 1;
-    final magnitude = math.pow(10, (math.log(raw) / math.ln10).floor()).toDouble();
+    final magnitude = math
+        .pow(10, (math.log(raw) / math.ln10).floor())
+        .toDouble();
     final fraction = raw / magnitude;
     final double rounded = fraction <= 1
         ? 1.0
@@ -683,18 +1026,20 @@ class _GrowthLinePainter extends CustomPainter {
     if (step >= 1 && step == step.roundToDouble()) {
       return number.toStringAsFixed(0);
     }
-    if (step >= 0.1) return number.toStringAsFixed(1);
+    if (step >= 0.1 && (step * 10).roundToDouble() == step * 10) {
+      return number.toStringAsFixed(1);
+    }
     return number.toStringAsFixed(2);
   }
 
   void _drawLabel(
-      Canvas canvas,
-      String text,
-      Offset position, {
-        required TextStyle style,
-        bool alignRight = false,
-        bool centerY = false,
-      }) {
+    Canvas canvas,
+    String text,
+    Offset position, {
+    required TextStyle style,
+    bool alignRight = false,
+    bool centerY = false,
+  }) {
     final painter = TextPainter(
       text: TextSpan(text: text, style: style),
       textDirection: TextDirection.ltr,
@@ -711,7 +1056,9 @@ class _GrowthLinePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _GrowthLinePainter old) {
-    if (old.unit != unit ||
+    if (old.tooltip != tooltip ||
+        old.selected != selected ||
+        old.unit != unit ||
         old.values.length != values.length ||
         old.dates.length != dates.length) {
       return true;

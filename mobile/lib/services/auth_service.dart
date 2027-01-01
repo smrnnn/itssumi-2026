@@ -193,4 +193,46 @@ class AuthService {
       await _storage.delete(key: _tokenKey);
     }
   }
+
+  Future<void> updateName(String token, String name) async {
+    if (await getToken() != token) {
+      throw const ApiException('Sesi berubah. Muat ulang profil.');
+    }
+    await _api.request(
+      'PATCH',
+      '/api/v1/profile',
+      token: token,
+      body: {'name': name.trim()},
+    );
+    if (await getToken() != token) {
+      throw const ApiException('Muat ulang profil untuk memeriksa perubahan.');
+    }
+  }
+
+  Future<void> changePassword(
+    String token,
+    String current,
+    String next,
+    String confirmation,
+  ) async {
+    if (await getToken() != token) {
+      throw const ApiException('Sesi berubah. Muat ulang profil.');
+    }
+    await _api.request(
+      'PUT',
+      '/api/v1/profile/password',
+      token: token,
+      body: {
+        'current_password': current,
+        'new_password': next,
+        'new_password_confirmation': confirmation,
+      },
+    );
+    if (await getToken() != token) {
+      throw const ApiException(
+        'Sesi berubah. Masuk kembali dengan kata sandi baru.',
+      );
+    }
+    await _storage.delete(key: _tokenKey);
+  }
 }

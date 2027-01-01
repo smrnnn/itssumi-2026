@@ -112,6 +112,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
     setState(() {
       _currentIndex = index;
     });
+    // ItsSumi 25.2 - muat ulang saat Catatan dibuka atau dipilih kembali.
+    if (index == 2) {
+      _loadChildData();
+    }
   }
 
   // ==========================================

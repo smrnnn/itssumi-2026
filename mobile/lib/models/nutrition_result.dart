@@ -19,13 +19,6 @@ num _number(dynamic value, {bool nonNegative = false}) {
   return value;
 }
 
-bool _flag(dynamic value) {
-  if (value is! bool) {
-    throw const FormatException('Format status hasil gizi tidak valid.');
-  }
-  return value;
-}
-
 String _date(dynamic value) {
   final text = _text(value);
   final parsed = DateTime.tryParse(text);
@@ -99,108 +92,44 @@ class AkgResult {
   }
 }
 
-class ZScoreIndex {
-  final String index;
-  final num? zScore;
-  final String? status;
-  final bool needsVerification;
-  final String? note;
-
-  const ZScoreIndex({
-    required this.index,
-    required this.zScore,
-    required this.status,
-    required this.needsVerification,
-    required this.note,
-  });
-
-  factory ZScoreIndex.fromApi(Map<String, dynamic> json) {
-    return ZScoreIndex(
-      index: _text(json['indeks']),
-      zScore: json['z_score'] == null ? null : _number(json['z_score']),
-      status: json['status'] == null ? null : _text(json['status']),
-      needsVerification: _flag(json['perlu_verifikasi']),
-      note: json['catatan'] == null
-          ? null
-          : _text(json['catatan'], allowEmpty: true),
-    );
-  }
-
-  String get label =>
-      const <String, String>{
-        'BB_U': 'BB/U',
-        'PB_U': 'PB/U',
-        'TB_U': 'TB/U',
-        'BB_PB': 'BB/PB',
-        'BB_TB': 'BB/TB',
-        'IMT_U': 'IMT/U',
-      }[index] ??
-      index;
-
-  bool get incomplete => zScore == null || status == null;
-}
-
 class AssessmentResult {
-  final int childId;
-  final int recordId;
+  final String status;
+  final String label;
+  final String summary;
+  final String? note;
   final String measurementDate;
   final int ageMonths;
-  final List<ZScoreIndex> indices;
-  final bool needsVerification;
-  final String method;
-  final String note;
-
-  const AssessmentResult({
-    required this.childId,
-    required this.recordId,
-    required this.measurementDate,
-    required this.ageMonths,
-    required this.indices,
-    required this.needsVerification,
-    required this.method,
-    required this.note,
-  });
+  const AssessmentResult._(
+    this.status,
+    this.label,
+    this.summary,
+    this.note,
+    this.measurementDate,
+    this.ageMonths,
+  );
 
   factory AssessmentResult.fromApi(
     Map<String, dynamic> json, {
     required int expectedChildId,
     required int expectedRecordId,
   }) {
-    final childId = _integer(json['child_id'], minimum: 1);
-    final recordId = _integer(json['record_id'], minimum: 1);
-    if (childId != expectedChildId || recordId != expectedRecordId) {
-      throw const FormatException('Hasil bukan untuk pengukuran ini.');
+    if (_integer(json['child_id'], minimum: 1) != expectedChildId ||
+        _integer(json['record_id'], minimum: 1) != expectedRecordId) {
+      throw const FormatException('Hasil tidak sesuai dengan pengukuran.');
     }
-
-    final raw = json['hasil'];
-    if (raw is! List) {
-      throw const FormatException('Daftar indeks tidak valid.');
+    final status = _text(json['status']);
+    final age = _integer(json['usia_bulan']);
+    if (age > 59 ||
+        !const {'sesuai_usia', 'perlu_perhatian'}.contains(status)) {
+      throw const FormatException('Ringkasan tidak dikenali.');
     }
-    final indices = raw.map((item) {
-      if (item is! Map<String, dynamic>) {
-        throw const FormatException('Indeks hasil tidak valid.');
-      }
-      return ZScoreIndex.fromApi(item);
-    }).toList();
-
-    if (indices.map((item) => item.index).toSet().length != indices.length) {
-      throw const FormatException('Indeks hasil terduplikasi.');
-    }
-
-    return AssessmentResult(
-      childId: childId,
-      recordId: recordId,
-      measurementDate: _date(json['tanggal_pengukuran']),
-      ageMonths: _integer(json['usia_bulan']),
-      indices: indices,
-      needsVerification: _flag(json['perlu_verifikasi']),
-      method: _text(json['metode']),
-      note: _text(json['catatan'], allowEmpty: true),
+    return AssessmentResult._(
+      status,
+      _text(json['label']),
+      _text(json['ringkasan']),
+      json['catatan'] == null ? null : _text(json['catatan']),
+      _date(json['tanggal_pengukuran']),
+      age,
     );
   }
-
-  bool get showVerification =>
-      needsVerification ||
-      indices.length != 4 ||
-      indices.any((item) => item.needsVerification || item.incomplete);
 }
