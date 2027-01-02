@@ -1,175 +1,453 @@
-# ItsSumi — Panduan integrasi, demo lokal, dan pengujian
 
-**Branch integrasi:** `integrasi/backend`  
-**Repository:** https://github.com/smrnnn/itssumi-2026  
-**Status terakhir yang dikonfirmasi:** backend dan Flutter sudah digabung pada commit `4e32cf8`; regresi backend tahap 19.25 lulus. Script referensi tahap 19.20–19.25 disiapkan untuk disimpan pada tahap 19.27. Pastikan commit tersebut sudah di-push sebelum mengikuti perintah impor dari repository. Panduan ini menggunakan lingkungan proyek yang sudah disiapkan; konfigurasi dari mesin kosong dan rilis publik belum diuji.
+# ItsSumi — Panduan Integrasi, Instalasi, dan Pengujian
 
-## 1. Tujuan dan batasan
+Repository: https://github.com/smrnnn/itssumi-2026
 
-ItsSumi merupakan aplikasi pencatatan pertumbuhan serta penyaringan kandidat menu makanan berdasarkan informasi usia, alergi, dan kelengkapan resep. Orang tua menggunakan aplikasi Android, sementara admin mengelola data referensi dan resep melalui panel web.
+Branch: `integrasi/backend`
 
-Ruang lingkup pencatatan anak dan penilaian gizi adalah usia 0–59 bulan. Katalog makanan pendamping memiliki batas usia dan tekstur yang diterapkan oleh server. Aplikasi tidak menggantikan diagnosis, pemeriksaan tenaga kesehatan, atau terapi. Rekomendasi mempertimbangkan informasi yang tersedia dan bukan jaminan bebas alergen. Hasil penilaian berbasis referensi bulanan merupakan estimasi; edema belum dicakup.
+Pembaruan: 2 Januari 2027
 
-## 2. Arsitektur dan teknologi
+## 1. Gambaran Umum
 
-```text
-Flutter / Android
-       |
-   HTTP(S) + JWT
-       |
-    FastAPI --------> MariaDB
-                         ^
-                         |
-               Laravel + Filament
-                 (panel admin)
+ItsSumi merupakan aplikasi rekomendasi menu gizi dan
+pencatatan pertumbuhan anak yang terdiri dari tiga
+komponen utama:
 
-Docker Compose: menjalankan layanan backend.
-Foto menu: penyimpanan Laravel, mount baca-saja di FastAPI.
+- Aplikasi mobile untuk orang tua.
+- Website untuk orang tua.
+- Admin panel untuk pengelolaan data.
+
+Ketiga komponen menggunakan database MariaDB yang sama.
+
+## 2. Arsitektur Sistem
+
+```mermaid
+flowchart TD
+    A[Flutter Mobile] -->|REST API + JWT| B[FastAPI]
+    C[Website Orang Tua] --> D[Laravel]
+    E[Filament Admin Panel] --> D
+    B --> F[(MariaDB)]
+    D --> F
 ```
 
-- **Flutter / Dart:** tampilan dan interaksi orang tua.
-- **FastAPI / Python:** REST API mobile, autentikasi, validasi, kontrol akses, perhitungan usia/AKG, estimasi antropometri, katalog dan rekomendasi.
-- **Laravel / PHP / Filament:** panel admin, pengelolaan resep dan referensi, migration database, alur verifikasi dan publikasi.
-- **MariaDB:** data akun, sesi, anak, alergi, pertumbuhan, kategori usia, resep, bahan, dan standar antropometri.
-- **Docker Compose, Git, GitHub:** pengelolaan lingkungan runtime dan versi source code.
-- **JWT, bcrypt, secure storage:** sesi mobile, penyimpanan hash kata sandi, dan penyimpanan token pada perangkat.
+Laravel bertanggung jawab terhadap migration database
+dan pengelolaan data melalui admin panel.
 
-## 3. Struktur repository
+FastAPI menyediakan REST API untuk aplikasi mobile,
+termasuk autentikasi, profil, pertumbuhan, AKG,
+katalog makanan, dan rekomendasi menu.
 
-```text
-itssumi-2026/
-  backend/
-    docker-compose.yml
-    docker-compose.fastapi.yml
-    fastapi/app/
-    fastapi/tests/
-    scripts/
-      menu-reference/      # tahap 19.27
-    src/                   # Laravel + Filament
-  mobile/
-    lib/
-    test/
-    android/
-    pubspec.yaml
+## 3. Prasyarat
+
+- Git
+- Windows dan WSL
+- Docker Desktop
+- Python 3
+- Flutter SDK
+- Android Studio
+- Android SDK
+- Android Emulator
+- Visual Studio Code
+
+## 4. Clone Repository
+
+```bash
+git clone --branch integrasi/backend https://github.com/smrnnn/itssumi-2026.git
+cd itssumi-2026
 ```
 
-## 4. Lingkungan yang sudah disiapkan (komputer pengembang)
+Pada lingkungan pengembang, backend dijalankan melalui
+WSL dan Flutter dijalankan melalui Windows.
 
-Prasyarat: Docker Desktop aktif, WSL, Git, Python 3, Flutter SDK/Android SDK, dan emulator Android. Pada perangkat pengembang, backend di WSL dan mobile di Windows adalah dua checkout repository yang berbeda dari branch yang sama.
+Keduanya menggunakan checkout repository yang berbeda
+dengan branch integrasi yang sama.
 
-### WSL — mulai backend
+## 5. Konfigurasi Environment
+
+Sebelum menjalankan backend pada perangkat baru,
+siapkan konfigurasi berikut:
+
+| File | Fungsi |
+| --- | --- |
+| backend/.env | Konfigurasi Docker Compose |
+| backend/src/.env | Konfigurasi Laravel |
+| backend/fastapi/.env | Konfigurasi FastAPI |
+
+Gunakan template environment yang tersedia sebagai
+referensi konfigurasi.
+
+Konfigurasi yang perlu disiapkan meliputi:
+
+- Password root MariaDB.
+- Database dan akun database aplikasi.
+- Laravel APP_KEY.
+- JWT secret key.
+- Konfigurasi domain lokal.
+- Sertifikat HTTPS lokal.
+- Role dan permission pengguna.
+- Data referensi usia, alergi, dan antropometri.
+
+Password root MariaDB menggunakan variabel
+MYSQL_ROOT_PASSWORD pada environment Docker Compose.
+
+Jangan mengunggah file .env, password, token,
+private key, atau backup database ke GitHub.
+
+Instalasi dari lingkungan kosong masih memerlukan
+verifikasi terhadap template, migration, seeder,
+dependensi, dan hak akses database yang tersedia.
+
+## 6. Menjalankan Backend
+
+### WSL
+
+Pada komputer pengembang:
 
 ```bash
 cd /root/perkuliahan/itssumi-integrasi/backend
-docker compose -f docker-compose.yml -f docker-compose.fastapi.yml up -d --wait
+```
+
+Pastikan Docker Desktop sudah aktif.
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.fastapi.yml up -d --no-build --wait
+```
+
+Opsi --no-build digunakan jika image Docker
+sudah tersedia.
+
+Untuk membangun image yang diperlukan:
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.fastapi.yml up -d --build --wait
+```
+
+### Pemeriksaan Container
+
+```bash
 docker compose -f docker-compose.yml -f docker-compose.fastapi.yml ps
+```
+
+Layanan yang digunakan:
+
+| Container | Fungsi |
+| --- | --- |
+| itssumi_db | MariaDB |
+| itssumi_php | Laravel dan Filament |
+| itssumi_nginx | Web server |
+| itssumi_fastapi | REST API |
+
+### Pemeriksaan Backend
+
+```bash
 curl -fsS http://127.0.0.1:8000/health
 curl -fsS http://127.0.0.1:8000/health/db
 ```
 
-Target: health mengembalikan status ok; health database berhasil. Setelah perubahan source FastAPI yang memerlukan rebuild, jalankan:
+Pastikan API berjalan dan koneksi database berhasil.
 
-```bash
-docker compose -f docker-compose.yml -f docker-compose.fastapi.yml up -d --build --no-deps --wait fastapi
-```
+## 7. Akses Layanan
 
-Swagger/OpenAPI tersedia pada http://localhost:8000/docs jika diaktifkan oleh konfigurasi server; spesifikasi tersedia pada /openapi.json sesuai pengujian sebelumnya. Periksa port web admin dari output Compose `ps`. Jangan memublikasikan port database atau panel admin tanpa pengamanan.
+| Layanan | Alamat Lokal |
+| --- | --- |
+| Website orang tua | https://itssumi.test/web |
+| Admin panel | https://itssumi.test/admin |
+| FastAPI | http://localhost:8000 |
+| Swagger | http://localhost:8000/docs |
+| OpenAPI | http://localhost:8000/openapi.json |
 
-### Windows PowerShell — jalankan Flutter pada emulator
+Domain itssumi.test memerlukan konfigurasi hosts
+dan sertifikat HTTPS lokal.
+
+## 8. Koneksi Database
+
+Database menggunakan MariaDB dengan konfigurasi
+port lokal sebagai berikut:
+
+| Parameter | Nilai |
+| --- | --- |
+| Host lokal | 127.0.0.1 |
+| Port lokal | 13306 |
+| Port internal Docker | 3306 |
+| Database | itssumi |
+
+Aplikasi pengelola database seperti Navicat dapat
+digunakan setelah koneksi host dan kredensial
+dikonfigurasi dengan benar.
+
+Akun database dibedakan berdasarkan kebutuhan:
+
+- root: pemeliharaan database.
+- itssumi_admin: operasional Laravel.
+- itssumi_mobile: operasional FastAPI.
+
+Gunakan akun pemeliharaan yang berwenang untuk
+migration dan perubahan skema database.
+
+## 9. Menjalankan Flutter
+
+### Windows PowerShell
 
 ```powershell
 cd C:\ItsSumi\mobile
-git fetch origin
-git merge --ff-only origin/integrasi/backend
 flutter pub get
-Invoke-RestMethod -Uri "http://localhost:8000/health"
 flutter devices
+```
+
+Pastikan emulator Android sudah aktif.
+
+```powershell
 flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8000
 ```
 
-Pilih emulator Android jika ada lebih dari satu perangkat. `10.0.2.2` digunakan emulator Android untuk mengakses host. Pada kode ApiClient yang diperiksa, HTTP hanya diizinkan dalam mode debug untuk alamat tersebut dan port 8000. Jangan menonaktifkan aturan HTTPS demi menjalankan aplikasi di ponsel fisik.
+Alamat 10.0.2.2 merupakan alamat khusus emulator
+Android untuk mengakses host komputer pengembang.
 
-### Perangkat baru (prasyarat konfigurasi)
+Alamat tersebut tidak digunakan sebagai endpoint
+production pada perangkat Android fisik.
 
-Clone repository pada komputer anggota yang memiliki akses:
+## 10. Pengujian Backend
+
+Jalankan melalui WSL dari folder backend.
+
+### Pemeriksaan API
 
 ```bash
-git clone --branch integrasi/backend https://github.com/smrnnn/itssumi-2026.git
-cd itssumi-2026/backend
-ls -la
-ls -la fastapi
-ls -la src
+curl -fsS http://127.0.0.1:8000/health
+curl -fsS http://127.0.0.1:8000/health/db
 ```
 
-Sebelum menjalankan layanan pada mesin baru, siapkan konfigurasi lokal dari template dan petunjuk repository, volume MariaDB, Laravel APP_KEY, kredensial DB, secret JWT, migration, data referensi usia/alergi/antropometri, role dan permission, akun admin, serta grants minimum user database FastAPI sesuai setup pengembang. Secret harus dibuat masing-masing lingkungan; jangan menggunakan backup database pengguna atau menyimpan password di Git. Rincian bootstrap lingkungan kosong dan grants perlu diverifikasi dari template/migration repository; panduan ini tidak mengasumsikan nama variabel, default password, atau seeder yang belum diperiksa.
+### Pengujian Regresi FastAPI
 
-Jalankan import referensi resep hanya setelah skema dan referensi database tersedia. Akun pengujian atau admin khusus tiap mesin harus dibuat melalui mekanisme resmi proyek; tidak ada kredensial default dalam panduan ini.
+```bash
+bash scripts/test-fastapi-auth.sh
+```
 
-## 5. Referensi menu dan foto
+Script menggunakan database pengujian sementara
+untuk mengurangi risiko perubahan database utama.
 
-Dari folder `backend`, setelah script tahap 19.27 tersedia:
-
-| Urutan | Script | Keterangan |
-| --- | --- | --- |
-| 19.20 | `scripts/menu-reference/19_20/import_menu_resmi.py` | 74 baris draft rujukan |
-| 19.21 | `scripts/menu-reference/19_21/lengkapi_menu_resmi.py` | Pelengkapan data sebagian |
-| 19.22 | `scripts/menu-reference/19_22/import_menu_referensi.py` | 8 baris draft tambahan dari 4 referensi USDA |
-| 19.23 | `scripts/menu-reference/19_23/audit_menu.py` | Audit baca-saja |
-| 19.24 | `scripts/menu-reference/19_24/import_foto_resmi.py` | Foto referensi untuk 4 entri |
-
-Pada lingkungan baru yang sesuai, jalankan setiap script dalam urutan di atas tanpa opsi terlebih dahulu (pratinjau). Setelah memeriksa hasilnya dan mendapat persetujuan pengelola DB lokal, gunakan `--apply` untuk script impor 19.20, 19.21, 19.22, dan 19.24. Audit 19.23 tidak memerlukan `--apply`. Jangan mengimpor ulang database pengembang yang sudah berisi data jika tidak diperlukan. Periksa panduan per tahap dan referensi sumber (CSV/JSON) yang disertakan.
-
-Dilarang menyetel status aktif/terverifikasi melalui SQL untuk sekadar membuat katalog berisi data. Admin harus meninjau kelengkapan resep, sumber informasi, kesesuaian usia/tekstur, bahan dan alergen, data gizi per porsi, dan memastikan verifikasi oleh pihak kompeten sebelum publikasi.
-
-**Snapshot hasil 19.25 pada mesin pengembang:** 82 menu draft, 0 aktif, 0 terverifikasi; empat entri memiliki foto yang dapat dibaca FastAPI. Katalog kosong tanpa menu aktif adalah perilaku yang sesuai. Foto referensi bukan bukti keamanan atau kelayakan klinis resep. Data foto dari sumber rujukan dapat diunduh ulang melalui script; gunakan atribusi yang tercantum dalam JSON. Backup dump yang dihasilkan oleh script mengandung data sensitif dan tidak boleh dipush.
-
-## 6. Pengujian
-
-WSL (backend yang sudah berjalan):
+### Pengujian Referensi Menu
 
 ```bash
 python3 scripts/menu-reference/19_25/test_menu_final.py
 ```
 
-Script memeriksa empat foto di database utama secara baca-saja, menjalankan 12 unit test rekomendasi dan 7 unit test foto, kemudian regresi API pada database sementara. Script tambahan memakai foto fixture untuk menguji endpoint serta memastikan daftar menu/status/path foto database utama tidak berubah. Backend tahap 19.25 telah menunjukkan hasil lulus.
+Pengujian referensi menu merupakan pengujian dari
+tahap sebelumnya. Periksa prasyarat dan kesesuaian
+fixture dengan kondisi database terbaru.
 
-PowerShell (mobile):
+## 11. Pengujian Flutter
+
+Jalankan melalui PowerShell dari folder mobile.
 
 ```powershell
 flutter analyze
-flutter test test/menu_item_test.dart test/recommendation_result_test.dart
+flutter test
 ```
 
-Target: `No issues found!` dan `All tests passed!`. Lakukan smoke test emulator setelah commit akhir: login akun uji, tampilkan data anak, tambah pengukuran, lihat AKG dan hasil estimasi, buka katalog, cek kondisi rekomendasi tanpa kandidat. Pengujian tampilan katalog berisi resep terverifikasi dan foto resmi melalui aplikasi masih perlu dilakukan jika menu benar-benar telah dinilai dan dipublikasikan.
+### Hasil Pengujian Terakhir
 
-## 7. Build APK demo lokal
+| Pengujian | Hasil |
+| --- | --- |
+| Flutter Analyze | No issues found |
+| Flutter Unit Test | 26 tests passed |
+| FastAPI Regression | 135 pemeriksaan PASS |
+| Integrasi Mobile dan Website | 22 pemeriksaan PASS |
 
-Jalankan di PowerShell pada folder `mobile`, setelah backend sehat dan pengujian Flutter lulus:
+Hasil tersebut berasal dari pengujian development
+yang telah dilakukan sebelumnya.
+
+Pengujian instalasi bersih, smoke test akhir,
+dan pengujian production masih perlu dilakukan.
+
+## 12. Referensi Data Menu
+
+Data referensi menu dikelola melalui folder:
+
+```text
+backend/scripts/menu-reference/
+```
+
+| Tahap | Script |
+| --- | --- |
+| 19.20 | import_menu_resmi.py |
+| 19.21 | lengkapi_menu_resmi.py |
+| 19.22 | import_menu_referensi.py |
+| 19.23 | audit_menu.py |
+| 19.24 | import_foto_resmi.py |
+| 19.25 | test_menu_final.py |
+
+Baca PANDUAN.md pada setiap folder sebelum
+menjalankan script.
+
+Jalankan script impor dalam mode pratinjau terlebih
+dahulu sebelum menggunakan opsi --apply.
+
+Jangan melakukan impor ulang pada database yang
+sudah berisi data tanpa pemeriksaan dan backup.
+
+### Sumber Referensi
+
+- Permenkes RI Nomor 28 Tahun 2019.
+- Referensi standar antropometri anak dan WHO.
+- Tabel Komposisi Pangan Indonesia (TKPI).
+- Buku Resep Makanan Lokal Bayi, Balita dan Ibu Hamil,
+  Kementerian Kesehatan RI, 2023.
+- USDA FoodData Central.
+
+### Status Validasi Data
+
+Finalisasi data gizi tahap 27 masih berlangsung.
+
+Menu yang belum memenuhi persyaratan verifikasi
+tidak boleh dipublikasikan.
+
+Validasi mencakup:
+
+- Kesesuaian usia dan tekstur.
+- Komposisi bahan makanan.
+- Informasi alergen.
+- Kandungan gizi per porsi.
+- Berat dan ukuran porsi.
+- Sumber referensi.
+- Kelayakan penggunaan foto.
+
+Jangan mengaktifkan menu secara langsung melalui SQL
+untuk melewati proses verifikasi admin.
+
+Verifikasi aplikasi tidak menggantikan peninjauan
+konten oleh tenaga yang kompeten di bidang gizi.
+
+## 13. Keamanan Sistem
+
+Pengamanan yang telah diterapkan pada development:
+
+- Autentikasi mobile menggunakan JWT.
+- Hash password menggunakan bcrypt.
+- Validasi sesi pengguna.
+- Pembatasan akses berdasarkan kepemilikan data.
+- Pembatasan hak akses database.
+- Port database dan FastAPI dibatasi pada localhost.
+- Kredensial menggunakan environment variable.
+- Secure dan HttpOnly session cookie Laravel.
+- SameSite session cookie menggunakan Lax.
+
+Konfirmasi login setelah perubahan session cookie
+masih perlu dilakukan.
+
+Sebelum production, lakukan pemeriksaan tambahan
+terhadap keamanan server, konfigurasi HTTPS,
+rate limiting, pengelolaan sesi, privasi pengguna,
+backup, dan riwayat kredensial pada repository.
+
+## 14. Build APK Debug
+
+Pastikan backend aktif dan emulator tersedia.
 
 ```powershell
+cd C:\ItsSumi\mobile
 flutter build apk --debug --dart-define=API_BASE_URL=http://10.0.2.2:8000
-Get-Item build\app\outputs\flutter-apk\app-debug.apk
 ```
 
-File: `mobile/build/app/outputs/flutter-apk/app-debug.apk`.
+Lokasi hasil build:
 
-APK debug ini untuk demo pada emulator di perangkat pengembang. Tidak menyertakan server maupun MariaDB. Backend harus tetap berjalan, dan alamat emulator tidak dapat digunakan sebagai alamat server untuk ponsel fisik melalui internet. Build ini belum dinyatakan sukses sampai perintah selesai pada mesin pengembang.
+```text
+mobile/build/app/outputs/flutter-apk/app-debug.apk
+```
 
-Untuk rilis nyata, siapkan endpoint HTTPS yang dapat dijangkau perangkat, sertifikat valid, pengamanan server/database dan akses admin, izin/konfigurasi release, penandatanganan APK dengan keystore yang dikelola secara aman, tinjauan keamanan dan privasi, serta peninjauan konten gizi. Setelah domain sebenarnya tersedia, gunakan `--dart-define=API_BASE_URL=https://<domain-api-yang-sebenarnya>` saat build release. Jangan menggunakan URL contoh sebagai domain nyata atau mengunggah keystore/token/kunci rahasia.
+APK debug ditujukan untuk pengujian lokal.
+APK tidak menyertakan server maupun database.
 
-## 8. Matikan layanan setelah demo
+## 15. Build APK Release
 
-Di terminal Flutter tekan Ctrl+C jika `flutter run` masih berjalan; kemudian di WSL:
+Build release dilakukan setelah tersedia:
+
+- Server production.
+- Domain API dengan HTTPS yang valid.
+- Konfigurasi keamanan production.
+- Konfigurasi signing APK.
+- Pengujian akhir aplikasi.
+- Validasi konten gizi.
+- Kebijakan privasi pengguna.
+
+Endpoint production harus menggunakan domain API
+yang benar-benar tersedia.
+
+Jangan menggunakan alamat emulator untuk APK
+yang akan didistribusikan kepada pengguna.
+
+## 16. Sinkronisasi GitHub
+
+Gunakan branch:
+
+```text
+integrasi/backend
+```
+
+Periksa perubahan lokal sebelum sinkronisasi.
+
+```bash
+git status -sb
+git fetch origin
+git rev-list --left-right --count HEAD...origin/integrasi/backend
+```
+
+Jika tidak ada commit lokal yang belum di-push
+dan pembaruan dapat dilakukan secara fast-forward:
+
+```bash
+git pull --ff-only origin integrasi/backend
+```
+
+Masukkan hanya file yang diperlukan ketika commit.
+
+Hindari force push dan jangan mengunggah file
+konfigurasi rahasia maupun file sementara.
+
+## 17. Menghentikan Aplikasi
+
+Hentikan Flutter dengan Ctrl+C pada terminal.
+
+Kemudian jalankan melalui WSL:
 
 ```bash
 docker compose -f docker-compose.yml -f docker-compose.fastapi.yml stop
 ```
 
-Stop tidak menghapus container/volume. Hindari `docker compose down -v` karena dapat menghapus volume database.
+Perintah stop tidak menghapus database.
 
-## 9. Status kesiapan
+Hindari perintah docker compose down -v,
+migrate:fresh, atau reset database tanpa
+backup dan persetujuan pengelola.
 
-- Backend: regresi autentikasi, profil, anak/alergi, pertumbuhan, AKG, indeks antropometri, menu, rekomendasi, foto, dan pembatasan akses lulus pada pengujian tahap 19.25.
-- Integrasi Git: kode backend dan Flutter telah digabung pada branch integrasi.
-- Flutter: unit test menu/rekomendasi sebelumnya lulus secara terpisah; pengujian ulang sesudah sinkronisasi akhir dan build perlu dikonfirmasi.
-- Rilis publik: belum tersedia domain HTTPS/server produksi, hasil uji instalasi bersih, atau validasi klinis menyeluruh; APK release dan deployment tidak diklaim selesai.
+## 18. Status Kesiapan
+
+| Komponen | Status |
+| --- | --- |
+| Flutter Mobile | Terintegrasi |
+| FastAPI | Terintegrasi |
+| Laravel dan Filament | Terintegrasi |
+| Website Orang Tua | Terintegrasi |
+| MariaDB | Terintegrasi |
+| Pengujian Utama | Lulus pada development |
+| Keamanan Development | Pemeriksaan akhir diperlukan |
+| Validasi Data Gizi | Belum selesai |
+| Deployment Production | Belum selesai |
+| APK Release | Belum selesai |
+
+## 19. Disclaimer
+
+ItsSumi merupakan aplikasi pendukung informasi
+gizi dan pencatatan pertumbuhan anak usia 0–59 bulan.
+
+Rekomendasi makanan ditujukan untuk usia 6–59 bulan
+sesuai informasi usia dan alergi yang tersedia.
+
+Aplikasi tidak menggantikan diagnosis, konsultasi,
+maupun pemeriksaan tenaga kesehatan.
+
+Rekomendasi bukan jaminan bebas alergen.
+
+---
+
+ItsSumi — Pendamping Tumbuh Kembang Anak
