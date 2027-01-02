@@ -21,3 +21,5 @@ Livewire::setScriptRoute(function ($handle) {
 Route::get('/', function () {
     return view('welcome');
 });
+
+require __DIR__ . '/itssumi-preview.php';

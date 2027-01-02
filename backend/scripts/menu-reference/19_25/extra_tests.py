@@ -93,9 +93,7 @@ def _itssumi_final_menu_check():
         assert allergies.status_code == 200
         payload = {
             "allergy_confirmed": True,
-            "other_known_allergy": False,
-            "clinical_concern": True,
-            "feeding_ready": True,
+            "other_known_allergy": True,
             "alergen_ids": [item["id"] for item in allergies.json()],
         }
         rec_url = f"/api/v1/children/{child}/nutrition/recommendations"
@@ -106,7 +104,7 @@ def _itssumi_final_menu_check():
         assert body["child_id"] == child
         assert body["menus"] == [] and body["status"] != "berhasil"
         assert isinstance(body["alasan"], str) and isinstance(body["catatan"], str)
-        print("PASS: Skrining rekomendasi menahan kandidat saat ada keluhan kesehatan.")
+        print("PASS: Skrining rekomendasi menahan kandidat saat ada alergi lain.")
     print("PASS: PENGUJIAN TAMBAHAN MENU DAN FOTO SELESAI.")
 
 

@@ -618,7 +618,26 @@ response = client.get(
 expect(response, 200, "Referensi alergen berhasil diambil")
 
 allergen_ids = [item["id"] for item in response.json()]
-assert len(allergen_ids) == 8
+assert len(allergen_ids) == len(set(allergen_ids))
+
+required_allergens = {
+    "Susu sapi",
+    "Telur",
+    "Kacang tanah",
+    "Kedelai",
+    "Gandum",
+    "Ikan",
+    "Udang / kerang",
+    "Kacang pohon",
+    "Kacang arab",
+}
+
+actual_allergens = {
+    item["nama"] for item in response.json()
+}
+
+assert required_allergens.issubset(actual_allergens)
+print("PASS: Referensi alergen lengkap dan tidak duplikat.")
 
 selected = allergen_ids[:2]
 allergy_path = detail_path + "/allergies"
@@ -702,8 +721,6 @@ growth_data = {
     "berat_badan": 9.5,
     "tinggi_badan": 75.5,
     "posisi_pengukuran": "terlentang",
-    "kondisi_anak": ["Aktif"],
-    "catatan_bunda": "Catatan pengujian",
     "tempat_pengukuran": "Posyandu",
 }
 
@@ -795,7 +812,8 @@ record_path = f"{growth_path}/{record_id}"
 
 assert response.json()["berat_badan"] == 9.5
 assert response.json()["tinggi_badan"] == 75.5
-assert response.json()["kondisi_anak"] == ["Aktif"]
+assert "kondisi_anak" not in response.json() and "catatan_bunda" not in response.json()
+assert response.json()["tempat_pengukuran"] == "Posyandu"
 
 response = client.post(
     growth_path,
@@ -853,8 +871,7 @@ response = client.patch(
     headers=parent_a,
     json={
         "berat_badan": 9.7,
-        "catatan_bunda": "Catatan diperbarui",
-        "kondisi_anak": ["Aktif", "Nafsu makan baik"],
+        "tempat_pengukuran": None,
     },
 )
 
@@ -868,7 +885,13 @@ response = client.get(
 assert response.status_code == 200
 assert response.json()["berat_badan"] == 9.7
 assert response.json()["tinggi_badan"] == 75.5
-assert response.json()["catatan_bunda"] == "Catatan diperbarui"
+assert response.json()["tempat_pengukuran"] is None
+filtered = client.get(growth_path, headers=parent_a,
+                      params={"month": today.month, "year": today.year})
+assert filtered.status_code == 200
+assert record_id in [r["id"] for r in filtered.json()]
+assert all(r["tanggal_pengukuran"][:7] == today.isoformat()[:7] for r in filtered.json())
+assert client.get(growth_path, headers=parent_a, params={"month": 13}).status_code == 422
 
 print("PASS: Perubahan pengukuran tersimpan dengan benar.")
 
@@ -1418,30 +1441,30 @@ result = response.json()
 
 assert result["child_id"] == child_id
 assert result["record_id"] == record_id
-assert result["berat_badan"] == 9.7
-assert result["tinggi_badan_asli"] == 75.5
-assert result["usia_hari"] == 365
+assert result["status"] == "sesuai_usia"
+assert result["label"] and result["ringkasan"]
+assert result["fokus_gizi"] == []
+assert "hasil" not in result
+assert result["tanggal_pengukuran"] == growth_data["tanggal_pengukuran"]
 
-assert {
-    item["indeks"] for item in result["hasil"]
-} == {"BB_U", "PB_U", "BB_PB", "IMT_U"}
+# Uji perhitungan internal tanpa memaparkan hasil teknis di API orang tua.
+from app.routers.children import find_child
+from app.routers.growth import find_record
+from app.services.anthropometry import assess_growth
 
-for item in result["hasil"]:
-    assert item["z_score"] is not None
-
-assert abs(
-    result["imt"] - 9.7 / (0.755 ** 2)
-) < 0.0001
-
-print("PASS: Perhitungan IMT berhasil.")
-print("PASS: Empat indeks antropometri tersedia.")
-
-for item in result["hasil"]:
-    print(
-        item["indeks"],
-        item["z_score"],
-        item["status"],
+with engine.connect() as connection:
+    owner = connection.execute(
+        text("SELECT user_id FROM children WHERE id=:id"), {"id": child_id}
+    ).scalar_one()
+    detail = assess_growth(
+        connection, find_child(connection, child_id, owner),
+        find_record(connection, child_id, record_id),
     )
+assert detail["berat_badan"] == 9.7 and detail["tinggi_badan_asli"] == 75.5
+assert detail["usia_hari"] == 365
+assert abs(detail["imt"] - 9.7 / (0.755 ** 2)) < 0.0001
+assert {r["indeks"] for r in detail["hasil"]} == {"BB_U", "PB_U", "BB_PB", "IMT_U"}
+assert all(r["z_score"] is not None for r in detail["hasil"])
 
 print("SELURUH PENGUJIAN ANTROPOMETRI BERHASIL.")
 
@@ -1455,8 +1478,6 @@ recommendation_path = detail_path + "/nutrition/recommendations"
 request_data = {
     "allergy_confirmed": True,
     "other_known_allergy": False,
-    "clinical_concern": False,
-    "feeding_ready": True,
     "alergen_ids": [],
 }
 
@@ -1499,15 +1520,15 @@ response = client.post(
     headers=parent_a,
     json={
         **request_data,
-        "clinical_concern": True,
+        "other_known_allergy": True,
     },
 )
 
 assert response.status_code == 200
-assert response.json()["status"] == "perlu_peninjauan"
+assert response.json()["status"] == "alergi_lain"
 assert response.json()["menus"] == []
 
-print("PASS: Kondisi yang memerlukan peninjauan dibatasi.")
+print("PASS: Alergi lain menahan rekomendasi.")
 
 response = client.post(
     recommendation_path,

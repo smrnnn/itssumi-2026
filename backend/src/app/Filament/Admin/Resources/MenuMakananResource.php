@@ -498,10 +498,8 @@ class MenuMakananResource extends Resource
                     })
                     ->form([
 
-                        Forms\Components\Textarea::make('ringkasan')
-                            ->label('Data Resep yang Ditinjau')
-                            ->rows(16)
-                            ->disabled()
+                        Forms\Components\ViewField::make('ringkasan')
+                            ->view('itsumi-review-24101')
                             ->dehydrated(false),
 
                         Forms\Components\Hidden::make('fingerprint')

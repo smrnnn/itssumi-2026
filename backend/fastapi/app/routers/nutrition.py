@@ -7,6 +7,7 @@ from fastapi import (
 from sqlalchemy import text
 
 from app.database import engine
+from app.services.growth_summary import summarize_assessment
 
 from app.routers.auth import (
     AuthContext,
@@ -49,78 +50,6 @@ router = APIRouter(
     prefix="/api/v1/children/{child_id}/nutrition",
     tags=["Nutrition"],
 )
-
-
-# Status normal untuk masing-masing indeks (Permenkes 2/2020)
-NORMAL_STATUSES = {
-    "Berat badan normal",
-    "Normal",
-    "Gizi baik",
-}
-
-
-def summarize_assessment(assessment: dict) -> GrowthSummaryResponse:
-    hasil = assessment["hasil"]
-    flagged = assessment["perlu_verifikasi"]
-
-    masalah = []
-    fokus = set()
-
-    for item in hasil:
-        kode = item["indeks"]
-        status = item["status"]
-        perlu_verif = item["perlu_verifikasi"]
-
-        if perlu_verif:
-            masalah.append("pengukuran perlu diperiksa")
-            continue
-
-        if status in NORMAL_STATUSES:
-            continue
-
-        # Status menyimpang → catat ringkas
-        if kode == "BB_U":
-            masalah.append("berat badan kurang sesuai usia")
-            fokus.update(["energi_kkal", "protein_g"])
-        elif kode in ("PB_U", "TB_U"):
-            masalah.append("tinggi badan kurang sesuai usia")
-            fokus.add("protein_g")
-        elif kode in ("BB_PB", "BB_TB"):
-            masalah.append("berat tidak sesuai tinggi badan")
-            fokus.update(["energi_kkal", "protein_g"])
-        elif kode == "IMT_U":
-            masalah.append("status gizi berdasarkan IMT perlu perhatian")
-            fokus.update(["energi_kkal", "protein_g", "serat_g"])
-
-    if flagged or masalah:
-        ringkasan_teks = (
-            "Perlu perhatian: " + "; ".join(dict.fromkeys(masalah)) + "."
-            if masalah else
-            "Perlu perhatian: hasil pengukuran perlu diperiksa ulang."
-        )
-        return GrowthSummaryResponse(
-            child_id=assessment["child_id"],
-            record_id=assessment["record_id"],
-            tanggal_pengukuran=assessment["tanggal_pengukuran"],
-            usia_bulan=assessment["usia_bulan"],
-            status="perlu_perhatian",
-            label="Perlu perhatian",
-            ringkasan=ringkasan_teks,
-            fokus_gizi=sorted(fokus),
-            catatan="Pantau pertumbuhan dan konsultasikan bila perlu.",
-        )
-
-    return GrowthSummaryResponse(
-        child_id=assessment["child_id"],
-        record_id=assessment["record_id"],
-        tanggal_pengukuran=assessment["tanggal_pengukuran"],
-        usia_bulan=assessment["usia_bulan"],
-        status="sesuai_usia",
-        label="Sesuai usia",
-        ringkasan="Pertumbuhan anak sesuai rentang usia.",
-        fokus_gizi=[],
-        catatan=None,
-    )
 
 
 @router.get("/akg", response_model=AKGResponse)
